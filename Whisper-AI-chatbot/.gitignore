@@ -1,0 +1,81 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# AWS
+.aws/
+aws-credentials
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+vendor/
+.venv
+__pycache__
+
+# Build outputs
+dist/
+build/
+target/
+
+# Secrets and keys
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.yaml
+secrets.yml
+config/secrets/
+
+# Backup files
+*.bak
+*.backup
+*.tmp
+*.env
+
+# Coverage reports
+coverage/
+*.coverage
+.nyc_output/
+
+# Cache
+.cache/
+*.cache
+
+transcription_debug/

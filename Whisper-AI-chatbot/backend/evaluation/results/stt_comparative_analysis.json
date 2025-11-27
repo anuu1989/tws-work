@@ -1,0 +1,550 @@
+{
+  "metadata": {
+    "timestamp": "2025-11-07T15:35:24.848917",
+    "batch_results_file": "/Users/gkhirbat/Desktop/tw_code/Whisper-AI-chatbot/backend/evaluation/results/stt_evaluation_results.json",
+    "chunk_duration_ms": 2000,
+    "num_conversations": 10
+  },
+  "batch_processing": {
+    "openai": {
+      "total_files_processed": 18,
+      "total_errors": 0,
+      "success_rate": 1.0,
+      "total_cost": 0.6147279937744142,
+      "total_audio_duration": 6147.279937744141,
+      "total_latency": 1137813.402891159,
+      "avg_latency_ms": 63211.8557161755,
+      "avg_cost_per_file": 0.034151555209689675
+    },
+    "groq": {
+      "total_files_processed": 18,
+      "total_errors": 0,
+      "success_rate": 1.0,
+      "total_cost": 0.1894820753960667,
+      "total_audio_duration": 6145.364607439999,
+      "total_latency": 101218.66488456726,
+      "avg_latency_ms": 5623.259160253737,
+      "avg_cost_per_file": 0.01052678196644815
+    }
+  },
+  "chunked_simulation": {
+    "openai": {
+      "total_chunks": 3082,
+      "total_api_calls": 3082,
+      "estimated_per_chunk_latency_ms": 849.7742267426181,
+      "estimated_total_sequential_time_s": 2673.3279199028507,
+      "total_cost": 0.6147279937744141,
+      "conversations": [
+        {
+          "conversation_id": "conversation_0caffab3",
+          "files": {
+            "user.mp3": {
+              "duration_s": 312.1300048828125,
+              "num_chunks": 157,
+              "batch_latency_ms": 23692.365884780884,
+              "estimated_per_chunk_latency_ms": 648.6070901353321,
+              "estimated_total_sequential_time_s": 101.83131315124714,
+              "cost": 0.03121300048828125
+            },
+            "assistant.mp3": {
+              "duration_s": 312.1300048828125,
+              "num_chunks": 157,
+              "batch_latency_ms": 26702.393770217896,
+              "estimated_per_chunk_latency_ms": 667.8941041253336,
+              "estimated_total_sequential_time_s": 104.85937434767737,
+              "cost": 0.03121300048828125
+            }
+          },
+          "total_chunks": 314,
+          "total_duration_s": 624.260009765625
+        },
+        {
+          "conversation_id": "conversation_42a49b26",
+          "files": {
+            "user.mp3": {
+              "error": "File too large",
+              "num_chunks": 0
+            },
+            "assistant.mp3": {
+              "error": "File too large",
+              "num_chunks": 0
+            }
+          },
+          "total_chunks": 0,
+          "total_duration_s": 0
+        },
+        {
+          "conversation_id": "conversation_49aa08e4",
+          "files": {
+            "user.mp3": {
+              "duration_s": 372.69000244140625,
+              "num_chunks": 187,
+              "batch_latency_ms": 36199.681997299194,
+              "estimated_per_chunk_latency_ms": 691.5784258415241,
+              "estimated_total_sequential_time_s": 129.325165632365,
+              "cost": 0.03726900024414063
+            },
+            "assistant.mp3": {
+              "duration_s": 372.69000244140625,
+              "num_chunks": 187,
+              "batch_latency_ms": 638773.9081382751,
+              "estimated_per_chunk_latency_ms": 3925.2268853851187,
+              "estimated_total_sequential_time_s": 734.0174275670172,
+              "cost": 0.03726900024414063
+            }
+          },
+          "total_chunks": 374,
+          "total_duration_s": 745.3800048828125
+        },
+        {
+          "conversation_id": "conversation_4efc6066",
+          "files": {
+            "user.mp3": {
+              "duration_s": 388.5199890136719,
+              "num_chunks": 195,
+              "batch_latency_ms": 34022.592067718506,
+              "estimated_per_chunk_latency_ms": 672.5655977331908,
+              "estimated_total_sequential_time_s": 131.1502915579722,
+              "cost": 0.038851998901367195
+            },
+            "assistant.mp3": {
+              "duration_s": 388.5199890136719,
+              "num_chunks": 195,
+              "batch_latency_ms": 35934.09299850464,
+              "estimated_per_chunk_latency_ms": 682.4055080844643,
+              "estimated_total_sequential_time_s": 133.06907407647054,
+              "cost": 0.038851998901367195
+            }
+          },
+          "total_chunks": 390,
+          "total_duration_s": 777.0399780273438
+        },
+        {
+          "conversation_id": "conversation_5f35d31e",
+          "files": {
+            "user.mp3": {
+              "duration_s": 229.41000366210938,
+              "num_chunks": 115,
+              "batch_latency_ms": 21253.525972366333,
+              "estimated_per_chunk_latency_ms": 680.9295640213976,
+              "estimated_total_sequential_time_s": 78.30689986246072,
+              "cost": 0.02294100036621094
+            },
+            "assistant.mp3": {
+              "duration_s": 229.41000366210938,
+              "num_chunks": 115,
+              "batch_latency_ms": 19767.633199691772,
+              "estimated_per_chunk_latency_ms": 667.9755275892019,
+              "estimated_total_sequential_time_s": 76.81718567275821,
+              "cost": 0.02294100036621094
+            }
+          },
+          "total_chunks": 230,
+          "total_duration_s": 458.82000732421875
+        },
+        {
+          "conversation_id": "conversation_982e372c",
+          "files": {
+            "user.mp3": {
+              "duration_s": 244.50999450683594,
+              "num_chunks": 123,
+              "batch_latency_ms": 16616.835117340088,
+              "estimated_per_chunk_latency_ms": 631.8296632401216,
+              "estimated_total_sequential_time_s": 77.71504857853496,
+              "cost": 0.024450999450683592
+            },
+            "assistant.mp3": {
+              "duration_s": 244.50999450683594,
+              "num_chunks": 123,
+              "batch_latency_ms": 18618.20101737976,
+              "estimated_per_chunk_latency_ms": 648.20008526787,
+              "estimated_total_sequential_time_s": 79.72861048794802,
+              "cost": 0.024450999450683592
+            }
+          },
+          "total_chunks": 246,
+          "total_duration_s": 489.0199890136719
+        },
+        {
+          "conversation_id": "conversation_988be038",
+          "files": {
+            "user.mp3": {
+              "duration_s": 385.6499938964844,
+              "num_chunks": 193,
+              "batch_latency_ms": 23451.544761657715,
+              "estimated_per_chunk_latency_ms": 619.0278497337061,
+              "estimated_total_sequential_time_s": 119.47237499860529,
+              "cost": 0.03856499938964844
+            },
+            "assistant.mp3": {
+              "duration_s": 385.6499938964844,
+              "num_chunks": 193,
+              "batch_latency_ms": 58708.800077438354,
+              "estimated_per_chunk_latency_ms": 801.873724873247,
+              "estimated_total_sequential_time_s": 154.7616289005367,
+              "cost": 0.03856499938964844
+            }
+          },
+          "total_chunks": 386,
+          "total_duration_s": 771.2999877929688
+        },
+        {
+          "conversation_id": "conversation_9e4a1826",
+          "files": {
+            "user.mp3": {
+              "duration_s": 327.04998779296875,
+              "num_chunks": 164,
+              "batch_latency_ms": 23450.40798187256,
+              "estimated_per_chunk_latency_ms": 640.3480130774428,
+              "estimated_total_sequential_time_s": 105.01707414470063,
+              "cost": 0.032704998779296876
+            },
+            "assistant.mp3": {
+              "duration_s": 327.04998779296875,
+              "num_chunks": 164,
+              "batch_latency_ms": 29438.409090042114,
+              "estimated_per_chunk_latency_ms": 676.9662753105551,
+              "estimated_total_sequential_time_s": 111.02246915093104,
+              "cost": 0.032704998779296876
+            }
+          },
+          "total_chunks": 328,
+          "total_duration_s": 654.0999755859375
+        },
+        {
+          "conversation_id": "conversation_c4b21d33",
+          "files": {
+            "user.mp3": {
+              "duration_s": 365.8500061035156,
+              "num_chunks": 183,
+              "batch_latency_ms": 28364.075899124146,
+              "estimated_per_chunk_latency_ms": 652.3251356253368,
+              "estimated_total_sequential_time_s": 119.37549981943664,
+              "cost": 0.03658500061035157
+            },
+            "assistant.mp3": {
+              "duration_s": 365.8500061035156,
+              "num_chunks": 183,
+              "batch_latency_ms": 36167.821168899536,
+              "estimated_per_chunk_latency_ms": 694.9860356640665,
+              "estimated_total_sequential_time_s": 127.18244452652418,
+              "cost": 0.03658500061035157
+            }
+          },
+          "total_chunks": 366,
+          "total_duration_s": 731.7000122070312
+        },
+        {
+          "conversation_id": "conversation_cddd42b2",
+          "files": {
+            "user.mp3": {
+              "duration_s": 447.8299865722656,
+              "num_chunks": 224,
+              "batch_latency_ms": 32043.133020401,
+              "estimated_per_chunk_latency_ms": 640.8710178692374,
+              "estimated_total_sequential_time_s": 143.5551080027092,
+              "cost": 0.04478299865722656
+            },
+            "assistant.mp3": {
+              "duration_s": 447.8299865722656,
+              "num_chunks": 224,
+              "batch_latency_ms": 34607.980728149414,
+              "estimated_per_chunk_latency_ms": 652.3255777899789,
+              "estimated_total_sequential_time_s": 146.12092942495528,
+              "cost": 0.04478299865722656
+            }
+          },
+          "total_chunks": 448,
+          "total_duration_s": 895.6599731445312
+        }
+      ]
+    },
+    "groq": {
+      "total_chunks": 3082,
+      "total_api_calls": 3082,
+      "estimated_per_chunk_latency_ms": 530.6579643833858,
+      "estimated_total_sequential_time_s": 1633.5132261667698,
+      "total_cost": 0.1894820753960667,
+      "conversations": [
+        {
+          "conversation_id": "conversation_0caffab3",
+          "files": {
+            "user.mp3": {
+              "duration_s": 312.032041,
+              "num_chunks": 157,
+              "batch_latency_ms": 4969.249963760376,
+              "estimated_per_chunk_latency_ms": 528.6460964036727,
+              "estimated_total_sequential_time_s": 82.99743713537661,
+              "cost": 0.009620987930833333
+            },
+            "assistant.mp3": {
+              "duration_s": 312.032041,
+              "num_chunks": 157,
+              "batch_latency_ms": 6078.221082687378,
+              "estimated_per_chunk_latency_ms": 535.7541556617731,
+              "estimated_total_sequential_time_s": 84.11340243889838,
+              "cost": 0.009620987930833333
+            }
+          },
+          "total_chunks": 314,
+          "total_duration_s": 624.064082
+        },
+        {
+          "conversation_id": "conversation_42a49b26",
+          "files": {
+            "user.mp3": {
+              "error": "File too large",
+              "num_chunks": 0
+            },
+            "assistant.mp3": {
+              "error": "File too large",
+              "num_chunks": 0
+            }
+          },
+          "total_chunks": 0,
+          "total_duration_s": 0
+        },
+        {
+          "conversation_id": "conversation_49aa08e4",
+          "files": {
+            "user.mp3": {
+              "duration_s": 372.575918,
+              "num_chunks": 187,
+              "batch_latency_ms": 8293.551921844482,
+              "estimated_per_chunk_latency_ms": 541.8360476097356,
+              "estimated_total_sequential_time_s": 101.32334090302055,
+              "cost": 0.011487757471666667
+            },
+            "assistant.mp3": {
+              "duration_s": 372.575918,
+              "num_chunks": 187,
+              "batch_latency_ms": 5495.549917221069,
+              "estimated_per_chunk_latency_ms": 526.8162791843196,
+              "estimated_total_sequential_time_s": 98.51464420746777,
+              "cost": 0.011487757471666667
+            }
+          },
+          "total_chunks": 374,
+          "total_duration_s": 745.151836
+        },
+        {
+          "conversation_id": "conversation_4efc6066",
+          "files": {
+            "user.mp3": {
+              "duration_s": 388.41857175,
+              "num_chunks": 195,
+              "batch_latency_ms": 6550.849199295044,
+              "estimated_per_chunk_latency_ms": 531.1563330869235,
+              "estimated_total_sequential_time_s": 103.57548495195009,
+              "cost": 0.011976239295625002
+            },
+            "assistant.mp3": {
+              "duration_s": 388.42839255,
+              "num_chunks": 195,
+              "batch_latency_ms": 5908.329010009766,
+              "estimated_per_chunk_latency_ms": 527.8472383262435,
+              "estimated_total_sequential_time_s": 102.93021147361749,
+              "cost": 0.011976542103625
+            }
+          },
+          "total_chunks": 390,
+          "total_duration_s": 776.8469643000001
+        },
+        {
+          "conversation_id": "conversation_5f35d31e",
+          "files": {
+            "user.mp3": {
+              "duration_s": 229.309796,
+              "num_chunks": 115,
+              "batch_latency_ms": 5396.875858306885,
+              "estimated_per_chunk_latency_ms": 542.7096961728306,
+              "estimated_total_sequential_time_s": 62.41161505987552,
+              "cost": 0.007070385376666668
+            },
+            "assistant.mp3": {
+              "duration_s": 229.309796,
+              "num_chunks": 115,
+              "batch_latency_ms": 4876.515865325928,
+              "estimated_per_chunk_latency_ms": 538.1712071762162,
+              "estimated_total_sequential_time_s": 61.889688825264855,
+              "cost": 0.007070385376666668
+            }
+          },
+          "total_chunks": 230,
+          "total_duration_s": 458.619592
+        },
+        {
+          "conversation_id": "conversation_982e372c",
+          "files": {
+            "user.mp3": {
+              "duration_s": 244.38877525,
+              "num_chunks": 123,
+              "batch_latency_ms": 4911.538124084473,
+              "estimated_per_chunk_latency_ms": 536.1026247590271,
+              "estimated_total_sequential_time_s": 65.94062284536034,
+              "cost": 0.007535320570208334
+            },
+            "assistant.mp3": {
+              "duration_s": 244.394902738,
+              "num_chunks": 123,
+              "batch_latency_ms": 3859.545946121216,
+              "estimated_per_chunk_latency_ms": 527.4927660805002,
+              "estimated_total_sequential_time_s": 64.88161022790153,
+              "cost": 0.007535509501088334
+            }
+          },
+          "total_chunks": 246,
+          "total_duration_s": 488.783677988
+        },
+        {
+          "conversation_id": "conversation_988be038",
+          "files": {
+            "user.mp3": {
+              "duration_s": 385.54346925,
+              "num_chunks": 193,
+              "batch_latency_ms": 5014.426946640015,
+              "estimated_per_chunk_latency_ms": 523.4185107864593,
+              "estimated_total_sequential_time_s": 101.01977258178663,
+              "cost": 0.011887590301875
+            },
+            "assistant.mp3": {
+              "duration_s": 385.54346925,
+              "num_chunks": 193,
+              "batch_latency_ms": 5630.173921585083,
+              "estimated_per_chunk_latency_ms": 526.612687443856,
+              "estimated_total_sequential_time_s": 101.6362486766642,
+              "cost": 0.011887590301875
+            }
+          },
+          "total_chunks": 386,
+          "total_duration_s": 771.0869385
+        },
+        {
+          "conversation_id": "conversation_9e4a1826",
+          "files": {
+            "user.mp3": {
+              "duration_s": 326.936794156,
+              "num_chunks": 164,
+              "batch_latency_ms": 5710.468769073486,
+              "estimated_per_chunk_latency_ms": 531.8744715321781,
+              "estimated_total_sequential_time_s": 87.2274133312772,
+              "cost": 0.010080551153143335
+            },
+            "assistant.mp3": {
+              "duration_s": 326.92897949999997,
+              "num_chunks": 164,
+              "batch_latency_ms": 4873.094081878662,
+              "estimated_per_chunk_latency_ms": 526.7525631320099,
+              "estimated_total_sequential_time_s": 86.38742035364962,
+              "cost": 0.01008031020125
+            }
+          },
+          "total_chunks": 328,
+          "total_duration_s": 653.865773656
+        },
+        {
+          "conversation_id": "conversation_c4b21d33",
+          "files": {
+            "user.mp3": {
+              "duration_s": 365.75285725,
+              "num_chunks": 183,
+              "batch_latency_ms": 5523.796081542969,
+              "estimated_per_chunk_latency_ms": 527.470987482179,
+              "estimated_total_sequential_time_s": 96.52719070923875,
+              "cost": 0.011277379765208333
+            },
+            "assistant.mp3": {
+              "duration_s": 365.75285725,
+              "num_chunks": 183,
+              "batch_latency_ms": 5404.554128646851,
+              "estimated_per_chunk_latency_ms": 526.8189518218554,
+              "estimated_total_sequential_time_s": 96.40786818339953,
+              "cost": 0.011277379765208333
+            }
+          },
+          "total_chunks": 366,
+          "total_duration_s": 731.5057145
+        },
+        {
+          "conversation_id": "conversation_cddd42b2",
+          "files": {
+            "user.mp3": {
+              "duration_s": 447.71979716,
+              "num_chunks": 224,
+              "batch_latency_ms": 6138.8349533081055,
+              "estimated_per_chunk_latency_ms": 525.1891249351789,
+              "estimated_total_sequential_time_s": 117.64236398548009,
+              "cost": 0.013804693745766667
+            },
+            "assistant.mp3": {
+              "duration_s": 447.720231336,
+              "num_chunks": 224,
+              "batch_latency_ms": 6583.089113235474,
+              "estimated_per_chunk_latency_ms": 527.1736173059837,
+              "estimated_total_sequential_time_s": 118.08689027654036,
+              "cost": 0.01380470713286
+            }
+          },
+          "total_chunks": 448,
+          "total_duration_s": 895.440028496
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "openai": {
+      "api_calls": {
+        "batch": 18,
+        "chunked": 3082,
+        "increase_ratio": 171.22222222222223,
+        "increase_pct": 17022.222222222223
+      },
+      "cost": {
+        "batch": 0.6147279937744142,
+        "chunked": 0.6147279937744141,
+        "ratio": 0.9999999999999998,
+        "note": "Should be same (charged per audio duration, not per call)"
+      },
+      "latency": {
+        "batch_avg_ms": 63211.8557161755,
+        "batch_total_s": 1137.813402891159,
+        "chunked_per_chunk_ms": 849.7742267426181,
+        "chunked_total_sequential_s": 2673.3279199028507,
+        "per_chunk_vs_batch_ratio": 0.013443272897384128
+      },
+      "real_time_capability": {
+        "threshold_ms": 2000,
+        "estimated_per_chunk_latency_ms": 849.7742267426181,
+        "is_real_time_capable": true,
+        "note": "Chunks must complete in <2s for real-time streaming"
+      }
+    },
+    "groq": {
+      "api_calls": {
+        "batch": 18,
+        "chunked": 3082,
+        "increase_ratio": 171.22222222222223,
+        "increase_pct": 17022.222222222223
+      },
+      "cost": {
+        "batch": 0.1894820753960667,
+        "chunked": 0.1894820753960667,
+        "ratio": 1.0,
+        "note": "Should be same (charged per audio duration, not per call)"
+      },
+      "latency": {
+        "batch_avg_ms": 5623.259160253737,
+        "batch_total_s": 101.21866488456726,
+        "chunked_per_chunk_ms": 530.6579643833858,
+        "chunked_total_sequential_s": 1633.5132261667698,
+        "per_chunk_vs_batch_ratio": 0.09436839904768697
+      },
+      "real_time_capability": {
+        "threshold_ms": 2000,
+        "estimated_per_chunk_latency_ms": 530.6579643833858,
+        "is_real_time_capable": true,
+        "note": "Chunks must complete in <2s for real-time streaming"
+      }
+    }
+  }
+}

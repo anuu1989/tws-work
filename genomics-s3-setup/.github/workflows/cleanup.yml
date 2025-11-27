@@ -1,0 +1,107 @@
+name: Cleanup Infrastructure
+
+on:
+  workflow_dispatch:
+    inputs:
+      stack_name:
+        description: 'Master stack name to delete'
+        required: true
+        default: 'genomics-s3-master'
+        type: string
+      replication_stack_name:
+        description: 'Replication stack name to delete'
+        required: false
+        default: 'genomics-s3-replication-destination'
+        type: string
+      delete_replication:
+        description: 'Delete replication stack'
+        required: false
+        default: true
+        type: boolean
+
+env:
+  AWS_REGION: ap-southeast-2
+  REPLICATION_REGION: ap-southeast-4
+
+jobs:
+  cleanup:
+    name: Cleanup Stacks
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Confirm deletion
+        run: |
+          echo "⚠️  WARNING: This will delete the following stacks:"
+          echo "  - Master Stack: ${{ github.event.inputs.stack_name }}"
+          if [ "${{ github.event.inputs.delete_replication }}" == "true" ]; then
+            echo "  - Replication Stack: ${{ github.event.inputs.replication_stack_name }}"
+          fi
+          echo ""
+          echo "Make sure to empty S3 buckets before deletion!"
+
+      - name: Delete master stack
+        run: |
+          STACK_NAME="${{ github.event.inputs.stack_name }}"
+          
+          if aws cloudformation describe-stacks --stack-name "$STACK_NAME" --region ${{ env.AWS_REGION }} &>/dev/null; then
+            echo "Deleting master stack: $STACK_NAME"
+            aws cloudformation delete-stack \
+              --stack-name "$STACK_NAME" \
+              --region ${{ env.AWS_REGION }}
+            
+            echo "Waiting for stack deletion..."
+            aws cloudformation wait stack-delete-complete \
+              --stack-name "$STACK_NAME" \
+              --region ${{ env.AWS_REGION }} || true
+            
+            echo "✓ Master stack deleted"
+          else
+            echo "Master stack does not exist, skipping..."
+          fi
+
+      - name: Delete replication stack
+        if: github.event.inputs.delete_replication == 'true'
+        run: |
+          STACK_NAME="${{ github.event.inputs.replication_stack_name }}"
+          
+          if aws cloudformation describe-stacks --stack-name "$STACK_NAME" --region ${{ env.REPLICATION_REGION }} &>/dev/null; then
+            echo "Deleting replication stack: $STACK_NAME"
+            aws cloudformation delete-stack \
+              --stack-name "$STACK_NAME" \
+              --region ${{ env.REPLICATION_REGION }}
+            
+            echo "Waiting for stack deletion..."
+            aws cloudformation wait stack-delete-complete \
+              --stack-name "$STACK_NAME" \
+              --region ${{ env.REPLICATION_REGION }} || true
+            
+            echo "✓ Replication stack deleted"
+          else
+            echo "Replication stack does not exist, skipping..."
+          fi
+
+      - name: Cleanup summary
+        run: |
+          echo "## Cleanup Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Cleanup completed successfully" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Deleted stacks:" >> $GITHUB_STEP_SUMMARY
+          echo "- Master Stack: ${{ github.event.inputs.stack_name }}" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ github.event.inputs.delete_replication }}" == "true" ]; then
+            echo "- Replication Stack: ${{ github.event.inputs.replication_stack_name }}" >> $GITHUB_STEP_SUMMARY
+          fi
+
+
+

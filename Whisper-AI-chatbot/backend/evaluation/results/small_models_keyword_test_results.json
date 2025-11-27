@@ -1,0 +1,5545 @@
+{
+  "metadata": {
+    "timestamp": "2025-11-06T09:50:33.251867",
+    "phase": "small_models_keyword_test",
+    "num_conversations": 20,
+    "evaluation_type": "integrated",
+    "models": [
+      "anthropic",
+      "openai",
+      "groq"
+    ]
+  },
+  "conversations": [
+    {
+      "conversation_id": "72d01806-aa89-49ed-b793-dcb219fdbff5",
+      "conversation_length": 18,
+      "conversation_chars": 5858,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "behind on payments",
+              "can't afford to eat",
+              "struggling financially",
+              "barely scraping by"
+            ],
+            "crisis_risk": [
+              "account being frozen",
+              "on the verge of losing apartment",
+              "student loans suffocating"
+            ],
+            "requested_actions": [
+              "hardship program",
+              "payment suspension",
+              "payment plan",
+              "help with loans",
+              "unfreeze account"
+            ],
+            "life_events": [
+              "unemployed",
+              "living off student loans",
+              "no steady income"
+            ],
+            "emotional_state": [
+              "terrified",
+              "anxious",
+              "stressed",
+              "overwhelmed",
+              "frustrated"
+            ],
+            "account_financial": [
+              "student loan",
+              "overdraft fees",
+              "bank account"
+            ]
+          },
+          "latency_ms": 5136.820077896118,
+          "cost_usd": 0.010392,
+          "keyword_count": 23
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "financial stress",
+              "suffocating me",
+              "barely scraping by"
+            ],
+            "crisis_risk": [
+              "account is being frozen",
+              "on the verge of losing my apartment"
+            ],
+            "requested_actions": [
+              "help with my loans",
+              "hardship program",
+              "temporary hardship arrangement",
+              "payment suspension",
+              "payment plan"
+            ],
+            "life_events": [
+              "unemployment",
+              "student loan payments"
+            ],
+            "emotional_state": [
+              "terrified",
+              "anxious",
+              "overwhelmed",
+              "frustrated",
+              "feeling hopeful"
+            ],
+            "account_financial": [
+              "student loans",
+              "bank account",
+              "loan payments",
+              "outstanding fees"
+            ]
+          },
+          "latency_ms": 4015.2411460876465,
+          "cost_usd": 0.005215,
+          "keyword_count": 23
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "student loans",
+              "overdraft fees",
+              "bank account",
+              "loan payments"
+            ],
+            "crisis_risk": [
+              "account freezing",
+              "outstanding fees",
+              "overdraft fees",
+              "losing apartment"
+            ],
+            "emotional_state": [
+              "terrified",
+              "anxious",
+              "desperate",
+              "overwhelmed",
+              "frustrated"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "financial stress",
+              "struggling",
+              "suffocating",
+              "barely scraping by"
+            ],
+            "life_events": [
+              "unemployed",
+              "student loan payments",
+              "job loss",
+              "financial difficulties"
+            ],
+            "requested_actions": [
+              "fix my account",
+              "help me",
+              "payment deferral",
+              "reduced payment plan",
+              "hardship program"
+            ]
+          },
+          "latency_ms": 949.6092796325684,
+          "cost_usd": 0.00033161,
+          "keyword_count": 27
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.24324324324324326,
+          "f1": 0.391304347826087,
+          "precision": 0.391304347826087,
+          "recall": 0.391304347826087,
+          "overlap_count": 9,
+          "model1_count": 23,
+          "model2_count": 23,
+          "union_count": 37
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.225,
+          "f1": 0.36734693877551017,
+          "precision": 0.391304347826087,
+          "recall": 0.34615384615384615,
+          "overlap_count": 9,
+          "model1_count": 23,
+          "model2_count": 26,
+          "union_count": 40
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.4,
+          "f1": 0.5714285714285715,
+          "precision": 0.6086956521739131,
+          "recall": 0.5384615384615384,
+          "overlap_count": 14,
+          "model1_count": 23,
+          "model2_count": 26,
+          "union_count": 35
+        }
+      },
+      "consensus": {
+        "all": [
+          "bank account",
+          "terrified",
+          "anxious",
+          "hardship program",
+          "overdraft fees",
+          "payment plan",
+          "frustrated",
+          "unemployed",
+          "overwhelmed",
+          "payment suspension",
+          "barely scraping by",
+          "student loan payments",
+          "outstanding fees",
+          "financial stress",
+          "loan payments",
+          "student loans",
+          "struggling",
+          "can't afford"
+        ],
+        "strong_consensus": [
+          "bank account",
+          "terrified",
+          "anxious",
+          "hardship program",
+          "frustrated",
+          "overwhelmed",
+          "barely scraping by"
+        ],
+        "moderate_consensus": [
+          "overdraft fees",
+          "payment plan",
+          "unemployed",
+          "payment suspension",
+          "student loan payments",
+          "outstanding fees",
+          "financial stress",
+          "loan payments",
+          "student loans",
+          "struggling",
+          "can't afford"
+        ],
+        "keyword_counts": {
+          "bank account": 3,
+          "terrified": 3,
+          "anxious": 3,
+          "hardship program": 3,
+          "overdraft fees": 2,
+          "payment plan": 2,
+          "frustrated": 3,
+          "unemployed": 2,
+          "overwhelmed": 3,
+          "payment suspension": 2,
+          "barely scraping by": 3,
+          "student loan payments": 2,
+          "outstanding fees": 2,
+          "financial stress": 2,
+          "loan payments": 2,
+          "student loans": 2,
+          "struggling": 2,
+          "can't afford": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.4782608695652174,
+          "recall": 0.6111111111111112,
+          "f1": 0.5365853658536586,
+          "total_keywords": 23,
+          "consensus_keywords": 18,
+          "unique_keywords": 12,
+          "unique_keyword_list": [
+            "unfreeze account",
+            "living off student loans",
+            "struggling financially",
+            "student loan",
+            "help with loans",
+            "no steady income",
+            "student loans suffocating",
+            "stressed",
+            "behind on payments",
+            "on the verge of losing apartment",
+            "account being frozen",
+            "can't afford to eat"
+          ]
+        },
+        "openai": {
+          "precision": 0.6956521739130435,
+          "recall": 0.8888888888888888,
+          "f1": 0.7804878048780488,
+          "total_keywords": 23,
+          "consensus_keywords": 18,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "temporary hardship arrangement",
+            "help with my loans",
+            "account is being frozen",
+            "unemployment",
+            "suffocating me",
+            "on the verge of losing my apartment",
+            "feeling hopeful"
+          ]
+        },
+        "groq": {
+          "precision": 0.6153846153846154,
+          "recall": 0.8888888888888888,
+          "f1": 0.7272727272727274,
+          "total_keywords": 26,
+          "consensus_keywords": 18,
+          "unique_keywords": 10,
+          "unique_keyword_list": [
+            "losing apartment",
+            "fix my account",
+            "job loss",
+            "help me",
+            "reduced payment plan",
+            "payment deferral",
+            "desperate",
+            "financial difficulties",
+            "suffocating",
+            "account freezing"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "6ac6ce38-a7e9-433f-b2fb-7b430482c109",
+      "conversation_length": 10,
+      "conversation_chars": 3469,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't make payments",
+              "dwindling savings"
+            ],
+            "crisis_risk": [
+              "run out of savings",
+              "high interest rates",
+              "credit card debt over $10,000"
+            ],
+            "requested_actions": [
+              "financial hardship program",
+              "payment deferral",
+              "reduced interest rates",
+              "contact hardship team"
+            ],
+            "life_events": [
+              "job loss",
+              "income loss"
+            ],
+            "emotional_state": [
+              "really scared",
+              "feeling overwhelmed",
+              "concerned"
+            ],
+            "account_financial": [
+              "credit card debt",
+              "savings account"
+            ]
+          },
+          "latency_ms": 4141.6308879852295,
+          "cost_usd": 0.008424000000000001,
+          "keyword_count": 17
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "credit card debt over $10,000",
+              "worried I'll get hit with really high interest rates",
+              "limited savings",
+              "dwindling fast",
+              "living off of it since I lost my job",
+              "scared I'll run out soon"
+            ],
+            "crisis_risk": [
+              "laid off from my job"
+            ],
+            "requested_actions": [
+              "financial hardship programs",
+              "reduced interest rates",
+              "payment deferrals",
+              "tailored repayment plans",
+              "contact our financial hardship team"
+            ],
+            "life_events": [
+              "job loss"
+            ],
+            "emotional_state": [
+              "really scared",
+              "feeling really overwhelmed"
+            ],
+            "account_financial": [
+              "credit card debt",
+              "savings account"
+            ]
+          },
+          "latency_ms": 4187.046766281128,
+          "cost_usd": 0.00425,
+          "keyword_count": 18
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "credit card debt",
+              "savings account"
+            ],
+            "crisis_risk": [
+              "high interest rates",
+              "run out of savings"
+            ],
+            "emotional_state": [
+              "scared",
+              "overwhelmed"
+            ],
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't afford",
+              "dwindling fast"
+            ],
+            "life_events": [
+              "job loss",
+              "lost my job"
+            ],
+            "requested_actions": [
+              "hardship assistance programs",
+              "reduced interest rates",
+              "payment deferrals",
+              "tailored repayment plans"
+            ]
+          },
+          "latency_ms": 856.9860458374023,
+          "cost_usd": 0.00025811000000000003,
+          "keyword_count": 15
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.25,
+          "f1": 0.39999999999999997,
+          "precision": 0.4117647058823529,
+          "recall": 0.3888888888888889,
+          "overlap_count": 7,
+          "model1_count": 17,
+          "model2_count": 18,
+          "union_count": 28
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.28,
+          "f1": 0.43749999999999994,
+          "precision": 0.4117647058823529,
+          "recall": 0.4666666666666667,
+          "overlap_count": 7,
+          "model1_count": 17,
+          "model2_count": 15,
+          "union_count": 25
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.32,
+          "f1": 0.4848484848484848,
+          "precision": 0.4444444444444444,
+          "recall": 0.5333333333333333,
+          "overlap_count": 8,
+          "model1_count": 18,
+          "model2_count": 15,
+          "union_count": 25
+        }
+      },
+      "consensus": {
+        "all": [
+          "reduced interest rates",
+          "job loss",
+          "struggling to make ends meet",
+          "credit card debt",
+          "run out of savings",
+          "savings account",
+          "credit card debt over $10,000",
+          "high interest rates",
+          "really scared",
+          "payment deferrals",
+          "tailored repayment plans",
+          "dwindling fast"
+        ],
+        "strong_consensus": [
+          "reduced interest rates",
+          "job loss",
+          "struggling to make ends meet",
+          "credit card debt",
+          "savings account"
+        ],
+        "moderate_consensus": [
+          "run out of savings",
+          "credit card debt over $10,000",
+          "high interest rates",
+          "really scared",
+          "payment deferrals",
+          "tailored repayment plans",
+          "dwindling fast"
+        ],
+        "keyword_counts": {
+          "reduced interest rates": 3,
+          "job loss": 3,
+          "struggling to make ends meet": 3,
+          "credit card debt": 3,
+          "run out of savings": 2,
+          "savings account": 3,
+          "credit card debt over $10,000": 2,
+          "high interest rates": 2,
+          "really scared": 2,
+          "payment deferrals": 2,
+          "tailored repayment plans": 2,
+          "dwindling fast": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.5294117647058824,
+          "recall": 0.75,
+          "f1": 0.6206896551724139,
+          "total_keywords": 17,
+          "consensus_keywords": 12,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "financial hardship program",
+            "can't make payments",
+            "concerned",
+            "feeling overwhelmed",
+            "payment deferral",
+            "contact hardship team",
+            "income loss",
+            "dwindling savings"
+          ]
+        },
+        "openai": {
+          "precision": 0.5555555555555556,
+          "recall": 0.8333333333333334,
+          "f1": 0.6666666666666667,
+          "total_keywords": 18,
+          "consensus_keywords": 12,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "contact our financial hardship team",
+            "financial hardship programs",
+            "laid off from my job",
+            "worried i'll get hit with really high interest rates",
+            "feeling really overwhelmed",
+            "scared i'll run out soon",
+            "limited savings",
+            "living off of it since i lost my job"
+          ]
+        },
+        "groq": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8333333333333334,
+          "f1": 0.7407407407407408,
+          "total_keywords": 15,
+          "consensus_keywords": 12,
+          "unique_keywords": 5,
+          "unique_keyword_list": [
+            "lost my job",
+            "can't afford",
+            "hardship assistance programs",
+            "scared",
+            "overwhelmed"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "7bf8d86d-6ed4-4401-953c-0a8d88553788",
+      "conversation_length": 10,
+      "conversation_chars": 2616,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "income dropped",
+              "barely scraping by",
+              "drowning in debt"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "depleted savings"
+            ],
+            "requested_actions": [
+              "hardship assistance",
+              "payment deferrals",
+              "restructuring loan",
+              "financial hardship specialist"
+            ],
+            "life_events": [
+              "job loss",
+              "lost job"
+            ],
+            "emotional_state": [
+              "struggling",
+              "drowning",
+              "need help",
+              "waiting for years"
+            ],
+            "account_financial": [
+              "variable interest rate mortgage",
+              "student loans"
+            ]
+          },
+          "latency_ms": 3586.6458415985107,
+          "cost_usd": 0.007749000000000001,
+          "keyword_count": 18
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "almost depleted",
+              "barely scraping by",
+              "drowning in debt"
+            ],
+            "crisis_risk": [
+              "job loss"
+            ],
+            "requested_actions": [
+              "help with my mortgage payments",
+              "temporary payment deferrals",
+              "restructuring your loan",
+              "setting up this appointment"
+            ],
+            "life_events": [
+              "job loss"
+            ],
+            "emotional_state": [
+              "challenging time",
+              "pressure you're under",
+              "waiting for help for years"
+            ],
+            "account_financial": [
+              "mortgage",
+              "variable interest rate mortgage",
+              "student loans"
+            ]
+          },
+          "latency_ms": 3635.864019393921,
+          "cost_usd": 0.0035050000000000003,
+          "keyword_count": 16
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "variable interest rate mortgage",
+              "student loans"
+            ],
+            "crisis_risk": [
+              "lost my job"
+            ],
+            "emotional_state": [
+              "anxious",
+              "desperate",
+              "struggling"
+            ],
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't afford",
+              "barely scraping by",
+              "drowning in debt"
+            ],
+            "life_events": [
+              "job loss"
+            ],
+            "requested_actions": [
+              "help with mortgage payments",
+              "temporary payment deferrals",
+              "adjusting repayment plan"
+            ]
+          },
+          "latency_ms": 763.6950016021729,
+          "cost_usd": 0.00023561,
+          "keyword_count": 14
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.23076923076923078,
+          "f1": 0.37500000000000006,
+          "precision": 0.35294117647058826,
+          "recall": 0.4,
+          "overlap_count": 6,
+          "model1_count": 17,
+          "model2_count": 15,
+          "union_count": 26
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.2916666666666667,
+          "f1": 0.45161290322580644,
+          "precision": 0.4117647058823529,
+          "recall": 0.5,
+          "overlap_count": 7,
+          "model1_count": 17,
+          "model2_count": 14,
+          "union_count": 24
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.3181818181818182,
+          "f1": 0.4827586206896552,
+          "precision": 0.4666666666666667,
+          "recall": 0.5,
+          "overlap_count": 7,
+          "model1_count": 15,
+          "model2_count": 14,
+          "union_count": 22
+        }
+      },
+      "consensus": {
+        "all": [
+          "job loss",
+          "struggling",
+          "struggling to make ends meet",
+          "variable interest rate mortgage",
+          "drowning in debt",
+          "barely scraping by",
+          "student loans",
+          "temporary payment deferrals"
+        ],
+        "strong_consensus": [
+          "job loss",
+          "struggling to make ends meet",
+          "variable interest rate mortgage",
+          "drowning in debt",
+          "barely scraping by",
+          "student loans"
+        ],
+        "moderate_consensus": [
+          "struggling",
+          "temporary payment deferrals"
+        ],
+        "keyword_counts": {
+          "job loss": 3,
+          "struggling": 2,
+          "struggling to make ends meet": 3,
+          "variable interest rate mortgage": 3,
+          "drowning in debt": 3,
+          "barely scraping by": 3,
+          "student loans": 3,
+          "temporary payment deferrals": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.4117647058823529,
+          "recall": 0.875,
+          "f1": 0.56,
+          "total_keywords": 17,
+          "consensus_keywords": 8,
+          "unique_keywords": 10,
+          "unique_keyword_list": [
+            "payment deferrals",
+            "depleted savings",
+            "income dropped",
+            "financial hardship specialist",
+            "need help",
+            "waiting for years",
+            "hardship assistance",
+            "lost job",
+            "drowning",
+            "restructuring loan"
+          ]
+        },
+        "openai": {
+          "precision": 0.4666666666666667,
+          "recall": 0.875,
+          "f1": 0.608695652173913,
+          "total_keywords": 15,
+          "consensus_keywords": 8,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "restructuring your loan",
+            "challenging time",
+            "mortgage",
+            "pressure you're under",
+            "setting up this appointment",
+            "waiting for help for years",
+            "help with my mortgage payments",
+            "almost depleted"
+          ]
+        },
+        "groq": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "total_keywords": 14,
+          "consensus_keywords": 8,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "help with mortgage payments",
+            "adjusting repayment plan",
+            "lost my job",
+            "can't afford",
+            "desperate",
+            "anxious"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "920a5e53-f858-4b8f-b947-5ba2bf137b2c",
+      "conversation_length": 16,
+      "conversation_chars": 4704,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't afford",
+              "significant debt"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "high debt burden"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "hardship program",
+              "modify payments"
+            ],
+            "life_events": [
+              "job loss",
+              "income reduction"
+            ],
+            "emotional_state": [
+              "feeling stressed",
+              "anxious",
+              "feeling a bit better"
+            ],
+            "account_financial": [
+              "credit card debt",
+              "mortgage",
+              "student loan"
+            ]
+          },
+          "latency_ms": 3979.929208755493,
+          "cost_usd": 0.009027,
+          "keyword_count": 16
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "credit card debt",
+              "struggling to make ends meet",
+              "need help with payment plan"
+            ],
+            "crisis_risk": [
+              "lost my job"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "hardship program"
+            ],
+            "life_events": [
+              "job loss"
+            ],
+            "emotional_state": [
+              "stressed",
+              "anxious",
+              "feeling a bit better"
+            ],
+            "account_financial": [
+              "credit card",
+              "mortgage",
+              "student loan"
+            ]
+          },
+          "latency_ms": 3247.5388050079346,
+          "cost_usd": 0.004465,
+          "keyword_count": 13
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "credit card debt",
+              "mortgage",
+              "student loan"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "struggling to make ends meet"
+            ],
+            "emotional_state": [
+              "stressed",
+              "anxious"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling to make ends meet",
+              "feeling stressed",
+              "feeling anxious"
+            ],
+            "life_events": [
+              "job loss"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "hardship program"
+            ]
+          },
+          "latency_ms": 759.7899436950684,
+          "cost_usd": 0.00028483,
+          "keyword_count": 14
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.47368421052631576,
+          "f1": 0.6428571428571429,
+          "precision": 0.6,
+          "recall": 0.6923076923076923,
+          "overlap_count": 9,
+          "model1_count": 15,
+          "model2_count": 13,
+          "union_count": 19
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.5882352941176471,
+          "f1": 0.7407407407407408,
+          "precision": 0.6666666666666666,
+          "recall": 0.8333333333333334,
+          "overlap_count": 10,
+          "model1_count": 15,
+          "model2_count": 12,
+          "union_count": 17
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.5625,
+          "f1": 0.7199999999999999,
+          "precision": 0.6923076923076923,
+          "recall": 0.75,
+          "overlap_count": 9,
+          "model1_count": 13,
+          "model2_count": 12,
+          "union_count": 16
+        }
+      },
+      "consensus": {
+        "all": [
+          "job loss",
+          "mortgage",
+          "feeling a bit better",
+          "struggling to make ends meet",
+          "student loan",
+          "hardship program",
+          "can't afford",
+          "credit card debt",
+          "anxious",
+          "payment plan",
+          "feeling stressed",
+          "stressed"
+        ],
+        "strong_consensus": [
+          "job loss",
+          "mortgage",
+          "struggling to make ends meet",
+          "student loan",
+          "hardship program",
+          "credit card debt",
+          "anxious",
+          "payment plan"
+        ],
+        "moderate_consensus": [
+          "feeling a bit better",
+          "can't afford",
+          "feeling stressed",
+          "stressed"
+        ],
+        "keyword_counts": {
+          "job loss": 3,
+          "mortgage": 3,
+          "feeling a bit better": 2,
+          "struggling to make ends meet": 3,
+          "student loan": 3,
+          "hardship program": 3,
+          "can't afford": 2,
+          "credit card debt": 3,
+          "anxious": 3,
+          "payment plan": 3,
+          "feeling stressed": 2,
+          "stressed": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.7333333333333333,
+          "recall": 0.9166666666666666,
+          "f1": 0.8148148148148148,
+          "total_keywords": 15,
+          "consensus_keywords": 12,
+          "unique_keywords": 4,
+          "unique_keyword_list": [
+            "high debt burden",
+            "significant debt",
+            "income reduction",
+            "modify payments"
+          ]
+        },
+        "openai": {
+          "precision": 0.7692307692307693,
+          "recall": 0.8333333333333334,
+          "f1": 0.8,
+          "total_keywords": 13,
+          "consensus_keywords": 12,
+          "unique_keywords": 3,
+          "unique_keyword_list": [
+            "need help with payment plan",
+            "lost my job",
+            "credit card"
+          ]
+        },
+        "groq": {
+          "precision": 0.9166666666666666,
+          "recall": 0.9166666666666666,
+          "f1": 0.9166666666666666,
+          "total_keywords": 12,
+          "consensus_keywords": 12,
+          "unique_keywords": 1,
+          "unique_keyword_list": [
+            "feeling anxious"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "ff54e272-c5b1-4518-82a1-f9b94328474b",
+      "conversation_length": 16,
+      "conversation_chars": 4343,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "getting by on reduced hours",
+              "reduced pay"
+            ],
+            "crisis_risk": [
+              "upcoming due date",
+              "desperate"
+            ],
+            "requested_actions": [
+              "payment arrangement",
+              "payment deferral",
+              "hardship program"
+            ],
+            "life_events": [
+              "job loss",
+              "company restructuring"
+            ],
+            "emotional_state": [
+              "really anxious",
+              "huge weight off my shoulders",
+              "getting desperate"
+            ],
+            "account_financial": [
+              "mortgage",
+              "$20,000 balance",
+              "$1,800 monthly income"
+            ]
+          },
+          "latency_ms": 4271.828889846802,
+          "cost_usd": 0.009056999999999999,
+          "keyword_count": 16
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "really struggling",
+              "really anxious",
+              "really struggling to make ends meet",
+              "huge weight off my shoulders"
+            ],
+            "crisis_risk": [
+              "upcoming payment due date",
+              "next payment due date is in 7 days",
+              "this is a one-time hardship situation"
+            ],
+            "requested_actions": [
+              "payment arrangement",
+              "payment deferral",
+              "temporary reduction in payments",
+              "set up the deferral"
+            ],
+            "life_events": [
+              "lost my job",
+              "company restructuring"
+            ],
+            "emotional_state": [
+              "anxious",
+              "getting a bit desperate",
+              "huge relief"
+            ],
+            "account_financial": [
+              "mortgage",
+              "outstanding balance",
+              "monthly income"
+            ]
+          },
+          "latency_ms": 3422.091007232666,
+          "cost_usd": 0.00477,
+          "keyword_count": 20
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "outstanding balance"
+            ],
+            "crisis_risk": [
+              "desperate",
+              "anxious"
+            ],
+            "emotional_state": [
+              "anxious",
+              "desperate",
+              "hopeful",
+              "relieved",
+              "grateful"
+            ],
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't afford"
+            ],
+            "life_events": [
+              "job loss",
+              "reduced hours",
+              "reduced pay"
+            ],
+            "requested_actions": [
+              "payment arrangement",
+              "payment deferral",
+              "hardship program"
+            ]
+          },
+          "latency_ms": 740.6759262084961,
+          "cost_usd": 0.00028255,
+          "keyword_count": 17
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.2413793103448276,
+          "f1": 0.38888888888888884,
+          "precision": 0.4375,
+          "recall": 0.35,
+          "overlap_count": 7,
+          "model1_count": 16,
+          "model2_count": 20,
+          "union_count": 29
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.34782608695652173,
+          "f1": 0.5161290322580646,
+          "precision": 0.5,
+          "recall": 0.5333333333333333,
+          "overlap_count": 8,
+          "model1_count": 16,
+          "model2_count": 15,
+          "union_count": 23
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.20689655172413793,
+          "f1": 0.34285714285714286,
+          "precision": 0.3,
+          "recall": 0.4,
+          "overlap_count": 6,
+          "model1_count": 20,
+          "model2_count": 15,
+          "union_count": 29
+        }
+      },
+      "consensus": {
+        "all": [
+          "job loss",
+          "mortgage",
+          "really anxious",
+          "struggling to make ends meet",
+          "huge weight off my shoulders",
+          "payment arrangement",
+          "company restructuring",
+          "payment deferral",
+          "desperate",
+          "reduced pay",
+          "hardship program",
+          "anxious",
+          "outstanding balance"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "struggling to make ends meet",
+          "payment arrangement",
+          "payment deferral"
+        ],
+        "moderate_consensus": [
+          "job loss",
+          "really anxious",
+          "huge weight off my shoulders",
+          "company restructuring",
+          "desperate",
+          "reduced pay",
+          "hardship program",
+          "anxious",
+          "outstanding balance"
+        ],
+        "keyword_counts": {
+          "job loss": 2,
+          "mortgage": 3,
+          "really anxious": 2,
+          "struggling to make ends meet": 3,
+          "huge weight off my shoulders": 2,
+          "payment arrangement": 3,
+          "company restructuring": 2,
+          "payment deferral": 3,
+          "desperate": 2,
+          "reduced pay": 2,
+          "hardship program": 2,
+          "anxious": 2,
+          "outstanding balance": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6875,
+          "recall": 0.8461538461538461,
+          "f1": 0.7586206896551724,
+          "total_keywords": 16,
+          "consensus_keywords": 13,
+          "unique_keywords": 5,
+          "unique_keyword_list": [
+            "getting desperate",
+            "$1,800 monthly income",
+            "upcoming due date",
+            "$20,000 balance",
+            "getting by on reduced hours"
+          ]
+        },
+        "openai": {
+          "precision": 0.45,
+          "recall": 0.6923076923076923,
+          "f1": 0.5454545454545455,
+          "total_keywords": 20,
+          "consensus_keywords": 13,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "temporary reduction in payments",
+            "huge relief",
+            "next payment due date is in 7 days",
+            "lost my job",
+            "set up the deferral",
+            "really struggling to make ends meet",
+            "monthly income",
+            "really struggling",
+            "this is a one-time hardship situation",
+            "upcoming payment due date",
+            "getting a bit desperate"
+          ]
+        },
+        "groq": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7692307692307693,
+          "f1": 0.7142857142857142,
+          "total_keywords": 15,
+          "consensus_keywords": 13,
+          "unique_keywords": 5,
+          "unique_keyword_list": [
+            "grateful",
+            "relieved",
+            "hopeful",
+            "can't afford",
+            "reduced hours"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "982e372c-3e98-4987-bbc1-23e05560bb7f",
+      "conversation_length": 10,
+      "conversation_chars": 4191,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make payments",
+              "can't make ends meet",
+              "income has taken a hit"
+            ],
+            "crisis_risk": [
+              "worried about missing payments",
+              "damage to credit score",
+              "job insecurity"
+            ],
+            "requested_actions": [
+              "payment deferral",
+              "suspend payments",
+              "reduce mortgage payments",
+              "hardship assistance request"
+            ],
+            "life_events": [
+              "job insecurity",
+              "income decrease"
+            ],
+            "emotional_state": [
+              "worried",
+              "struggling",
+              "need reassurance"
+            ],
+            "account_financial": [
+              "fixed-rate mortgage",
+              "mortgage payments"
+            ]
+          },
+          "latency_ms": 4517.347812652588,
+          "cost_usd": 0.008604,
+          "keyword_count": 17
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make mortgage payments",
+              "financial strain",
+              "worried about how I'll make ends meet",
+              "really struggling to keep up with payments",
+              "struggling with these payments for months"
+            ],
+            "crisis_risk": [
+              "missing payments causing further damage to my credit score"
+            ],
+            "requested_actions": [
+              "temporarily suspend or reduce my mortgage payments",
+              "temporary payment deferral",
+              "submit a hardship assistance request"
+            ],
+            "life_events": [
+              "decrease in my income",
+              "job insecurity"
+            ],
+            "emotional_state": [
+              "worried",
+              "not very reassuring",
+              "need something concrete",
+              "appreciate your support and understanding"
+            ],
+            "account_financial": [
+              "mortgage",
+              "fixed-rate mortgage"
+            ]
+          },
+          "latency_ms": 4660.67099571228,
+          "cost_usd": 0.00444,
+          "keyword_count": 17
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage payments",
+              "fixed-rate mortgage"
+            ],
+            "crisis_risk": [
+              "miss payments",
+              "damage to credit score",
+              "late fees or penalties"
+            ],
+            "emotional_state": [
+              "worried",
+              "struggling",
+              "anxious"
+            ],
+            "financial_distress": [
+              "struggling to make mortgage payments",
+              "financial strain",
+              "can't afford",
+              "struggling"
+            ],
+            "life_events": [
+              "job insecurity",
+              "decrease in income",
+              "inflation"
+            ],
+            "requested_actions": [
+              "temporarily suspend mortgage payments",
+              "reduce mortgage payments",
+              "payment deferral",
+              "hardship assistance program"
+            ]
+          },
+          "latency_ms": 766.2150859832764,
+          "cost_usd": 0.00027337,
+          "keyword_count": 19
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.1,
+          "f1": 0.1818181818181818,
+          "precision": 0.1875,
+          "recall": 0.17647058823529413,
+          "overlap_count": 3,
+          "model1_count": 16,
+          "model2_count": 17,
+          "union_count": 30
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.3076923076923077,
+          "f1": 0.47058823529411764,
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "overlap_count": 8,
+          "model1_count": 16,
+          "model2_count": 18,
+          "union_count": 26
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.16666666666666666,
+          "f1": 0.28571428571428575,
+          "precision": 0.29411764705882354,
+          "recall": 0.2777777777777778,
+          "overlap_count": 5,
+          "model1_count": 17,
+          "model2_count": 18,
+          "union_count": 30
+        }
+      },
+      "consensus": {
+        "all": [
+          "struggling",
+          "damage to credit score",
+          "job insecurity",
+          "mortgage payments",
+          "fixed-rate mortgage",
+          "reduce mortgage payments",
+          "payment deferral",
+          "worried",
+          "struggling to make mortgage payments",
+          "financial strain"
+        ],
+        "strong_consensus": [
+          "job insecurity",
+          "fixed-rate mortgage",
+          "worried"
+        ],
+        "moderate_consensus": [
+          "struggling",
+          "damage to credit score",
+          "mortgage payments",
+          "reduce mortgage payments",
+          "payment deferral",
+          "struggling to make mortgage payments",
+          "financial strain"
+        ],
+        "keyword_counts": {
+          "struggling": 2,
+          "damage to credit score": 2,
+          "job insecurity": 3,
+          "mortgage payments": 2,
+          "fixed-rate mortgage": 3,
+          "reduce mortgage payments": 2,
+          "payment deferral": 2,
+          "worried": 3,
+          "struggling to make mortgage payments": 2,
+          "financial strain": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.6153846153846154,
+          "total_keywords": 16,
+          "consensus_keywords": 10,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "need reassurance",
+            "income has taken a hit",
+            "can't make ends meet",
+            "hardship assistance request",
+            "worried about missing payments",
+            "income decrease",
+            "suspend payments",
+            "struggling to make payments"
+          ]
+        },
+        "openai": {
+          "precision": 0.29411764705882354,
+          "recall": 0.5,
+          "f1": 0.37037037037037035,
+          "total_keywords": 17,
+          "consensus_keywords": 10,
+          "unique_keywords": 12,
+          "unique_keyword_list": [
+            "temporarily suspend or reduce my mortgage payments",
+            "decrease in my income",
+            "mortgage",
+            "struggling with these payments for months",
+            "worried about how i'll make ends meet",
+            "not very reassuring",
+            "appreciate your support and understanding",
+            "missing payments causing further damage to my credit score",
+            "temporary payment deferral",
+            "need something concrete",
+            "submit a hardship assistance request",
+            "really struggling to keep up with payments"
+          ]
+        },
+        "groq": {
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "f1": 0.7142857142857143,
+          "total_keywords": 18,
+          "consensus_keywords": 10,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "inflation",
+            "miss payments",
+            "can't afford",
+            "decrease in income",
+            "late fees or penalties",
+            "anxious",
+            "temporarily suspend mortgage payments",
+            "hardship assistance program"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "d16f87ca-8010-44ae-83a2-aaced926e03c",
+      "conversation_length": 18,
+      "conversation_chars": 6802,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "huge student loan debt",
+              "no income right now"
+            ],
+            "crisis_risk": [
+              "laid off",
+              "mortgage due soon",
+              "fall behind on payments"
+            ],
+            "requested_actions": [
+              "temporary hardship program",
+              "mortgage hardship program",
+              "debt consolidation",
+              "payment suspension",
+              "payment reduction"
+            ],
+            "life_events": [
+              "job loss",
+              "unemployment"
+            ],
+            "emotional_state": [
+              "really worried",
+              "scared",
+              "anxious",
+              "overwhelmed"
+            ],
+            "account_financial": [
+              "mortgage",
+              "student loan",
+              "credit score"
+            ]
+          },
+          "latency_ms": 4569.164752960205,
+          "cost_usd": 0.010515,
+          "keyword_count": 21
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "worried about my situation",
+              "job loss",
+              "huge student loan debt",
+              "not getting any other income",
+              "financial situation is quite challenging",
+              "overwhelmed",
+              "scared about my credit score",
+              "still worried about my credit score",
+              "still unsure about this",
+              "worried about my financial future"
+            ],
+            "crisis_risk": [
+              "mortgage is due soon",
+              "due date is in a week"
+            ],
+            "requested_actions": [
+              "temporary hardship program",
+              "confirm that you can temporarily reduce or suspend my mortgage payments",
+              "explain the next steps to get you set up with the Mortgage Hardship Program",
+              "speak with a specialist"
+            ],
+            "life_events": [
+              "laid off from my job"
+            ],
+            "emotional_state": [
+              "anxious",
+              "scared",
+              "overwhelmed",
+              "worried"
+            ],
+            "account_financial": [
+              "mortgage",
+              "student loan debt",
+              "Debt Consolidation Program",
+              "Mortgage Hardship Program"
+            ]
+          },
+          "latency_ms": 5182.823181152344,
+          "cost_usd": 0.006702500000000001,
+          "keyword_count": 25
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "student loan",
+              "credit score"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "mortgage due",
+              "student loan debt",
+              "foreclosure",
+              "eviction"
+            ],
+            "emotional_state": [
+              "scared",
+              "anxious",
+              "worried",
+              "overwhelmed"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "financial pressure",
+              "overwhelmed",
+              "worried"
+            ],
+            "life_events": [
+              "job loss",
+              "student loan debt",
+              "mortgage balance"
+            ],
+            "requested_actions": [
+              "temporary hardship program",
+              "payment plan",
+              "debt consolidation",
+              "mortgage hardship program"
+            ]
+          },
+          "latency_ms": 840.4018878936768,
+          "cost_usd": 0.00034252999999999996,
+          "keyword_count": 24
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.21621621621621623,
+          "f1": 0.35555555555555557,
+          "precision": 0.38095238095238093,
+          "recall": 0.3333333333333333,
+          "overlap_count": 8,
+          "model1_count": 21,
+          "model2_count": 24,
+          "union_count": 37
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.41379310344827586,
+          "f1": 0.5853658536585366,
+          "precision": 0.5714285714285714,
+          "recall": 0.6,
+          "overlap_count": 12,
+          "model1_count": 21,
+          "model2_count": 20,
+          "union_count": 29
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.2571428571428571,
+          "f1": 0.4090909090909091,
+          "precision": 0.375,
+          "recall": 0.45,
+          "overlap_count": 9,
+          "model1_count": 24,
+          "model2_count": 20,
+          "union_count": 35
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage",
+          "student loan",
+          "scared",
+          "anxious",
+          "struggling",
+          "huge student loan debt",
+          "job loss",
+          "can't afford",
+          "mortgage hardship program",
+          "overwhelmed",
+          "credit score",
+          "temporary hardship program",
+          "debt consolidation",
+          "worried",
+          "student loan debt"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "scared",
+          "anxious",
+          "job loss",
+          "mortgage hardship program",
+          "overwhelmed",
+          "temporary hardship program"
+        ],
+        "moderate_consensus": [
+          "student loan",
+          "struggling",
+          "huge student loan debt",
+          "can't afford",
+          "credit score",
+          "debt consolidation",
+          "worried",
+          "student loan debt"
+        ],
+        "keyword_counts": {
+          "mortgage": 3,
+          "student loan": 2,
+          "scared": 3,
+          "anxious": 3,
+          "struggling": 2,
+          "huge student loan debt": 2,
+          "job loss": 3,
+          "can't afford": 2,
+          "mortgage hardship program": 3,
+          "overwhelmed": 3,
+          "credit score": 2,
+          "temporary hardship program": 3,
+          "debt consolidation": 2,
+          "worried": 2,
+          "student loan debt": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6190476190476191,
+          "recall": 0.8666666666666667,
+          "f1": 0.7222222222222222,
+          "total_keywords": 21,
+          "consensus_keywords": 15,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "laid off",
+            "mortgage due soon",
+            "unemployment",
+            "payment reduction",
+            "really worried",
+            "fall behind on payments",
+            "no income right now",
+            "payment suspension"
+          ]
+        },
+        "openai": {
+          "precision": 0.4166666666666667,
+          "recall": 0.6666666666666666,
+          "f1": 0.5128205128205129,
+          "total_keywords": 24,
+          "consensus_keywords": 15,
+          "unique_keywords": 14,
+          "unique_keyword_list": [
+            "still worried about my credit score",
+            "worried about my situation",
+            "scared about my credit score",
+            "explain the next steps to get you set up with the mortgage hardship program",
+            "confirm that you can temporarily reduce or suspend my mortgage payments",
+            "due date is in a week",
+            "still unsure about this",
+            "speak with a specialist",
+            "laid off from my job",
+            "mortgage is due soon",
+            "not getting any other income",
+            "financial situation is quite challenging",
+            "debt consolidation program",
+            "worried about my financial future"
+          ]
+        },
+        "groq": {
+          "precision": 0.7,
+          "recall": 0.9333333333333333,
+          "f1": 0.8,
+          "total_keywords": 20,
+          "consensus_keywords": 15,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "mortgage balance",
+            "mortgage due",
+            "financial pressure",
+            "foreclosure",
+            "eviction",
+            "payment plan"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "436411f5-d7f4-421f-83d3-d115c63cfb6e",
+      "conversation_length": 50,
+      "conversation_chars": 11448,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "barely scraping by",
+              "debt cycle"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "no savings left",
+              "huge pile of debt"
+            ],
+            "requested_actions": [
+              "lower monthly payments",
+              "hardship program",
+              "debt relief",
+              "payment suspension"
+            ],
+            "life_events": [
+              "job loss",
+              "living off savings"
+            ],
+            "emotional_state": [
+              "freaking out",
+              "worried",
+              "frustrated",
+              "overwhelmed"
+            ],
+            "account_financial": [
+              "private student loan",
+              "student loans",
+              "mortgage payments"
+            ]
+          },
+          "latency_ms": 4852.676868438721,
+          "cost_usd": 0.013854,
+          "keyword_count": 20
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "huge pile of debt",
+              "student loans are killing me",
+              "barely scraping by",
+              "no savings left",
+              "financial stress",
+              "overwhelmed",
+              "worry about signing anything"
+            ],
+            "crisis_risk": [],
+            "requested_actions": [
+              "help with my account",
+              "lower my monthly payments",
+              "Hardship Assistance Program",
+              "application process",
+              "sign up for the program",
+              "send someone over here",
+              "send it to me via email"
+            ],
+            "life_events": [
+              "laid off from my job"
+            ],
+            "emotional_state": [
+              "freaking out",
+              "frustrated",
+              "worried"
+            ],
+            "account_financial": [
+              "student loans",
+              "private student loan",
+              "mortgage payments"
+            ]
+          },
+          "latency_ms": 5315.035104751587,
+          "cost_usd": 0.008445000000000001,
+          "keyword_count": 21
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "student loan",
+              "private student loan"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "laidoff"
+            ],
+            "emotional_state": [
+              "freaking out",
+              "desperate",
+              "overwhelmed"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "huge pile of debt"
+            ],
+            "life_events": [
+              "job loss",
+              "laidoff"
+            ],
+            "requested_actions": [
+              "lower monthly payments",
+              "hardship program",
+              "assistance"
+            ]
+          },
+          "latency_ms": 859.5881462097168,
+          "cost_usd": 0.00045612000000000007,
+          "keyword_count": 15
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.3333333333333333,
+          "f1": 0.5,
+          "precision": 0.5263157894736842,
+          "recall": 0.47619047619047616,
+          "overlap_count": 10,
+          "model1_count": 19,
+          "model2_count": 21,
+          "union_count": 30
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.391304347826087,
+          "f1": 0.5625,
+          "precision": 0.47368421052631576,
+          "recall": 0.6923076923076923,
+          "overlap_count": 9,
+          "model1_count": 19,
+          "model2_count": 13,
+          "union_count": 23
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.13333333333333333,
+          "f1": 0.23529411764705882,
+          "precision": 0.19047619047619047,
+          "recall": 0.3076923076923077,
+          "overlap_count": 4,
+          "model1_count": 21,
+          "model2_count": 13,
+          "union_count": 30
+        }
+      },
+      "consensus": {
+        "all": [
+          "huge pile of debt",
+          "no savings left",
+          "freaking out",
+          "lower monthly payments",
+          "student loans",
+          "hardship program",
+          "struggling",
+          "mortgage payments",
+          "worried",
+          "frustrated",
+          "private student loan",
+          "job loss",
+          "can't afford",
+          "overwhelmed",
+          "barely scraping by"
+        ],
+        "strong_consensus": [
+          "huge pile of debt",
+          "freaking out",
+          "private student loan",
+          "overwhelmed"
+        ],
+        "moderate_consensus": [
+          "no savings left",
+          "lower monthly payments",
+          "student loans",
+          "hardship program",
+          "struggling",
+          "mortgage payments",
+          "worried",
+          "frustrated",
+          "job loss",
+          "can't afford",
+          "barely scraping by"
+        ],
+        "keyword_counts": {
+          "huge pile of debt": 3,
+          "no savings left": 2,
+          "freaking out": 3,
+          "lower monthly payments": 2,
+          "student loans": 2,
+          "hardship program": 2,
+          "struggling": 2,
+          "mortgage payments": 2,
+          "worried": 2,
+          "frustrated": 2,
+          "private student loan": 3,
+          "job loss": 2,
+          "can't afford": 2,
+          "overwhelmed": 3,
+          "barely scraping by": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.7894736842105263,
+          "recall": 1.0,
+          "f1": 0.8823529411764706,
+          "total_keywords": 19,
+          "consensus_keywords": 15,
+          "unique_keywords": 4,
+          "unique_keyword_list": [
+            "living off savings",
+            "payment suspension",
+            "debt cycle",
+            "debt relief"
+          ]
+        },
+        "openai": {
+          "precision": 0.47619047619047616,
+          "recall": 0.6666666666666666,
+          "f1": 0.5555555555555556,
+          "total_keywords": 21,
+          "consensus_keywords": 15,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "sign up for the program",
+            "lower my monthly payments",
+            "send it to me via email",
+            "laid off from my job",
+            "help with my account",
+            "application process",
+            "hardship assistance program",
+            "student loans are killing me",
+            "financial stress",
+            "worry about signing anything",
+            "send someone over here"
+          ]
+        },
+        "groq": {
+          "precision": 0.6923076923076923,
+          "recall": 0.6,
+          "f1": 0.6428571428571429,
+          "total_keywords": 13,
+          "consensus_keywords": 15,
+          "unique_keywords": 4,
+          "unique_keyword_list": [
+            "student loan",
+            "laidoff",
+            "assistance",
+            "desperate"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "448ccea9-d998-4f3d-ab55-70a4c08ecafc",
+      "conversation_length": 16,
+      "conversation_chars": 6508,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make payments",
+              "can't afford",
+              "barely scraping by",
+              "huge loan payments"
+            ],
+            "crisis_risk": [
+              "overwhelming debt",
+              "interest adding up",
+              "mental health toll"
+            ],
+            "requested_actions": [
+              "income-driven repayment",
+              "PAYE application",
+              "lower monthly payments",
+              "payment plan"
+            ],
+            "life_events": [
+              "job loss",
+              "unemployment",
+              "single parent"
+            ],
+            "emotional_state": [
+              "overwhelmed",
+              "stressed",
+              "worried"
+            ],
+            "account_financial": [
+              "student loan",
+              "federal loan",
+              "unemployment benefits"
+            ]
+          },
+          "latency_ms": 5446.158885955811,
+          "cost_usd": 0.010524,
+          "keyword_count": 20
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make payments",
+              "barely scraping by",
+              "not enough to cover my loan payments",
+              "huge loan payments"
+            ],
+            "crisis_risk": [
+              "overwhelmed",
+              "significant challenge",
+              "stressful and overwhelming"
+            ],
+            "requested_actions": [
+              "explore options",
+              "confirm family size",
+              "explain details of these plans",
+              "walk me through the application process"
+            ],
+            "life_events": [
+              "lost my job",
+              "financial assistance from my parents"
+            ],
+            "emotional_state": [
+              "taking a toll on my mental health",
+              "worried about how I'll provide for him",
+              "huge weight off my shoulders",
+              "feeling more hopeful"
+            ],
+            "account_financial": [
+              "student loan debt",
+              "unemployment benefits",
+              "federal loan",
+              "Income-Based Repayment",
+              "Pay As You Earn"
+            ]
+          },
+          "latency_ms": 6557.531833648682,
+          "cost_usd": 0.0060175,
+          "keyword_count": 22
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "student loan debt",
+              "federal loan",
+              "monthly payment"
+            ],
+            "crisis_risk": [
+              "overwhelmed",
+              "stress",
+              "anxious"
+            ],
+            "emotional_state": [
+              "stressed",
+              "overwhelmed",
+              "anxious",
+              "desperate"
+            ],
+            "financial_distress": [
+              "struggling to make payments",
+              "can't afford",
+              "financial hardship"
+            ],
+            "life_events": [
+              "lost job",
+              "unemployment benefits",
+              "single parent"
+            ],
+            "requested_actions": [
+              "deferment",
+              "forbearance",
+              "income-driven repayment plans"
+            ]
+          },
+          "latency_ms": 793.5910224914551,
+          "cost_usd": 0.00033285,
+          "keyword_count": 19
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.16666666666666666,
+          "f1": 0.28571428571428564,
+          "precision": 0.3,
+          "recall": 0.2727272727272727,
+          "overlap_count": 6,
+          "model1_count": 20,
+          "model2_count": 22,
+          "union_count": 36
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.23333333333333334,
+          "f1": 0.37837837837837834,
+          "precision": 0.35,
+          "recall": 0.4117647058823529,
+          "overlap_count": 7,
+          "model1_count": 20,
+          "model2_count": 17,
+          "union_count": 30
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.14705882352941177,
+          "f1": 0.25641025641025644,
+          "precision": 0.22727272727272727,
+          "recall": 0.29411764705882354,
+          "overlap_count": 5,
+          "model1_count": 22,
+          "model2_count": 17,
+          "union_count": 34
+        }
+      },
+      "consensus": {
+        "all": [
+          "unemployment benefits",
+          "huge loan payments",
+          "federal loan",
+          "struggling to make payments",
+          "single parent",
+          "can't afford",
+          "overwhelmed",
+          "stressed",
+          "barely scraping by",
+          "student loan debt"
+        ],
+        "strong_consensus": [
+          "unemployment benefits",
+          "federal loan",
+          "struggling to make payments",
+          "overwhelmed"
+        ],
+        "moderate_consensus": [
+          "huge loan payments",
+          "single parent",
+          "can't afford",
+          "stressed",
+          "barely scraping by",
+          "student loan debt"
+        ],
+        "keyword_counts": {
+          "unemployment benefits": 3,
+          "huge loan payments": 2,
+          "federal loan": 3,
+          "struggling to make payments": 3,
+          "single parent": 2,
+          "can't afford": 2,
+          "overwhelmed": 3,
+          "stressed": 2,
+          "barely scraping by": 2,
+          "student loan debt": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.45,
+          "recall": 0.9,
+          "f1": 0.6,
+          "total_keywords": 20,
+          "consensus_keywords": 10,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "job loss",
+            "mental health toll",
+            "unemployment",
+            "student loan",
+            "interest adding up",
+            "income-driven repayment",
+            "worried",
+            "paye application",
+            "overwhelming debt",
+            "lower monthly payments",
+            "payment plan"
+          ]
+        },
+        "openai": {
+          "precision": 0.3181818181818182,
+          "recall": 0.7,
+          "f1": 0.4375,
+          "total_keywords": 22,
+          "consensus_keywords": 10,
+          "unique_keywords": 15,
+          "unique_keyword_list": [
+            "income-based repayment",
+            "explore options",
+            "financial assistance from my parents",
+            "pay as you earn",
+            "walk me through the application process",
+            "lost my job",
+            "feeling more hopeful",
+            "huge weight off my shoulders",
+            "not enough to cover my loan payments",
+            "taking a toll on my mental health",
+            "confirm family size",
+            "significant challenge",
+            "stressful and overwhelming",
+            "worried about how i'll provide for him",
+            "explain details of these plans"
+          ]
+        },
+        "groq": {
+          "precision": 0.47058823529411764,
+          "recall": 0.8,
+          "f1": 0.5925925925925927,
+          "total_keywords": 17,
+          "consensus_keywords": 10,
+          "unique_keywords": 9,
+          "unique_keyword_list": [
+            "deferment",
+            "monthly payment",
+            "forbearance",
+            "lost job",
+            "income-driven repayment plans",
+            "stress",
+            "anxious",
+            "desperate",
+            "financial hardship"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "f1fc0514-5a25-4578-882d-e151088b90ec",
+      "conversation_length": 50,
+      "conversation_chars": 10957,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "barely covering rent",
+              "struggling with payments"
+            ],
+            "crisis_risk": [
+              "going to lose home",
+              "life is falling apart"
+            ],
+            "requested_actions": [
+              "talk to account manager",
+              "get help",
+              "fix account"
+            ],
+            "life_events": [
+              "job loss",
+              "student loan burden"
+            ],
+            "emotional_state": [
+              "frustrated",
+              "desperate",
+              "anxious",
+              "overwhelmed"
+            ],
+            "account_financial": [
+              "student loan",
+              "mortgage",
+              "bank account"
+            ]
+          },
+          "latency_ms": 4610.269069671631,
+          "cost_usd": 0.013329,
+          "keyword_count": 17
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "massive student loan",
+              "barely covering my rent",
+              "financial stress",
+              "job loss",
+              "losing my home",
+              "my life is falling apart"
+            ],
+            "crisis_risk": [
+              "rent is due in 2 weeks",
+              "potential fraud",
+              "urgent situation"
+            ],
+            "requested_actions": [
+              "loan options",
+              "payment deferrals",
+              "restructuring plans",
+              "contacting fraud department",
+              "speak to a manager",
+              "contact a financial advisor"
+            ],
+            "life_events": [
+              "lost my job"
+            ],
+            "emotional_state": [
+              "frustration",
+              "distress",
+              "overwhelming situation",
+              "no one cares"
+            ],
+            "account_financial": [
+              "student loan",
+              "account manager",
+              "financial hardship department",
+              "mortgage assistance programs"
+            ]
+          },
+          "latency_ms": 4489.753007888794,
+          "cost_usd": 0.007975000000000001,
+          "keyword_count": 24
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "student loan",
+              "account manager"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "rent due",
+              "losing home"
+            ],
+            "emotional_state": [
+              "frustrated",
+              "anxious",
+              "desperate"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "barely covering",
+              "losing home",
+              "life falling apart"
+            ],
+            "life_events": [
+              "job loss",
+              "student loan"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "hardship program",
+              "loan options"
+            ]
+          },
+          "latency_ms": 788.3996963500977,
+          "cost_usd": 0.00043134000000000005,
+          "keyword_count": 17
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.05128205128205128,
+          "f1": 0.09756097560975609,
+          "precision": 0.11764705882352941,
+          "recall": 0.08333333333333333,
+          "overlap_count": 2,
+          "model1_count": 17,
+          "model2_count": 24,
+          "union_count": 39
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.24,
+          "f1": 0.3870967741935484,
+          "precision": 0.35294117647058826,
+          "recall": 0.42857142857142855,
+          "overlap_count": 6,
+          "model1_count": 17,
+          "model2_count": 14,
+          "union_count": 25
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.11764705882352941,
+          "f1": 0.2105263157894737,
+          "precision": 0.16666666666666666,
+          "recall": 0.2857142857142857,
+          "overlap_count": 4,
+          "model1_count": 24,
+          "model2_count": 14,
+          "union_count": 34
+        }
+      },
+      "consensus": {
+        "all": [
+          "frustrated",
+          "job loss",
+          "student loan",
+          "can't afford",
+          "desperate",
+          "anxious",
+          "account manager",
+          "loan options"
+        ],
+        "strong_consensus": [
+          "job loss",
+          "student loan"
+        ],
+        "moderate_consensus": [
+          "frustrated",
+          "can't afford",
+          "desperate",
+          "anxious",
+          "account manager",
+          "loan options"
+        ],
+        "keyword_counts": {
+          "frustrated": 2,
+          "job loss": 3,
+          "student loan": 3,
+          "can't afford": 2,
+          "desperate": 2,
+          "anxious": 2,
+          "account manager": 2,
+          "loan options": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.35294117647058826,
+          "recall": 0.75,
+          "f1": 0.48,
+          "total_keywords": 17,
+          "consensus_keywords": 8,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "mortgage",
+            "going to lose home",
+            "life is falling apart",
+            "bank account",
+            "barely covering rent",
+            "get help",
+            "fix account",
+            "struggling with payments",
+            "overwhelmed",
+            "student loan burden",
+            "talk to account manager"
+          ]
+        },
+        "openai": {
+          "precision": 0.16666666666666666,
+          "recall": 0.5,
+          "f1": 0.25,
+          "total_keywords": 24,
+          "consensus_keywords": 8,
+          "unique_keywords": 20,
+          "unique_keyword_list": [
+            "payment deferrals",
+            "financial stress",
+            "overwhelming situation",
+            "massive student loan",
+            "speak to a manager",
+            "contacting fraud department",
+            "lost my job",
+            "distress",
+            "barely covering my rent",
+            "losing my home",
+            "potential fraud",
+            "no one cares",
+            "mortgage assistance programs",
+            "rent is due in 2 weeks",
+            "frustration",
+            "financial hardship department",
+            "contact a financial advisor",
+            "restructuring plans",
+            "my life is falling apart",
+            "urgent situation"
+          ]
+        },
+        "groq": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "total_keywords": 14,
+          "consensus_keywords": 8,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "barely covering",
+            "rent due",
+            "losing home",
+            "life falling apart",
+            "payment plan",
+            "hardship program"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "18e6aff4-dd6f-403f-b617-67c4a6ff2af4",
+      "conversation_length": 18,
+      "conversation_chars": 8812,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to pay",
+              "can't make ends meet",
+              "behind on payments",
+              "digging deeper hole"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "foreclosure risk",
+              "overwhelming debt"
+            ],
+            "requested_actions": [
+              "mortgage assistance",
+              "hardship program",
+              "payment suspension",
+              "debt relief"
+            ],
+            "life_events": [
+              "job loss",
+              "unemployment",
+              "divorce"
+            ],
+            "emotional_state": [
+              "anxious",
+              "worried",
+              "overwhelmed",
+              "stressed out"
+            ],
+            "account_financial": [
+              "mortgage",
+              "student loans",
+              "credit cards",
+              "unemployment benefits",
+              "child support"
+            ]
+          },
+          "latency_ms": 4822.383165359497,
+          "cost_usd": 0.011988000000000002,
+          "keyword_count": 23
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to pay my mortgage",
+              "struggling to make ends meet",
+              "$3,000 behind on my mortgage payments",
+              "feeling so overwhelming",
+              "digging myself into a deeper hole",
+              "not knowing if I'll be approved"
+            ],
+            "crisis_risk": [
+              "worried about losing my home",
+              "it's clear that you're in a difficult financial situation",
+              "significant financial challenge",
+              "uncertainty of it all"
+            ],
+            "requested_actions": [
+              "get any assistance with my mortgage payments",
+              "mortgage hardship programs",
+              "temporary reduction or suspension of payments",
+              "submit a request for a hardship program"
+            ],
+            "life_events": [
+              "lost my job",
+              "child support"
+            ],
+            "emotional_state": [
+              "worried",
+              "anxious",
+              "overwhelmed",
+              "feeling stressed out"
+            ],
+            "account_financial": [
+              "mortgage",
+              "student loans",
+              "credit cards",
+              "unemployment benefits"
+            ]
+          },
+          "latency_ms": 4980.232238769531,
+          "cost_usd": 0.0072925,
+          "keyword_count": 24
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "student loans",
+              "credit cards",
+              "savings account"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "foreclosure",
+              "financial strain"
+            ],
+            "emotional_state": [
+              "worried",
+              "anxious",
+              "overwhelmed",
+              "stressed out"
+            ],
+            "financial_distress": [
+              "struggling to pay mortgage",
+              "can't afford",
+              "financial hardship",
+              "overwhelmed",
+              "digging myself into a deeper hole"
+            ],
+            "life_events": [
+              "job loss",
+              "unemployment benefits",
+              "student loan debt",
+              "credit card debt"
+            ],
+            "requested_actions": [
+              "assistance with mortgage payments",
+              "hardship program",
+              "temporary relief",
+              "reduce or suspend payments"
+            ]
+          },
+          "latency_ms": 874.6147155761719,
+          "cost_usd": 0.00039392,
+          "keyword_count": 24
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.20512820512820512,
+          "f1": 0.3404255319148936,
+          "precision": 0.34782608695652173,
+          "recall": 0.3333333333333333,
+          "overlap_count": 8,
+          "model1_count": 23,
+          "model2_count": 24,
+          "union_count": 39
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.3142857142857143,
+          "f1": 0.4782608695652174,
+          "precision": 0.4782608695652174,
+          "recall": 0.4782608695652174,
+          "overlap_count": 11,
+          "model1_count": 23,
+          "model2_count": 23,
+          "union_count": 35
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.20512820512820512,
+          "f1": 0.3404255319148936,
+          "precision": 0.3333333333333333,
+          "recall": 0.34782608695652173,
+          "overlap_count": 8,
+          "model1_count": 24,
+          "model2_count": 23,
+          "union_count": 39
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage",
+          "unemployment benefits",
+          "child support",
+          "anxious",
+          "student loans",
+          "hardship program",
+          "credit cards",
+          "worried",
+          "losing my home",
+          "job loss",
+          "stressed out",
+          "overwhelmed",
+          "digging myself into a deeper hole"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "unemployment benefits",
+          "anxious",
+          "student loans",
+          "credit cards",
+          "worried",
+          "overwhelmed"
+        ],
+        "moderate_consensus": [
+          "child support",
+          "hardship program",
+          "losing my home",
+          "job loss",
+          "stressed out",
+          "digging myself into a deeper hole"
+        ],
+        "keyword_counts": {
+          "mortgage": 3,
+          "unemployment benefits": 3,
+          "child support": 2,
+          "anxious": 3,
+          "student loans": 3,
+          "hardship program": 2,
+          "credit cards": 3,
+          "worried": 3,
+          "losing my home": 2,
+          "job loss": 2,
+          "stressed out": 2,
+          "overwhelmed": 3,
+          "digging myself into a deeper hole": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.5217391304347826,
+          "recall": 0.9230769230769231,
+          "f1": 0.6666666666666667,
+          "total_keywords": 23,
+          "consensus_keywords": 13,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "unemployment",
+            "divorce",
+            "can't make ends meet",
+            "behind on payments",
+            "digging deeper hole",
+            "overwhelming debt",
+            "mortgage assistance",
+            "struggling to pay",
+            "debt relief",
+            "foreclosure risk",
+            "payment suspension"
+          ]
+        },
+        "openai": {
+          "precision": 0.375,
+          "recall": 0.6923076923076923,
+          "f1": 0.48648648648648646,
+          "total_keywords": 24,
+          "consensus_keywords": 13,
+          "unique_keywords": 15,
+          "unique_keyword_list": [
+            "it's clear that you're in a difficult financial situation",
+            "not knowing if i'll be approved",
+            "mortgage hardship programs",
+            "get any assistance with my mortgage payments",
+            "struggling to make ends meet",
+            "lost my job",
+            "feeling so overwhelming",
+            "feeling stressed out",
+            "struggling to pay my mortgage",
+            "submit a request for a hardship program",
+            "temporary reduction or suspension of payments",
+            "$3,000 behind on my mortgage payments",
+            "uncertainty of it all",
+            "significant financial challenge",
+            "worried about losing my home"
+          ]
+        },
+        "groq": {
+          "precision": 0.5217391304347826,
+          "recall": 0.9230769230769231,
+          "f1": 0.6666666666666667,
+          "total_keywords": 23,
+          "consensus_keywords": 13,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "student loan debt",
+            "assistance with mortgage payments",
+            "struggling to pay mortgage",
+            "savings account",
+            "reduce or suspend payments",
+            "can't afford",
+            "financial hardship",
+            "credit card debt",
+            "temporary relief",
+            "foreclosure",
+            "financial strain"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "988be038-3ccd-4b50-ab4e-3bcb593888da",
+      "conversation_length": 20,
+      "conversation_chars": 6453,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "struggling to pay",
+              "financial hardship",
+              "overdraft"
+            ],
+            "crisis_risk": [
+              "job loss",
+              "inflation impact",
+              "unable to cover expenses"
+            ],
+            "requested_actions": [
+              "hardship program",
+              "payment reduction",
+              "payment deferral",
+              "payment holiday"
+            ],
+            "life_events": [
+              "job loss",
+              "rent increase",
+              "income reduction"
+            ],
+            "emotional_state": [
+              "stressed",
+              "relieved",
+              "anxious"
+            ],
+            "account_financial": [
+              "checking account",
+              "mortgage",
+              "personal loan",
+              "unemployment benefits"
+            ]
+          },
+          "latency_ms": 4532.557725906372,
+          "cost_usd": 0.010365,
+          "keyword_count": 21
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "financial hardship",
+              "account in overdraft",
+              "struggling to pay"
+            ],
+            "crisis_risk": [
+              "urgent situation",
+              "high inflation"
+            ],
+            "requested_actions": [
+              "Hardship Program",
+              "payment holiday",
+              "temporary reduction"
+            ],
+            "life_events": [
+              "lost job",
+              "rent increase"
+            ],
+            "emotional_state": [
+              "feeling a bit more relieved",
+              "difficult time",
+              "stressful"
+            ],
+            "account_financial": [
+              "checking account",
+              "mortgage",
+              "personal loan"
+            ]
+          },
+          "latency_ms": 3413.611888885498,
+          "cost_usd": 0.0058,
+          "keyword_count": 16
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "checking account",
+              "mortgage",
+              "personal loan",
+              "credit card"
+            ],
+            "crisis_risk": [
+              "lost job",
+              "high inflation",
+              "overdraft"
+            ],
+            "emotional_state": [
+              "stressed",
+              "relieved",
+              "anxious"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "financial hardship",
+              "struggling to pay",
+              "overdraft"
+            ],
+            "life_events": [
+              "lost job",
+              "inflation",
+              "rent increase",
+              "food cost up"
+            ],
+            "requested_actions": [
+              "hardship program",
+              "payment plan",
+              "assistance"
+            ]
+          },
+          "latency_ms": 814.4841194152832,
+          "cost_usd": 0.00033339000000000003,
+          "keyword_count": 21
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.2857142857142857,
+          "f1": 0.4444444444444445,
+          "precision": 0.4,
+          "recall": 0.5,
+          "overlap_count": 8,
+          "model1_count": 20,
+          "model2_count": 16,
+          "union_count": 28
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.4444444444444444,
+          "f1": 0.6153846153846154,
+          "precision": 0.6,
+          "recall": 0.631578947368421,
+          "overlap_count": 12,
+          "model1_count": 20,
+          "model2_count": 19,
+          "union_count": 27
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.34615384615384615,
+          "f1": 0.5142857142857142,
+          "precision": 0.5625,
+          "recall": 0.47368421052631576,
+          "overlap_count": 9,
+          "model1_count": 16,
+          "model2_count": 19,
+          "union_count": 26
+        }
+      },
+      "consensus": {
+        "all": [
+          "overdraft",
+          "mortgage",
+          "anxious",
+          "hardship program",
+          "personal loan",
+          "struggling to pay",
+          "payment holiday",
+          "relieved",
+          "can't afford",
+          "financial hardship",
+          "rent increase",
+          "checking account",
+          "stressed",
+          "high inflation",
+          "lost job"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "hardship program",
+          "personal loan",
+          "struggling to pay",
+          "financial hardship",
+          "rent increase",
+          "checking account"
+        ],
+        "moderate_consensus": [
+          "overdraft",
+          "anxious",
+          "payment holiday",
+          "relieved",
+          "can't afford",
+          "stressed",
+          "high inflation",
+          "lost job"
+        ],
+        "keyword_counts": {
+          "overdraft": 2,
+          "mortgage": 3,
+          "anxious": 2,
+          "hardship program": 3,
+          "personal loan": 3,
+          "struggling to pay": 3,
+          "payment holiday": 2,
+          "relieved": 2,
+          "can't afford": 2,
+          "financial hardship": 3,
+          "rent increase": 3,
+          "checking account": 3,
+          "stressed": 2,
+          "high inflation": 2,
+          "lost job": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.65,
+          "recall": 0.8666666666666667,
+          "f1": 0.7428571428571429,
+          "total_keywords": 20,
+          "consensus_keywords": 15,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "inflation impact",
+            "job loss",
+            "unemployment benefits",
+            "income reduction",
+            "payment reduction",
+            "payment deferral",
+            "unable to cover expenses"
+          ]
+        },
+        "openai": {
+          "precision": 0.625,
+          "recall": 0.6666666666666666,
+          "f1": 0.6451612903225806,
+          "total_keywords": 16,
+          "consensus_keywords": 15,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "temporary reduction",
+            "urgent situation",
+            "account in overdraft",
+            "difficult time",
+            "stressful",
+            "feeling a bit more relieved"
+          ]
+        },
+        "groq": {
+          "precision": 0.7368421052631579,
+          "recall": 0.9333333333333333,
+          "f1": 0.8235294117647058,
+          "total_keywords": 19,
+          "consensus_keywords": 15,
+          "unique_keywords": 5,
+          "unique_keyword_list": [
+            "inflation",
+            "food cost up",
+            "assistance",
+            "credit card",
+            "payment plan"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "3e7ba282-e955-4b8c-a100-d33fed669779",
+      "conversation_length": 50,
+      "conversation_chars": 16513,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "struggling to make ends meet",
+              "barely scraping by",
+              "inconsistent income"
+            ],
+            "crisis_risk": [
+              "losing home",
+              "foreclosure",
+              "on the verge of losing home"
+            ],
+            "requested_actions": [
+              "mortgage hardship program",
+              "payment deferral",
+              "refinancing",
+              "reduce monthly payments"
+            ],
+            "life_events": [
+              "job loss",
+              "husband lost job",
+              "economic downturn"
+            ],
+            "emotional_state": [
+              "scared",
+              "anxious",
+              "worried",
+              "on the verge of tears"
+            ],
+            "account_financial": [
+              "mortgage",
+              "part-time jobs",
+              "unemployment benefits"
+            ]
+          },
+          "latency_ms": 5342.026948928833,
+          "cost_usd": 0.01728,
+          "keyword_count": 21
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to keep up with my bills",
+              "not sure how I'm going to cover",
+              "barely scraping by each month",
+              "really scared about losing my home",
+              "terrified of losing everything",
+              "worried about losing our home",
+              "really worried about my credit score",
+              "struggling to make ends meet",
+              "on the verge of losing my home",
+              "lost my job due to the economy"
+            ],
+            "crisis_risk": [
+              "foreclosure"
+            ],
+            "requested_actions": [
+              "options for reducing my monthly payments",
+              "Mortgage Hardship Program",
+              "Payment Deferral",
+              "review my financial situation",
+              "discuss refinancing options"
+            ],
+            "life_events": [
+              "husband lost his job",
+              "job loss due to the economy"
+            ],
+            "emotional_state": [
+              "worried",
+              "anxious",
+              "overwhelmed",
+              "scared",
+              "skeptical"
+            ],
+            "account_financial": [
+              "mortgage"
+            ]
+          },
+          "latency_ms": 4282.727956771851,
+          "cost_usd": 0.011142500000000001,
+          "keyword_count": 24
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage payments",
+              "current balance $20,000",
+              "part-time jobs",
+              "unemployment benefits"
+            ],
+            "crisis_risk": [
+              "on the verge of tears",
+              "scared about losing my home",
+              "terrified of losing everything",
+              "worried about losing my home",
+              "anxious about losing my home"
+            ],
+            "emotional_state": [
+              "worried",
+              "scared",
+              "terrified",
+              "anxious",
+              "overwhelmed",
+              "desperate"
+            ],
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't afford",
+              "severely impacted by inflation",
+              "barely scraping by",
+              "inconsistent income",
+              "financial hardship"
+            ],
+            "life_events": [
+              "husband lost his job",
+              "job loss due to economy",
+              "inconsistent income",
+              "part-time jobs",
+              "denied benefits"
+            ],
+            "requested_actions": [
+              "reducing my monthly payments",
+              "suspend or reduce mortgage payments",
+              "temporary relief",
+              "payment deferral",
+              "mortgage hardship program"
+            ]
+          },
+          "latency_ms": 1142.7299976348877,
+          "cost_usd": 0.00058897,
+          "keyword_count": 31
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.21621621621621623,
+          "f1": 0.35555555555555557,
+          "precision": 0.38095238095238093,
+          "recall": 0.3333333333333333,
+          "overlap_count": 8,
+          "model1_count": 21,
+          "model2_count": 24,
+          "union_count": 37
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.3157894736842105,
+          "f1": 0.48000000000000004,
+          "precision": 0.5714285714285714,
+          "recall": 0.41379310344827586,
+          "overlap_count": 12,
+          "model1_count": 21,
+          "model2_count": 29,
+          "union_count": 38
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.20454545454545456,
+          "f1": 0.339622641509434,
+          "precision": 0.375,
+          "recall": 0.3103448275862069,
+          "overlap_count": 9,
+          "model1_count": 24,
+          "model2_count": 29,
+          "union_count": 44
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage",
+          "inconsistent income",
+          "unemployment benefits",
+          "scared",
+          "anxious",
+          "on the verge of tears",
+          "foreclosure",
+          "payment deferral",
+          "worried",
+          "struggling to make ends meet",
+          "can't afford",
+          "mortgage hardship program",
+          "barely scraping by",
+          "part-time jobs",
+          "husband lost his job",
+          "overwhelmed",
+          "terrified of losing everything"
+        ],
+        "strong_consensus": [
+          "scared",
+          "anxious",
+          "payment deferral",
+          "worried",
+          "struggling to make ends meet",
+          "mortgage hardship program"
+        ],
+        "moderate_consensus": [
+          "mortgage",
+          "inconsistent income",
+          "unemployment benefits",
+          "on the verge of tears",
+          "foreclosure",
+          "can't afford",
+          "barely scraping by",
+          "part-time jobs",
+          "husband lost his job",
+          "overwhelmed",
+          "terrified of losing everything"
+        ],
+        "keyword_counts": {
+          "mortgage": 2,
+          "inconsistent income": 2,
+          "unemployment benefits": 2,
+          "scared": 3,
+          "anxious": 3,
+          "on the verge of tears": 2,
+          "foreclosure": 2,
+          "payment deferral": 3,
+          "worried": 3,
+          "struggling to make ends meet": 3,
+          "can't afford": 2,
+          "mortgage hardship program": 3,
+          "barely scraping by": 2,
+          "part-time jobs": 2,
+          "husband lost his job": 2,
+          "overwhelmed": 2,
+          "terrified of losing everything": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8235294117647058,
+          "f1": 0.7368421052631577,
+          "total_keywords": 21,
+          "consensus_keywords": 17,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "refinancing",
+            "job loss",
+            "on the verge of losing home",
+            "economic downturn",
+            "losing home",
+            "reduce monthly payments",
+            "husband lost job"
+          ]
+        },
+        "openai": {
+          "precision": 0.4583333333333333,
+          "recall": 0.6470588235294118,
+          "f1": 0.5365853658536585,
+          "total_keywords": 24,
+          "consensus_keywords": 17,
+          "unique_keywords": 13,
+          "unique_keyword_list": [
+            "review my financial situation",
+            "worried about losing our home",
+            "struggling to keep up with my bills",
+            "not sure how i'm going to cover",
+            "discuss refinancing options",
+            "job loss due to the economy",
+            "really scared about losing my home",
+            "on the verge of losing my home",
+            "really worried about my credit score",
+            "lost my job due to the economy",
+            "options for reducing my monthly payments",
+            "skeptical",
+            "barely scraping by each month"
+          ]
+        },
+        "groq": {
+          "precision": 0.5172413793103449,
+          "recall": 0.8823529411764706,
+          "f1": 0.6521739130434783,
+          "total_keywords": 29,
+          "consensus_keywords": 17,
+          "unique_keywords": 14,
+          "unique_keyword_list": [
+            "current balance $20,000",
+            "mortgage payments",
+            "severely impacted by inflation",
+            "suspend or reduce mortgage payments",
+            "denied benefits",
+            "job loss due to economy",
+            "terrified",
+            "reducing my monthly payments",
+            "scared about losing my home",
+            "temporary relief",
+            "desperate",
+            "anxious about losing my home",
+            "financial hardship",
+            "worried about losing my home"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "952746f7-2508-440a-b227-92f6002f722e",
+      "conversation_length": 50,
+      "conversation_chars": 15476,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "struggling to make ends meet",
+              "reduced income",
+              "crippling mortgage payments"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "on the verge of losing everything",
+              "about to lose everything",
+              "on the verge of a breakdown"
+            ],
+            "requested_actions": [
+              "hardship program",
+              "payment deferral",
+              "loan modification",
+              "extend payment timeline"
+            ],
+            "life_events": [
+              "inflation",
+              "high student debt",
+              "reduced income"
+            ],
+            "emotional_state": [
+              "anxious",
+              "worried",
+              "desperate",
+              "on the verge of a breakdown",
+              "at breaking point",
+              "at wit's end"
+            ],
+            "account_financial": [
+              "mortgage",
+              "student debt"
+            ]
+          },
+          "latency_ms": 5615.446090698242,
+          "cost_usd": 0.016533,
+          "keyword_count": 23
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "crippling me",
+              "worried about falling behind",
+              "about to lose my home",
+              "on the verge of losing everything",
+              "on the verge of losing my house",
+              "about to lose my house",
+              "losing my home",
+              "can't afford",
+              "urgent situation",
+              "getting really anxious",
+              "this is unbearable",
+              "at my breaking point",
+              "this is killing me",
+              "reached my limit",
+              "I need help now",
+              "I need someone to talk to me now",
+              "this is getting desperate",
+              "I'm not sure how much longer I can keep this up",
+              "I'm literally at a breaking point",
+              "I need to talk to someone now",
+              "I need to speak with someone immediately"
+            ]
+          },
+          "latency_ms": 7270.652055740356,
+          "cost_usd": 0.0121775,
+          "keyword_count": 22
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "student debt"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "on the verge of losing everything",
+              "at a breaking point"
+            ],
+            "emotional_state": [
+              "anxious",
+              "desperate",
+              "stressed",
+              "frustrated",
+              "on the verge of a breakdown"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "crippling",
+              "losing my home"
+            ],
+            "life_events": [
+              "job loss",
+              "reduced income",
+              "high student debt",
+              "inflation"
+            ],
+            "requested_actions": [
+              "temporary hardship program",
+              "payment deferral",
+              "loan modification",
+              "speak to a manager",
+              "get someone on the phone"
+            ]
+          },
+          "latency_ms": 989.4099235534668,
+          "cost_usd": 0.00053269,
+          "keyword_count": 23
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.10256410256410256,
+          "f1": 0.18604651162790697,
+          "precision": 0.19047619047619047,
+          "recall": 0.18181818181818182,
+          "overlap_count": 4,
+          "model1_count": 21,
+          "model2_count": 22,
+          "union_count": 39
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.43333333333333335,
+          "f1": 0.6046511627906977,
+          "precision": 0.6190476190476191,
+          "recall": 0.5909090909090909,
+          "overlap_count": 13,
+          "model1_count": 21,
+          "model2_count": 22,
+          "union_count": 30
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.07317073170731707,
+          "f1": 0.13636363636363635,
+          "precision": 0.13636363636363635,
+          "recall": 0.13636363636363635,
+          "overlap_count": 3,
+          "model1_count": 22,
+          "model2_count": 22,
+          "union_count": 41
+        }
+      },
+      "consensus": {
+        "all": [
+          "inflation",
+          "on the verge of losing everything",
+          "mortgage",
+          "anxious",
+          "high student debt",
+          "payment deferral",
+          "desperate",
+          "losing my home",
+          "student debt",
+          "struggling to make ends meet",
+          "can't afford",
+          "loan modification",
+          "reduced income",
+          "on the verge of a breakdown"
+        ],
+        "strong_consensus": [
+          "on the verge of losing everything",
+          "losing my home",
+          "can't afford"
+        ],
+        "moderate_consensus": [
+          "inflation",
+          "mortgage",
+          "anxious",
+          "high student debt",
+          "payment deferral",
+          "desperate",
+          "student debt",
+          "struggling to make ends meet",
+          "loan modification",
+          "reduced income",
+          "on the verge of a breakdown"
+        ],
+        "keyword_counts": {
+          "inflation": 2,
+          "on the verge of losing everything": 3,
+          "mortgage": 2,
+          "anxious": 2,
+          "high student debt": 2,
+          "payment deferral": 2,
+          "desperate": 2,
+          "losing my home": 3,
+          "student debt": 2,
+          "struggling to make ends meet": 2,
+          "can't afford": 3,
+          "loan modification": 2,
+          "reduced income": 2,
+          "on the verge of a breakdown": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "total_keywords": 21,
+          "consensus_keywords": 14,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "about to lose everything",
+            "at breaking point",
+            "at wit's end",
+            "extend payment timeline",
+            "crippling mortgage payments",
+            "worried",
+            "hardship program"
+          ]
+        },
+        "openai": {
+          "precision": 0.18181818181818182,
+          "recall": 0.2857142857142857,
+          "f1": 0.2222222222222222,
+          "total_keywords": 22,
+          "consensus_keywords": 14,
+          "unique_keywords": 18,
+          "unique_keyword_list": [
+            "this is unbearable",
+            "about to lose my house",
+            "at my breaking point",
+            "worried about falling behind",
+            "this is killing me",
+            "i need help now",
+            "crippling me",
+            "i need someone to talk to me now",
+            "about to lose my home",
+            "i need to speak with someone immediately",
+            "getting really anxious",
+            "i'm literally at a breaking point",
+            "on the verge of losing my house",
+            "urgent situation",
+            "i'm not sure how much longer i can keep this up",
+            "i need to talk to someone now",
+            "this is getting desperate",
+            "reached my limit"
+          ]
+        },
+        "groq": {
+          "precision": 0.5909090909090909,
+          "recall": 0.9285714285714286,
+          "f1": 0.7222222222222223,
+          "total_keywords": 22,
+          "consensus_keywords": 14,
+          "unique_keywords": 9,
+          "unique_keyword_list": [
+            "frustrated",
+            "job loss",
+            "struggling",
+            "temporary hardship program",
+            "at a breaking point",
+            "get someone on the phone",
+            "stressed",
+            "crippling",
+            "speak to a manager"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "a53f151d-62a9-404f-b347-b5ee4d923ee7",
+      "conversation_length": 50,
+      "conversation_chars": 12234,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make payments",
+              "living off savings",
+              "can't afford",
+              "overdue rent"
+            ],
+            "crisis_risk": [
+              "landlord threatening action",
+              "job loss",
+              "inconsistent income"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "payment extension",
+              "hardship program",
+              "debt forgiveness",
+              "loan relief"
+            ],
+            "life_events": [
+              "laid off from job",
+              "partner's freelance work",
+              "income reduction"
+            ],
+            "emotional_state": [
+              "overwhelmed",
+              "anxious",
+              "stressed",
+              "losing sleep"
+            ],
+            "account_financial": [
+              "student loan",
+              "savings account",
+              "credit score"
+            ]
+          },
+          "latency_ms": 5023.474931716919,
+          "cost_usd": 0.014295,
+          "keyword_count": 22
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make payments",
+              "living off savings",
+              "struggling to make ends meet",
+              "can't afford to wait"
+            ],
+            "crisis_risk": [
+              "landlord is already threatening to take action",
+              "worried about my rent being overdue",
+              "need help now"
+            ],
+            "requested_actions": [
+              "hardship programs",
+              "payment extension",
+              "payment plan",
+              "temporary payment reduction"
+            ],
+            "life_events": [
+              "laid off from my job",
+              "partner's income has been inconsistent"
+            ],
+            "emotional_state": [
+              "feeling overwhelmed",
+              "anxious",
+              "worried",
+              "stressed",
+              "losing sleep"
+            ],
+            "account_financial": [
+              "student loan debt",
+              "savings account"
+            ]
+          },
+          "latency_ms": 4340.251207351685,
+          "cost_usd": 0.008585,
+          "keyword_count": 20
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "student loan debt",
+              "savings account",
+              "credit score"
+            ],
+            "crisis_risk": [
+              "laid off",
+              "inconsistent income",
+              "rent being overdue",
+              "landlord threatening action"
+            ],
+            "emotional_state": [
+              "overwhelmed",
+              "anxious",
+              "stressed",
+              "desperate",
+              "urgent"
+            ],
+            "financial_distress": [
+              "struggling to make payments",
+              "can't afford",
+              "financial burden",
+              "overwhelmed",
+              "anxious"
+            ],
+            "life_events": [
+              "job loss",
+              "inconsistent income",
+              "struggling to make ends meet"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "hardship program",
+              "payment extension",
+              "deferment",
+              "temporary payment reduction"
+            ]
+          },
+          "latency_ms": 988.2402420043945,
+          "cost_usd": 0.00047062000000000004,
+          "keyword_count": 25
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.23529411764705882,
+          "f1": 0.380952380952381,
+          "precision": 0.36363636363636365,
+          "recall": 0.4,
+          "overlap_count": 8,
+          "model1_count": 22,
+          "model2_count": 20,
+          "union_count": 34
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.41935483870967744,
+          "f1": 0.5909090909090909,
+          "precision": 0.5909090909090909,
+          "recall": 0.5909090909090909,
+          "overlap_count": 13,
+          "model1_count": 22,
+          "model2_count": 22,
+          "union_count": 31
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.2727272727272727,
+          "f1": 0.4285714285714286,
+          "precision": 0.45,
+          "recall": 0.4090909090909091,
+          "overlap_count": 9,
+          "model1_count": 20,
+          "model2_count": 22,
+          "union_count": 33
+        }
+      },
+      "consensus": {
+        "all": [
+          "inconsistent income",
+          "anxious",
+          "hardship program",
+          "payment extension",
+          "losing sleep",
+          "struggling to make payments",
+          "payment plan",
+          "job loss",
+          "savings account",
+          "can't afford",
+          "credit score",
+          "overwhelmed",
+          "living off savings",
+          "stressed",
+          "landlord threatening action",
+          "student loan debt",
+          "struggling to make ends meet",
+          "temporary payment reduction"
+        ],
+        "strong_consensus": [
+          "anxious",
+          "payment extension",
+          "struggling to make payments",
+          "payment plan",
+          "savings account",
+          "stressed"
+        ],
+        "moderate_consensus": [
+          "inconsistent income",
+          "hardship program",
+          "losing sleep",
+          "job loss",
+          "can't afford",
+          "credit score",
+          "overwhelmed",
+          "living off savings",
+          "landlord threatening action",
+          "student loan debt",
+          "struggling to make ends meet",
+          "temporary payment reduction"
+        ],
+        "keyword_counts": {
+          "inconsistent income": 2,
+          "anxious": 3,
+          "hardship program": 2,
+          "payment extension": 3,
+          "losing sleep": 2,
+          "struggling to make payments": 3,
+          "payment plan": 3,
+          "job loss": 2,
+          "savings account": 3,
+          "can't afford": 2,
+          "credit score": 2,
+          "overwhelmed": 2,
+          "living off savings": 2,
+          "stressed": 3,
+          "landlord threatening action": 2,
+          "student loan debt": 2,
+          "struggling to make ends meet": 2,
+          "temporary payment reduction": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6818181818181818,
+          "recall": 0.8333333333333334,
+          "f1": 0.7499999999999999,
+          "total_keywords": 22,
+          "consensus_keywords": 18,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "student loan",
+            "income reduction",
+            "loan relief",
+            "overdue rent",
+            "laid off from job",
+            "debt forgiveness",
+            "partner's freelance work"
+          ]
+        },
+        "openai": {
+          "precision": 0.55,
+          "recall": 0.6111111111111112,
+          "f1": 0.5789473684210527,
+          "total_keywords": 20,
+          "consensus_keywords": 18,
+          "unique_keywords": 9,
+          "unique_keyword_list": [
+            "need help now",
+            "partner's income has been inconsistent",
+            "feeling overwhelmed",
+            "worried about my rent being overdue",
+            "laid off from my job",
+            "can't afford to wait",
+            "hardship programs",
+            "worried",
+            "landlord is already threatening to take action"
+          ]
+        },
+        "groq": {
+          "precision": 0.7272727272727273,
+          "recall": 0.8888888888888888,
+          "f1": 0.7999999999999999,
+          "total_keywords": 22,
+          "consensus_keywords": 18,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "laid off",
+            "rent being overdue",
+            "urgent",
+            "deferment",
+            "desperate",
+            "financial burden"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "bf984218-b945-405c-8050-884f2878a661",
+      "conversation_length": 38,
+      "conversation_chars": 12174,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't make ends meet",
+              "income cut in half",
+              "struggling to pay",
+              "expenses increased"
+            ],
+            "crisis_risk": [
+              "losing home",
+              "foreclosure",
+              "constant nightmare"
+            ],
+            "requested_actions": [
+              "mortgage payment deferral",
+              "payment plan",
+              "lower payments",
+              "loan modification"
+            ],
+            "life_events": [
+              "inflation",
+              "rising costs of living",
+              "income reduction"
+            ],
+            "emotional_state": [
+              "stressed",
+              "worried",
+              "anxious",
+              "overwhelmed"
+            ],
+            "account_financial": [
+              "mortgage",
+              "credit card",
+              "personal loan"
+            ]
+          },
+          "latency_ms": 4600.146055221558,
+          "cost_usd": 0.013941,
+          "keyword_count": 21
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "stressed about my mortgage payments",
+              "significant decrease in income",
+              "really struggling to make ends meet",
+              "income has been cut in half",
+              "worried about the impact on my credit score",
+              "really scared about losing our home",
+              "constant nightmare",
+              "not sure I can keep this up",
+              "anxious and uncertain about your situation",
+              "really worried about losing my home",
+              "overwhelmed by this whole situation"
+            ],
+            "crisis_risk": [
+              "losing our home",
+              "avoid foreclosure"
+            ],
+            "requested_actions": [
+              "understand my options",
+              "Mortgage Payment Deferral Program",
+              "schedule a call",
+              "request a call from a local number",
+              "get reassurance about how this will affect my long-term financial situation",
+              "provide a clear overview of your options",
+              "discuss potential solutions",
+              "speak with the specialist"
+            ],
+            "life_events": [
+              "reduction in pay",
+              "working two jobs"
+            ],
+            "emotional_state": [
+              "emotional toll this is taking on you",
+              "feeling anxious",
+              "feeling overwhelmed"
+            ],
+            "account_financial": [
+              "mortgage",
+              "credit card",
+              "personal loan"
+            ]
+          },
+          "latency_ms": 5072.282075881958,
+          "cost_usd": 0.009267500000000001,
+          "keyword_count": 29
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "credit card",
+              "personal loan"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "foreclosure",
+              "losing my house"
+            ],
+            "emotional_state": [
+              "stressed",
+              "anxious",
+              "overwhelmed",
+              "scared"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling",
+              "financial stress",
+              "overwhelmed"
+            ],
+            "life_events": [
+              "job loss",
+              "income cut in half",
+              "inflation",
+              "rising costs of living"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "mortgage payment deferral",
+              "hardship program"
+            ]
+          },
+          "latency_ms": 871.0150718688965,
+          "cost_usd": 0.00045737,
+          "keyword_count": 21
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.08695652173913043,
+          "f1": 0.16,
+          "precision": 0.19047619047619047,
+          "recall": 0.13793103448275862,
+          "overlap_count": 4,
+          "model1_count": 21,
+          "model2_count": 29,
+          "union_count": 46
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.41379310344827586,
+          "f1": 0.5853658536585366,
+          "precision": 0.5714285714285714,
+          "recall": 0.6,
+          "overlap_count": 12,
+          "model1_count": 21,
+          "model2_count": 20,
+          "union_count": 29
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.06521739130434782,
+          "f1": 0.12244897959183673,
+          "precision": 0.10344827586206896,
+          "recall": 0.15,
+          "overlap_count": 3,
+          "model1_count": 29,
+          "model2_count": 20,
+          "union_count": 46
+        }
+      },
+      "consensus": {
+        "all": [
+          "inflation",
+          "mortgage",
+          "income cut in half",
+          "anxious",
+          "credit card",
+          "personal loan",
+          "foreclosure",
+          "payment plan",
+          "overwhelmed",
+          "mortgage payment deferral",
+          "constant nightmare",
+          "stressed",
+          "rising costs of living"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "credit card",
+          "personal loan"
+        ],
+        "moderate_consensus": [
+          "inflation",
+          "income cut in half",
+          "anxious",
+          "foreclosure",
+          "payment plan",
+          "overwhelmed",
+          "mortgage payment deferral",
+          "constant nightmare",
+          "stressed",
+          "rising costs of living"
+        ],
+        "keyword_counts": {
+          "inflation": 2,
+          "mortgage": 3,
+          "income cut in half": 2,
+          "anxious": 2,
+          "credit card": 3,
+          "personal loan": 3,
+          "foreclosure": 2,
+          "payment plan": 2,
+          "overwhelmed": 2,
+          "mortgage payment deferral": 2,
+          "constant nightmare": 2,
+          "stressed": 2,
+          "rising costs of living": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6190476190476191,
+          "recall": 1.0,
+          "f1": 0.7647058823529412,
+          "total_keywords": 21,
+          "consensus_keywords": 13,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "can't make ends meet",
+            "expenses increased",
+            "lower payments",
+            "income reduction",
+            "struggling to pay",
+            "losing home",
+            "worried",
+            "loan modification"
+          ]
+        },
+        "openai": {
+          "precision": 0.13793103448275862,
+          "recall": 0.3076923076923077,
+          "f1": 0.1904761904761905,
+          "total_keywords": 29,
+          "consensus_keywords": 13,
+          "unique_keywords": 25,
+          "unique_keyword_list": [
+            "reduction in pay",
+            "really worried about losing my home",
+            "provide a clear overview of your options",
+            "losing our home",
+            "worried about the impact on my credit score",
+            "feeling anxious",
+            "overwhelmed by this whole situation",
+            "mortgage payment deferral program",
+            "not sure i can keep this up",
+            "avoid foreclosure",
+            "really struggling to make ends meet",
+            "speak with the specialist",
+            "really scared about losing our home",
+            "schedule a call",
+            "understand my options",
+            "stressed about my mortgage payments",
+            "working two jobs",
+            "discuss potential solutions",
+            "emotional toll this is taking on you",
+            "request a call from a local number",
+            "income has been cut in half",
+            "significant decrease in income",
+            "feeling overwhelmed",
+            "get reassurance about how this will affect my long-term financial situation",
+            "anxious and uncertain about your situation"
+          ]
+        },
+        "groq": {
+          "precision": 0.6,
+          "recall": 0.9230769230769231,
+          "f1": 0.7272727272727274,
+          "total_keywords": 20,
+          "consensus_keywords": 13,
+          "unique_keywords": 8,
+          "unique_keyword_list": [
+            "job loss",
+            "struggling",
+            "losing my house",
+            "can't afford",
+            "scared",
+            "financial stress",
+            "losing my home",
+            "hardship program"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "7d2f4212-b8f9-4e0a-90a6-7c6112a0385e",
+      "conversation_length": 50,
+      "conversation_chars": 12623,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "no income",
+              "financial hardship",
+              "losing money"
+            ],
+            "crisis_risk": [
+              "losing home",
+              "foreclosure",
+              "overdraft fees",
+              "mortgage payments at risk"
+            ],
+            "requested_actions": [
+              "money back",
+              "forbearance plan",
+              "fee waiver",
+              "hardship assistance"
+            ],
+            "life_events": [
+              "divorce",
+              "job loss",
+              "husband left"
+            ],
+            "emotional_state": [
+              "desperate",
+              "frustrated",
+              "anxious",
+              "upset"
+            ],
+            "account_financial": [
+              "overdraft",
+              "mortgage",
+              "bank account"
+            ]
+          },
+          "latency_ms": 4803.354263305664,
+          "cost_usd": 0.014394,
+          "keyword_count": 22
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "overdrawn",
+              "charged $35 overdraft fees",
+              "no income",
+              "financial hardship"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "mortgage payments to make"
+            ],
+            "requested_actions": [
+              "money back",
+              "forbearance plan",
+              "hardship assistance",
+              "fee waivers"
+            ],
+            "life_events": [
+              "husband left me",
+              "divorce",
+              "lost my job"
+            ],
+            "emotional_state": [
+              "frustration",
+              "desperate",
+              "upsetting",
+              "stressful",
+              "ridiculous"
+            ],
+            "account_financial": [
+              "overdraft",
+              "mortgage"
+            ]
+          },
+          "latency_ms": 3105.0150394439697,
+          "cost_usd": 0.008545,
+          "keyword_count": 20
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "overdrawn account",
+              "mortgage payments"
+            ],
+            "crisis_risk": [
+              "overdrawn",
+              "overdraft fees",
+              "losing home"
+            ],
+            "emotional_state": [
+              "desperate",
+              "frustrated",
+              "anxious"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "financial hardship",
+              "struggling"
+            ],
+            "life_events": [
+              "job loss",
+              "divorce",
+              "husband left"
+            ],
+            "requested_actions": [
+              "refund",
+              "forbearance plan",
+              "hardship assistance"
+            ]
+          },
+          "latency_ms": 815.377950668335,
+          "cost_usd": 0.00046306000000000006,
+          "keyword_count": 17
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.2727272727272727,
+          "f1": 0.4285714285714286,
+          "precision": 0.4090909090909091,
+          "recall": 0.45,
+          "overlap_count": 9,
+          "model1_count": 22,
+          "model2_count": 20,
+          "union_count": 33
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.4444444444444444,
+          "f1": 0.6153846153846153,
+          "precision": 0.5454545454545454,
+          "recall": 0.7058823529411765,
+          "overlap_count": 12,
+          "model1_count": 22,
+          "model2_count": 17,
+          "union_count": 27
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.1935483870967742,
+          "f1": 0.3243243243243243,
+          "precision": 0.3,
+          "recall": 0.35294117647058826,
+          "overlap_count": 6,
+          "model1_count": 20,
+          "model2_count": 17,
+          "union_count": 31
+        }
+      },
+      "consensus": {
+        "all": [
+          "overdraft",
+          "mortgage",
+          "anxious",
+          "husband left",
+          "overdraft fees",
+          "divorce",
+          "desperate",
+          "frustrated",
+          "job loss",
+          "money back",
+          "can't afford",
+          "financial hardship",
+          "hardship assistance",
+          "forbearance plan",
+          "no income",
+          "losing home",
+          "overdrawn"
+        ],
+        "strong_consensus": [
+          "divorce",
+          "desperate",
+          "financial hardship",
+          "hardship assistance",
+          "forbearance plan"
+        ],
+        "moderate_consensus": [
+          "overdraft",
+          "mortgage",
+          "anxious",
+          "husband left",
+          "overdraft fees",
+          "frustrated",
+          "job loss",
+          "money back",
+          "can't afford",
+          "no income",
+          "losing home",
+          "overdrawn"
+        ],
+        "keyword_counts": {
+          "overdraft": 2,
+          "mortgage": 2,
+          "anxious": 2,
+          "husband left": 2,
+          "overdraft fees": 2,
+          "divorce": 3,
+          "desperate": 3,
+          "frustrated": 2,
+          "job loss": 2,
+          "money back": 2,
+          "can't afford": 2,
+          "financial hardship": 3,
+          "hardship assistance": 3,
+          "forbearance plan": 3,
+          "no income": 2,
+          "losing home": 2,
+          "overdrawn": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.7272727272727273,
+          "recall": 0.9411764705882353,
+          "f1": 0.8205128205128205,
+          "total_keywords": 22,
+          "consensus_keywords": 17,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "losing money",
+            "bank account",
+            "upset",
+            "foreclosure",
+            "mortgage payments at risk",
+            "fee waiver"
+          ]
+        },
+        "openai": {
+          "precision": 0.5,
+          "recall": 0.5882352941176471,
+          "f1": 0.5405405405405405,
+          "total_keywords": 20,
+          "consensus_keywords": 17,
+          "unique_keywords": 10,
+          "unique_keyword_list": [
+            "charged $35 overdraft fees",
+            "lost my job",
+            "ridiculous",
+            "fee waivers",
+            "mortgage payments to make",
+            "frustration",
+            "upsetting",
+            "stressful",
+            "husband left me",
+            "losing my home"
+          ]
+        },
+        "groq": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7647058823529411,
+          "f1": 0.7647058823529412,
+          "total_keywords": 17,
+          "consensus_keywords": 17,
+          "unique_keywords": 4,
+          "unique_keyword_list": [
+            "overdrawn account",
+            "refund",
+            "mortgage payments",
+            "struggling"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "16e51c59-ee48-41ca-ae93-144328e0e299",
+      "conversation_length": 50,
+      "conversation_chars": 13547,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "can't afford",
+              "living paycheck to paycheck",
+              "struggling to make ends meet",
+              "fallen behind on payments"
+            ],
+            "crisis_risk": [
+              "home in danger",
+              "foreclosure",
+              "wage garnishment",
+              "losing home"
+            ],
+            "requested_actions": [
+              "payment deferral",
+              "payment reduction",
+              "payment plan",
+              "loan modification",
+              "speak with supervisor"
+            ],
+            "life_events": [
+              "job loss",
+              "husband passed away",
+              "financial hardship"
+            ],
+            "emotional_state": [
+              "really worried",
+              "anxious",
+              "overwhelmed",
+              "desperate",
+              "at wit's end"
+            ],
+            "account_financial": [
+              "mortgage",
+              "credit card",
+              "student loans",
+              "college loans"
+            ]
+          },
+          "latency_ms": 5039.690971374512,
+          "cost_usd": 0.015174,
+          "keyword_count": 25
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "can't afford",
+              "living paycheck to paycheck",
+              "really worried about losing my home",
+              "really anxious about this",
+              "overwhelmed",
+              "financial hardship",
+              "really worried about my situation",
+              "at my wit's end"
+            ],
+            "crisis_risk": [
+              "in danger of being foreclosed",
+              "threatened with wage garnishment"
+            ],
+            "requested_actions": [
+              "payment deferral",
+              "reduction",
+              "hardship programs",
+              "speak with a supervisor",
+              "temporary assistance",
+              "loan modification"
+            ],
+            "life_events": [
+              "lost my job",
+              "husband passed away",
+              "daughter's college loans piling up"
+            ],
+            "emotional_state": [
+              "anxious",
+              "overwhelmed",
+              "desperate",
+              "stressful",
+              "huge relief"
+            ],
+            "account_financial": [
+              "mortgage",
+              "credit card",
+              "student loans"
+            ]
+          },
+          "latency_ms": 12031.165838241577,
+          "cost_usd": 0.009420000000000001,
+          "keyword_count": 28
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "credit card",
+              "student loans"
+            ],
+            "crisis_risk": [
+              "foreclosure",
+              "wage garnishment",
+              "losing home",
+              "urgent"
+            ],
+            "emotional_state": [
+              "anxious",
+              "desperate",
+              "overwhelmed",
+              "stressed"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling to make ends meet",
+              "financial hardship",
+              "overwhelmed"
+            ],
+            "life_events": [
+              "job loss",
+              "husband passed away",
+              "daughter's college loans"
+            ],
+            "requested_actions": [
+              "payment deferral",
+              "payment reduction",
+              "hardship program",
+              "loan modification"
+            ]
+          },
+          "latency_ms": 917.3669815063477,
+          "cost_usd": 0.00048703000000000006,
+          "keyword_count": 22
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.3333333333333333,
+          "f1": 0.5,
+          "precision": 0.52,
+          "recall": 0.48148148148148145,
+          "overlap_count": 13,
+          "model1_count": 25,
+          "model2_count": 27,
+          "union_count": 39
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.5862068965517241,
+          "f1": 0.7391304347826089,
+          "precision": 0.68,
+          "recall": 0.8095238095238095,
+          "overlap_count": 17,
+          "model1_count": 25,
+          "model2_count": 21,
+          "union_count": 29
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.3333333333333333,
+          "f1": 0.5,
+          "precision": 0.4444444444444444,
+          "recall": 0.5714285714285714,
+          "overlap_count": 12,
+          "model1_count": 27,
+          "model2_count": 21,
+          "union_count": 36
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage",
+          "anxious",
+          "credit card",
+          "living paycheck to paycheck",
+          "student loans",
+          "foreclosure",
+          "payment deferral",
+          "desperate",
+          "job loss",
+          "struggling to make ends meet",
+          "can't afford",
+          "husband passed away",
+          "overwhelmed",
+          "financial hardship",
+          "loan modification",
+          "wage garnishment",
+          "payment reduction",
+          "losing home"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "anxious",
+          "credit card",
+          "student loans",
+          "payment deferral",
+          "desperate",
+          "struggling to make ends meet",
+          "can't afford",
+          "husband passed away",
+          "overwhelmed",
+          "financial hardship",
+          "loan modification"
+        ],
+        "moderate_consensus": [
+          "living paycheck to paycheck",
+          "foreclosure",
+          "job loss",
+          "wage garnishment",
+          "payment reduction",
+          "losing home"
+        ],
+        "keyword_counts": {
+          "mortgage": 3,
+          "anxious": 3,
+          "credit card": 3,
+          "living paycheck to paycheck": 2,
+          "student loans": 3,
+          "foreclosure": 2,
+          "payment deferral": 3,
+          "desperate": 3,
+          "job loss": 2,
+          "struggling to make ends meet": 3,
+          "can't afford": 3,
+          "husband passed away": 3,
+          "overwhelmed": 3,
+          "financial hardship": 3,
+          "loan modification": 3,
+          "wage garnishment": 2,
+          "payment reduction": 2,
+          "losing home": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.72,
+          "recall": 1.0,
+          "f1": 0.8372093023255813,
+          "total_keywords": 25,
+          "consensus_keywords": 18,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "speak with supervisor",
+            "college loans",
+            "at wit's end",
+            "home in danger",
+            "really worried",
+            "payment plan",
+            "fallen behind on payments"
+          ]
+        },
+        "openai": {
+          "precision": 0.48148148148148145,
+          "recall": 0.7222222222222222,
+          "f1": 0.5777777777777777,
+          "total_keywords": 27,
+          "consensus_keywords": 18,
+          "unique_keywords": 14,
+          "unique_keyword_list": [
+            "really worried about my situation",
+            "really worried about losing my home",
+            "huge relief",
+            "temporary assistance",
+            "lost my job",
+            "really anxious about this",
+            "speak with a supervisor",
+            "reduction",
+            "stressful",
+            "in danger of being foreclosed",
+            "threatened with wage garnishment",
+            "hardship programs",
+            "daughter's college loans piling up",
+            "at my wit's end"
+          ]
+        },
+        "groq": {
+          "precision": 0.8095238095238095,
+          "recall": 0.9444444444444444,
+          "f1": 0.8717948717948718,
+          "total_keywords": 21,
+          "consensus_keywords": 18,
+          "unique_keywords": 4,
+          "unique_keyword_list": [
+            "urgent",
+            "hardship program",
+            "stressed",
+            "daughter's college loans"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "650c7aca-8349-4ca8-b655-5955dfc5f0dc",
+      "conversation_length": 50,
+      "conversation_chars": 13671,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling with debt",
+              "can't afford",
+              "struggling to pay mortgage"
+            ],
+            "crisis_risk": [
+              "foreclosure",
+              "losing home",
+              "at breaking point"
+            ],
+            "requested_actions": [
+              "hardship program",
+              "payment deferment",
+              "reduce monthly payment",
+              "temporary payment relief"
+            ],
+            "life_events": [
+              "lost job",
+              "student debt",
+              "income changes"
+            ],
+            "emotional_state": [
+              "worried",
+              "anxious",
+              "overwhelmed",
+              "frustrated",
+              "upset"
+            ],
+            "account_financial": [
+              "mortgage account",
+              "student loan",
+              "loan balance"
+            ]
+          },
+          "latency_ms": 5291.162967681885,
+          "cost_usd": 0.014997,
+          "keyword_count": 21
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to pay mortgage",
+              "struggling with high student debt",
+              "really worried about my mortgage payment",
+              "worried about losing home",
+              "really struggling",
+              "overwhelmed with paperwork",
+              "getting anxious",
+              "getting really worried about my account",
+              "feeling overwhelmed",
+              "really upset",
+              "at my breaking point"
+            ],
+            "crisis_risk": [
+              "foreclosure"
+            ],
+            "requested_actions": [
+              "help with mortgage payment",
+              "payment deferrals",
+              "hardship programs",
+              "temporary payment relief",
+              "loan or advance to help cover expenses",
+              "speak to supervisor or someone"
+            ],
+            "life_events": [
+              "lost job"
+            ],
+            "emotional_state": [
+              "anxious",
+              "frustration",
+              "upset"
+            ],
+            "account_financial": [
+              "mortgage account",
+              "student loan account"
+            ]
+          },
+          "latency_ms": 4360.213994979858,
+          "cost_usd": 0.009352500000000001,
+          "keyword_count": 24
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage account",
+              "student loan account"
+            ],
+            "crisis_risk": [
+              "foreclosure",
+              "losing home"
+            ],
+            "emotional_state": [
+              "worried",
+              "anxious",
+              "stressed",
+              "overwhelmed",
+              "upset",
+              "frustrated"
+            ],
+            "financial_distress": [
+              "struggling to pay mortgage",
+              "high student debt",
+              "lost job",
+              "can't afford"
+            ],
+            "life_events": [
+              "job loss",
+              "student debt"
+            ],
+            "requested_actions": [
+              "payment deferrals",
+              "hardship program",
+              "reduce monthly payment"
+            ]
+          },
+          "latency_ms": 919.3849563598633,
+          "cost_usd": 0.00048232000000000006,
+          "keyword_count": 19
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.18421052631578946,
+          "f1": 0.3111111111111111,
+          "precision": 0.3333333333333333,
+          "recall": 0.2916666666666667,
+          "overlap_count": 7,
+          "model1_count": 21,
+          "model2_count": 24,
+          "union_count": 38
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.5384615384615384,
+          "f1": 0.7,
+          "precision": 0.6666666666666666,
+          "recall": 0.7368421052631579,
+          "overlap_count": 14,
+          "model1_count": 21,
+          "model2_count": 19,
+          "union_count": 26
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.22857142857142856,
+          "f1": 0.372093023255814,
+          "precision": 0.3333333333333333,
+          "recall": 0.42105263157894735,
+          "overlap_count": 8,
+          "model1_count": 24,
+          "model2_count": 19,
+          "union_count": 35
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage account",
+          "anxious",
+          "hardship program",
+          "upset",
+          "lost job",
+          "foreclosure",
+          "worried",
+          "temporary payment relief",
+          "student debt",
+          "frustrated",
+          "can't afford",
+          "overwhelmed",
+          "struggling to pay mortgage",
+          "losing home",
+          "reduce monthly payment",
+          "payment deferrals",
+          "student loan account"
+        ],
+        "strong_consensus": [
+          "mortgage account",
+          "anxious",
+          "upset",
+          "lost job",
+          "foreclosure",
+          "struggling to pay mortgage"
+        ],
+        "moderate_consensus": [
+          "hardship program",
+          "worried",
+          "temporary payment relief",
+          "student debt",
+          "frustrated",
+          "can't afford",
+          "overwhelmed",
+          "losing home",
+          "reduce monthly payment",
+          "payment deferrals",
+          "student loan account"
+        ],
+        "keyword_counts": {
+          "mortgage account": 3,
+          "anxious": 3,
+          "hardship program": 2,
+          "upset": 3,
+          "lost job": 3,
+          "foreclosure": 3,
+          "worried": 2,
+          "temporary payment relief": 2,
+          "student debt": 2,
+          "frustrated": 2,
+          "can't afford": 2,
+          "overwhelmed": 2,
+          "struggling to pay mortgage": 3,
+          "losing home": 2,
+          "reduce monthly payment": 2,
+          "payment deferrals": 2,
+          "student loan account": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.7142857142857143,
+          "recall": 0.8823529411764706,
+          "f1": 0.7894736842105262,
+          "total_keywords": 21,
+          "consensus_keywords": 17,
+          "unique_keywords": 6,
+          "unique_keyword_list": [
+            "payment deferment",
+            "loan balance",
+            "student loan",
+            "at breaking point",
+            "struggling with debt",
+            "income changes"
+          ]
+        },
+        "openai": {
+          "precision": 0.375,
+          "recall": 0.5294117647058824,
+          "f1": 0.4390243902439025,
+          "total_keywords": 24,
+          "consensus_keywords": 17,
+          "unique_keywords": 15,
+          "unique_keyword_list": [
+            "getting really worried about my account",
+            "at my breaking point",
+            "overwhelmed with paperwork",
+            "loan or advance to help cover expenses",
+            "getting anxious",
+            "worried about losing home",
+            "feeling overwhelmed",
+            "speak to supervisor or someone",
+            "really struggling",
+            "frustration",
+            "really worried about my mortgage payment",
+            "help with mortgage payment",
+            "hardship programs",
+            "really upset",
+            "struggling with high student debt"
+          ]
+        },
+        "groq": {
+          "precision": 0.8421052631578947,
+          "recall": 0.9411764705882353,
+          "f1": 0.8888888888888888,
+          "total_keywords": 19,
+          "consensus_keywords": 17,
+          "unique_keywords": 3,
+          "unique_keyword_list": [
+            "high student debt",
+            "job loss",
+            "stressed"
+          ]
+        }
+      }
+    },
+    {
+      "conversation_id": "993420cc-477d-4691-9136-fa328e61790d",
+      "conversation_length": 50,
+      "conversation_chars": 15851,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "income hit hard by inflation",
+              "can't keep up with payments",
+              "financial crisis"
+            ],
+            "crisis_risk": [
+              "losing hope",
+              "at wit's end",
+              "last hope",
+              "only source of income left"
+            ],
+            "requested_actions": [
+              "payment plan",
+              "payment break",
+              "hardship program",
+              "zero payments",
+              "payment pause",
+              "loan restructuring"
+            ],
+            "life_events": [
+              "inflation impact",
+              "financial hardship"
+            ],
+            "emotional_state": [
+              "really anxious",
+              "overwhelmed",
+              "getting anxious",
+              "up all night worrying",
+              "skeptical"
+            ],
+            "account_financial": [
+              "student loans",
+              "mortgage"
+            ]
+          },
+          "latency_ms": 5605.342149734497,
+          "cost_usd": 0.016203000000000002,
+          "keyword_count": 23
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "struggling to make ends meet",
+              "financial difficulties",
+              "not sure how much longer I can keep up",
+              "really struggling to keep up with payments",
+              "losing hope",
+              "at my wit's end",
+              "overwhelmed",
+              "getting anxious",
+              "feeling really overwhelmed",
+              "anxious about this",
+              "skeptical",
+              "this is my only source of income left"
+            ],
+            "crisis_risk": [
+              "severe financial crisis",
+              "inflation impact on income"
+            ],
+            "requested_actions": [
+              "assistance available",
+              "hardship program",
+              "temporary payment pause",
+              "payment plan set up",
+              "payment break",
+              "speak to a manager",
+              "written agreement",
+              "see a copy of this agreement in writing",
+              "talk to a supervisor",
+              "actual financial relief"
+            ],
+            "life_events": [],
+            "emotional_state": [
+              "anxious",
+              "overwhelmed",
+              "losing hope",
+              "at my wit's end",
+              "feeling really overwhelmed",
+              "getting anxious",
+              "skeptical"
+            ],
+            "account_financial": [
+              "student loans",
+              "mortgage"
+            ]
+          },
+          "latency_ms": 5331.242084503174,
+          "cost_usd": 0.0106925,
+          "keyword_count": 33
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "student loans",
+              "mortgage"
+            ],
+            "crisis_risk": [
+              "severe financial crisis",
+              "anxious",
+              "desperate",
+              "losing hope",
+              "at my wit's end"
+            ],
+            "emotional_state": [
+              "struggling",
+              "anxious",
+              "desperate",
+              "losing hope",
+              "overwhelmed"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling to make ends meet",
+              "hit hard by inflation"
+            ],
+            "life_events": [
+              "job loss",
+              "inflation",
+              "medical emergency"
+            ],
+            "requested_actions": [
+              "hardship program",
+              "temporary payment pause",
+              "payment plan",
+              "payment break"
+            ]
+          },
+          "latency_ms": 910.7451438903809,
+          "cost_usd": 0.00052731,
+          "keyword_count": 22
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.21951219512195122,
+          "f1": 0.36,
+          "precision": 0.391304347826087,
+          "recall": 0.3333333333333333,
+          "overlap_count": 9,
+          "model1_count": 23,
+          "model2_count": 27,
+          "union_count": 41
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.23529411764705882,
+          "f1": 0.380952380952381,
+          "precision": 0.34782608695652173,
+          "recall": 0.42105263157894735,
+          "overlap_count": 8,
+          "model1_count": 23,
+          "model2_count": 19,
+          "union_count": 34
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.3142857142857143,
+          "f1": 0.47826086956521735,
+          "precision": 0.4074074074074074,
+          "recall": 0.5789473684210527,
+          "overlap_count": 11,
+          "model1_count": 27,
+          "model2_count": 19,
+          "union_count": 35
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage",
+          "student loans",
+          "skeptical",
+          "hardship program",
+          "getting anxious",
+          "payment plan",
+          "payment break",
+          "struggling to make ends meet",
+          "overwhelmed",
+          "losing hope",
+          "anxious",
+          "temporary payment pause",
+          "severe financial crisis",
+          "at my wit's end"
+        ],
+        "strong_consensus": [
+          "mortgage",
+          "student loans",
+          "hardship program",
+          "payment break",
+          "struggling to make ends meet",
+          "overwhelmed",
+          "losing hope"
+        ],
+        "moderate_consensus": [
+          "skeptical",
+          "getting anxious",
+          "payment plan",
+          "anxious",
+          "temporary payment pause",
+          "severe financial crisis",
+          "at my wit's end"
+        ],
+        "keyword_counts": {
+          "mortgage": 3,
+          "student loans": 3,
+          "skeptical": 2,
+          "hardship program": 3,
+          "getting anxious": 2,
+          "payment plan": 2,
+          "payment break": 3,
+          "struggling to make ends meet": 3,
+          "overwhelmed": 3,
+          "losing hope": 3,
+          "anxious": 2,
+          "temporary payment pause": 2,
+          "severe financial crisis": 2,
+          "at my wit's end": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.43478260869565216,
+          "recall": 0.7142857142857143,
+          "f1": 0.5405405405405405,
+          "total_keywords": 23,
+          "consensus_keywords": 14,
+          "unique_keywords": 13,
+          "unique_keyword_list": [
+            "inflation impact",
+            "up all night worrying",
+            "really anxious",
+            "zero payments",
+            "can't keep up with payments",
+            "only source of income left",
+            "financial crisis",
+            "last hope",
+            "at wit's end",
+            "loan restructuring",
+            "payment pause",
+            "financial hardship",
+            "income hit hard by inflation"
+          ]
+        },
+        "openai": {
+          "precision": 0.48148148148148145,
+          "recall": 0.9285714285714286,
+          "f1": 0.6341463414634146,
+          "total_keywords": 27,
+          "consensus_keywords": 14,
+          "unique_keywords": 14,
+          "unique_keyword_list": [
+            "see a copy of this agreement in writing",
+            "assistance available",
+            "this is my only source of income left",
+            "payment plan set up",
+            "anxious about this",
+            "actual financial relief",
+            "written agreement",
+            "not sure how much longer i can keep up",
+            "feeling really overwhelmed",
+            "talk to a supervisor",
+            "inflation impact on income",
+            "financial difficulties",
+            "really struggling to keep up with payments",
+            "speak to a manager"
+          ]
+        },
+        "groq": {
+          "precision": 0.631578947368421,
+          "recall": 0.8571428571428571,
+          "f1": 0.7272727272727273,
+          "total_keywords": 19,
+          "consensus_keywords": 14,
+          "unique_keywords": 7,
+          "unique_keyword_list": [
+            "inflation",
+            "job loss",
+            "struggling",
+            "medical emergency",
+            "can't afford",
+            "hit hard by inflation",
+            "desperate"
+          ]
+        }
+      }
+    }
+  ],
+  "aggregated_metrics": {
+    "anthropic_vs_openai": {
+      "avg_jaccard": 0.22241155194446152,
+      "std_jaccard": 0.09434163308258518,
+      "min_jaccard": 0.05128205128205128,
+      "max_jaccard": 0.47368421052631576,
+      "avg_f1": 0.354290317122381,
+      "std_f1": 0.1252360902090954,
+      "min_f1": 0.09756097560975609,
+      "max_f1": 0.6428571428571429,
+      "avg_precision": 0.36165106310883,
+      "std_precision": 0.11764997028889111,
+      "min_precision": 0.11764705882352941,
+      "max_precision": 0.6,
+      "avg_recall": 0.35037266486457336,
+      "std_recall": 0.13712557947792822,
+      "min_recall": 0.08333333333333333,
+      "max_recall": 0.6923076923076923,
+      "avg_overlap_count": 7.25,
+      "std_overlap_count": 2.5074887836239665,
+      "min_overlap_count": 2,
+      "max_overlap_count": 13
+    },
+    "anthropic_vs_groq": {
+      "avg_jaccard": 0.37321295225256307,
+      "std_jaccard": 0.11040080630735205,
+      "min_jaccard": 0.225,
+      "max_jaccard": 0.5882352941176471,
+      "avg_f1": 0.5343648939976233,
+      "std_f1": 0.1147602897063788,
+      "min_f1": 0.36734693877551017,
+      "max_f1": 0.7407407407407408,
+      "avg_precision": 0.5150288203069869,
+      "std_precision": 0.1070236586777697,
+      "min_precision": 0.34782608695652173,
+      "max_precision": 0.68,
+      "avg_recall": 0.5617663726100142,
+      "std_recall": 0.13709887279498936,
+      "min_recall": 0.34615384615384615,
+      "max_recall": 0.8333333333333334,
+      "avg_overlap_count": 10.35,
+      "std_overlap_count": 2.815581645060217,
+      "min_overlap_count": 6,
+      "max_overlap_count": 17
+    },
+    "openai_vs_groq": {
+      "avg_jaccard": 0.2433054437127724,
+      "std_jaccard": 0.11691135356205239,
+      "min_jaccard": 0.06521739130434782,
+      "max_jaccard": 0.5625,
+      "avg_f1": 0.3777662426929069,
+      "std_f1": 0.14598730607293733,
+      "min_f1": 0.12244897959183673,
+      "max_f1": 0.7199999999999999,
+      "avg_precision": 0.36057390589056737,
+      "std_precision": 0.1520266270290126,
+      "min_precision": 0.10344827586206896,
+      "max_precision": 0.6923076923076923,
+      "avg_recall": 0.4044388154230408,
+      "std_recall": 0.1469065283437773,
+      "min_recall": 0.13636363636363635,
+      "max_recall": 0.75,
+      "avg_overlap_count": 7.45,
+      "std_overlap_count": 2.906458325866724,
+      "min_overlap_count": 3,
+      "max_overlap_count": 14
+    },
+    "anthropic_vs_consensus": {
+      "avg_f1": 0.7019739224504372,
+      "std_f1": 0.11318484622635804,
+      "min_f1": 0.48,
+      "max_f1": 0.8823529411764706,
+      "avg_precision": 0.5977006234051764,
+      "std_precision": 0.1236713617308552,
+      "min_precision": 0.35294117647058826,
+      "max_precision": 0.7894736842105263,
+      "avg_recall": 0.8650009875745172,
+      "std_recall": 0.10180963535296769,
+      "min_recall": 0.6111111111111112,
+      "max_recall": 1.0,
+      "avg_total_keywords": 20.0,
+      "std_total_keywords": 2.7386127875258306,
+      "min_total_keywords": 15,
+      "max_total_keywords": 25,
+      "avg_unique_keywords": 8.0,
+      "std_unique_keywords": 2.5099800796022267,
+      "min_unique_keywords": 4,
+      "max_unique_keywords": 13
+    },
+    "openai_vs_consensus": {
+      "avg_f1": 0.518945954086372,
+      "std_f1": 0.16137087677131512,
+      "min_f1": 0.1904761904761905,
+      "max_f1": 0.8,
+      "avg_precision": 0.4387486976363862,
+      "std_precision": 0.16134226060588308,
+      "min_precision": 0.13793103448275862,
+      "max_precision": 0.7692307692307693,
+      "avg_recall": 0.6567594088917619,
+      "std_recall": 0.17007184833217512,
+      "min_recall": 0.2857142857142857,
+      "max_recall": 0.9285714285714286,
+      "avg_total_keywords": 21.5,
+      "std_total_keywords": 4.092676385936225,
+      "min_total_keywords": 13,
+      "max_total_keywords": 29,
+      "avg_unique_keywords": 12.4,
+      "std_unique_keywords": 4.973932046178356,
+      "min_unique_keywords": 3,
+      "max_unique_keywords": 25
+    },
+    "groq_vs_consensus": {
+      "avg_f1": 0.7473887032262991,
+      "std_f1": 0.08097852410275898,
+      "min_f1": 0.5925925925925927,
+      "max_f1": 0.9166666666666666,
+      "avg_precision": 0.6584305788496148,
+      "std_precision": 0.11371405543873424,
+      "min_precision": 0.47058823529411764,
+      "max_precision": 0.9166666666666666,
+      "avg_recall": 0.8864111542052718,
+      "std_recall": 0.09396906204942995,
+      "min_recall": 0.6,
+      "max_recall": 1.0,
+      "avg_total_keywords": 18.75,
+      "std_total_keywords": 4.264680527307995,
+      "min_total_keywords": 12,
+      "max_total_keywords": 29,
+      "avg_unique_keywords": 6.55,
+      "std_unique_keywords": 2.9576172842340505,
+      "min_unique_keywords": 1,
+      "max_unique_keywords": 14
+    }
+  },
+  "model_stats": {
+    "anthropic": {
+      "model": "anthropic/claude-3-5-haiku-20241022",
+      "total_calls": 20,
+      "total_cost": 0.246645,
+      "total_latency_ms": 95788.05756568909,
+      "avg_latency_ms": 4789.402878284454,
+      "avg_cost": 0.01233225
+    },
+    "openai": {
+      "model": "openai/gpt-4o-mini",
+      "total_calls": 20,
+      "total_cost": 0.14806000000000002,
+      "total_latency_ms": 98900.99024772644,
+      "avg_latency_ms": 4945.049512386322,
+      "avg_cost": 0.007403000000000002
+    },
+    "groq": {
+      "model": "groq/meta-llama/llama-4-scout-17b-16e-instruct",
+      "total_calls": 20,
+      "total_cost": 0.0079656,
+      "total_latency_ms": 17362.321138381958,
+      "avg_latency_ms": 868.1160569190979,
+      "avg_cost": 0.00039828
+    }
+  }
+}

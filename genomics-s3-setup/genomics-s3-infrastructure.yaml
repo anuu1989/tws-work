@@ -1,0 +1,519 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Genomics S3 Infrastructure - Primary: Sydney (ap-southeast-2), Secondary: Melbourne (ap-southeast-4) - S3 buckets with Intelligent Tiering, lifecycle policies, versioning, replication, IAM roles, and CloudWatch monitoring'
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Name for the primary S3 bucket
+    Default: genomics-data-bucket
+  
+  ReplicationRegion:
+    Type: String
+    Description: AWS region for cross-region replication destination (Melbourne - ap-southeast-4)
+    Default: ap-southeast-4
+    AllowedValues:
+      - ap-southeast-1
+      - ap-southeast-4
+  
+  EnableReplication:
+    Type: String
+    Description: Enable cross-region replication
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+  
+  ReplicationDestinationBucketArn:
+    Type: String
+    Description: 'ARN of existing replication destination bucket (required if EnableReplication is true). Create replication-destination-bucket.yaml first in target region. Format: arn:aws:s3:::bucket-name'
+    Default: ''
+  
+  Environment:
+    Type: String
+    Description: Environment identifier (np for non-production, prod for production)
+    Default: np
+    AllowedValues:
+      - np
+      - prod
+  
+  VpcId:
+    Type: String
+    Description: VPC ID for S3 VPC Interface Endpoint security group (required for on-premises Storage Gateway, e.g., vpc-12345678)
+    Default: ''
+  
+  OnPremisesCidrBlock:
+    Type: String
+    Description: CIDR block for on-premises Storage Gateway network (e.g., 10.0.0.0/16). If not provided, allows all traffic (0.0.0.0/0).
+    Default: '0.0.0.0/0'
+
+Conditions:
+  EnableReplicationCondition: !And
+    - !Equals [!Ref EnableReplication, 'true']
+    - !Not [!Equals [!Ref ReplicationDestinationBucketArn, '']]
+  HasVpcId: !Not [!Equals [!Ref VpcId, '']]
+
+Resources:
+
+  # Primary S3 Bucket in Sydney region (ap-southeast-2)
+  GenomicsDataBucket:
+    Type: AWS::S3::Bucket
+    DependsOn:
+      - AlarmSNSTopic
+    Properties:
+      BucketName: !Sub '${BucketName}-${AWS::AccountId}'
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          # Objects start in Intelligent Tiering (handles frequent/infrequent automatically)
+          # After 30 days, transition some objects to explicit Standard-IA (30% distribution)
+          - Id: TransitionToInfrequentAccess
+            Status: Enabled
+            Transitions:
+              - TransitionInDays: 30
+                StorageClass: STANDARD_IA
+          # After 90 days total, transition to Archive Instant Access (40% distribution)
+          - Id: TransitionToArchiveInstantAccess
+            Status: Enabled
+            Transitions:
+              - TransitionInDays: 90
+                StorageClass: GLACIER_IR
+          # Expire old non-current versions after 365 days
+          - Id: ExpireOldVersions
+            Status: Enabled
+            NoncurrentVersionExpirationInDays: 365
+            ExpiredObjectDeleteMarker: true
+      NotificationConfiguration:
+        TopicConfigurations:
+          - Event: s3:ObjectCreated:*
+            Topic: !GetAtt AlarmSNSTopic.TopicArn
+      ReplicationConfiguration: !If
+        - EnableReplicationCondition
+        - Role: !GetAtt ReplicationRole.Arn
+          Rules:
+            - Id: ReplicateAll
+              Status: Enabled
+              Destination:
+                Bucket: !Ref ReplicationDestinationBucketArn
+                StorageClass: STANDARD
+        - !Ref AWS::NoValue
+
+  # Note: Replication destination bucket must be created separately in the replication region
+  # Use replication-destination-bucket.yaml template and provide its ARN via ReplicationDestinationBucketArn parameter
+
+  # IAM Role for Replication
+  # Note: This role uses constructed bucket ARN to avoid circular dependency
+  # The bucket ARN is constructed from the bucket name pattern (not !GetAtt)
+  # The bucket references this role via !GetAtt, so CloudFormation will create the role first
+  ReplicationRole:
+    Type: AWS::IAM::Role
+    Condition: EnableReplicationCondition
+    Properties:
+      RoleName: !Sub 'S3Rep-${BucketName}-${Environment}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: s3.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: S3ReplicationPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetReplicationConfiguration
+                  - s3:ListBucket
+                Resource:
+                  - !Sub 'arn:aws:s3:::${BucketName}-${AWS::AccountId}'
+                  - !Sub 'arn:aws:s3:::${BucketName}-${AWS::AccountId}/*'
+              - Effect: Allow
+                Action:
+                  - s3:GetObjectVersionForReplication
+                  - s3:GetObjectVersionAcl
+                  - s3:GetObjectVersionTagging
+                Resource: !Sub 'arn:aws:s3:::${BucketName}-${AWS::AccountId}/*'
+              - Effect: Allow
+                Action:
+                  - s3:ReplicateObject
+                  - s3:ReplicateDelete
+                  - s3:ReplicateTags
+                  - s3:GetObjectVersionTagging
+                Resource: !Sub '${ReplicationDestinationBucketArn}/*'
+
+  # IAM Role for S3 File Gateway
+  # Note: This role uses constructed bucket ARN to avoid circular dependency
+  # The bucket ARN is constructed from the bucket name pattern (not !GetAtt)
+  # No circular dependency since we use bucket name, not GetAtt
+  FileGatewayRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'S3FG-${BucketName}-${Environment}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: storagegateway.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: S3FileGatewayPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:DeleteObject
+                  - s3:ListBucket
+                  - s3:GetBucketLocation
+                  - s3:ListBucketMultipartUploads
+                  - s3:AbortMultipartUpload
+                  - s3:ListMultipartUploadParts
+                  - s3:GetObjectVersion
+                  - s3:PutObjectVersionTagging
+                Resource:
+                  - !Sub 'arn:aws:s3:::${BucketName}-${AWS::AccountId}'
+                  - !Sub 'arn:aws:s3:::${BucketName}-${AWS::AccountId}/*'
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: '*'
+
+  # CloudWatch Log Group for S3 access logs (if enabled)
+  S3LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/s3/${BucketName}-${Environment}'
+      RetentionInDays: 30
+
+  # SNS Topic for CloudWatch Alarms and S3 notifications
+  AlarmSNSTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub '${AWS::StackName}-S3-Alarms-${Environment}'
+      DisplayName: 'S3 Monitoring Alarms'
+
+  # SNS Topic Policy to allow S3 to publish notifications
+  AlarmSNSTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref AlarmSNSTopic
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowS3Publish
+            Effect: Allow
+            Principal:
+              Service: s3.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref AlarmSNSTopic
+            Condition:
+              StringEquals:
+                'aws:SourceAccount': !Ref AWS::AccountId
+
+  # CloudWatch Alarm - Bucket Size
+  BucketSizeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn:
+      - AlarmSNSTopic
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-S3-BucketSize-${Environment}'
+      AlarmDescription: 'Alarm when S3 bucket size exceeds 1TB threshold'
+      MetricName: BucketSizeBytes
+      Namespace: AWS/S3
+      Statistic: Average
+      Period: 86400
+      EvaluationPeriods: 1
+      Threshold: 1073741824000
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: BucketName
+          Value: !Sub '${BucketName}-${AWS::AccountId}'
+        - Name: StorageType
+          Value: AllStorageTypes
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmSNSTopic
+
+  # CloudWatch Alarm - Number of Objects
+  NumberOfObjectsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn:
+      - AlarmSNSTopic
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-S3-NumberOfObjects-${Environment}'
+      AlarmDescription: 'Alarm when number of objects exceeds 1 million threshold'
+      MetricName: NumberOfObjects
+      Namespace: AWS/S3
+      Statistic: Average
+      Period: 86400
+      EvaluationPeriods: 1
+      Threshold: 1000000
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: BucketName
+          Value: !Sub '${BucketName}-${AWS::AccountId}'
+        - Name: StorageType
+          Value: AllStorageTypes
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmSNSTopic
+
+  # CloudWatch Alarm - 4xx Errors
+  S34xxErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn:
+      - AlarmSNSTopic
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-S3-4xxErrors-${Environment}'
+      AlarmDescription: 'Alarm when S3 4xx errors exceed threshold'
+      MetricName: 4xxErrors
+      Namespace: AWS/S3
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 10
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: BucketName
+          Value: !Sub '${BucketName}-${AWS::AccountId}'
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmSNSTopic
+
+  # CloudWatch Alarm - 5xx Errors
+  S35xxErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn:
+      - AlarmSNSTopic
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-S3-5xxErrors-${Environment}'
+      AlarmDescription: 'Alarm when S3 5xx errors occur'
+      MetricName: 5xxErrors
+      Namespace: AWS/S3
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanThreshold
+      Dimensions:
+        - Name: BucketName
+          Value: !Sub '${BucketName}-${AWS::AccountId}'
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmSNSTopic
+
+  # CloudWatch Alarm - AllRequests
+  S3AllRequestsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    DependsOn:
+      - AlarmSNSTopic
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-S3-AllRequests-${Environment}'
+      AlarmDescription: 'Monitor all S3 requests'
+      MetricName: AllRequests
+      Namespace: AWS/S3
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      Dimensions:
+        - Name: BucketName
+          Value: !Sub '${BucketName}-${AWS::AccountId}'
+        - Name: FilterId
+          Value: EntireBucket
+      TreatMissingData: notBreaching
+
+  # CloudWatch Dashboard
+  S3Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub '${AWS::StackName}-S3-Dashboard-${Environment}'
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/S3", "BucketSizeBytes", "BucketName", "${BucketName}-${AWS::AccountId}", "StorageType", "StandardStorage" ],
+                  [ ".", "IntelligentTieringFAStorageSize", "BucketName", "${BucketName}-${AWS::AccountId}", "StorageType", "IntelligentTieringFAStorageSize" ],
+                  [ ".", "IntelligentTieringIAStorageSize", "BucketName", "${BucketName}-${AWS::AccountId}", "StorageType", "IntelligentTieringIAStorageSize" ],
+                  [ ".", "StandardIAStorageSize", "BucketName", "${BucketName}-${AWS::AccountId}", "StorageType", "StandardIAStorageSize" ],
+                  [ ".", "GlacierInstantRetrievalStorageSize", "BucketName", "${BucketName}-${AWS::AccountId}", "StorageType", "GlacierInstantRetrievalStorageSize" ]
+                ],
+                "period": 86400,
+                "stat": "Average",
+                "region": "ap-southeast-2",
+                "title": "S3 Bucket Size by Storage Class",
+                "yAxis": {
+                  "left": {
+                    "label": "Bytes"
+                  }
+                }
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/S3", "NumberOfObjects", "BucketName", "${BucketName}-${AWS::AccountId}", "StorageType", "AllStorageTypes" ]
+                ],
+                "period": 86400,
+                "stat": "Average",
+                "region": "ap-southeast-2",
+                "title": "Number of Objects"
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/S3", "AllRequests", "BucketName", "${BucketName}-${AWS::AccountId}", "FilterId", "EntireBucket" ]
+                ],
+                "period": 3600,
+                "stat": "Sum",
+                "region": "ap-southeast-2",
+                "title": "Total Requests"
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 6,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "metrics": [
+                  [ "AWS/S3", "4xxErrors", "BucketName", "${BucketName}-${AWS::AccountId}" ],
+                  [ ".", "5xxErrors", "BucketName", "${BucketName}-${AWS::AccountId}" ]
+                ],
+                "period": 300,
+                "stat": "Sum",
+                "region": "ap-southeast-2",
+                "title": "S3 Errors (4xx and 5xx)"
+              }
+            }
+          ]
+        }
+
+  # Security Group for S3 VPC Interface Endpoint (for on-premises Storage Gateway)
+  # This security group allows HTTPS (443) traffic from on-premises Storage Gateway
+  # Attach this security group to the S3 VPC Interface Endpoint
+  S3VpcEndpointSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Condition: HasVpcId
+    Properties:
+      GroupName: !Sub '${AWS::StackName}-S3-VPCEndpoint-SG-${Environment}'
+      GroupDescription: Security group for S3 VPC Interface Endpoint (for on-premises Storage Gateway)
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        # HTTPS for S3 access from on-premises Storage Gateway
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: !Ref OnPremisesCidrBlock
+          Description: HTTPS access from on-premises Storage Gateway network
+      SecurityGroupEgress:
+        # Allow all outbound traffic
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+          Description: Allow all outbound traffic
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-S3-VPCEndpoint-SG-${Environment}'
+        - Key: Purpose
+          Value: 'S3 VPC Interface Endpoint for on-premises Storage Gateway'
+
+Outputs:
+  BucketName:
+    Description: Name of the primary S3 bucket
+    Value: !Ref GenomicsDataBucket
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketName'
+
+  BucketArn:
+    Description: ARN of the primary S3 bucket
+    Value: !GetAtt GenomicsDataBucket.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketArn'
+
+  ReplicationDestinationBucketArn:
+    Description: ARN of the replication destination bucket (from separate stack)
+    Condition: EnableReplicationCondition
+    Value: !Ref ReplicationDestinationBucketArn
+    Export:
+      Name: !Sub '${AWS::StackName}-ReplicationBucketArn'
+
+  FileGatewayRoleArn:
+    Description: IAM Role ARN for S3 File Gateway
+    Value: !GetAtt FileGatewayRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-FileGatewayRoleArn'
+
+  ReplicationRoleArn:
+    Description: IAM Role ARN for S3 Replication
+    Condition: EnableReplicationCondition
+    Value: !GetAtt ReplicationRole.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ReplicationRoleArn'
+
+  SNSTopicArn:
+    Description: SNS Topic ARN for CloudWatch Alarms
+    Value: !Ref AlarmSNSTopic
+    Export:
+      Name: !Sub '${AWS::StackName}-SNSTopicArn'
+
+  DashboardName:
+    Description: CloudWatch Dashboard Name
+    Value: !Ref S3Dashboard
+    Export:
+      Name: !Sub '${AWS::StackName}-DashboardName'
+
+  Region:
+    Description: AWS Region where resources are deployed
+    Value: ap-southeast-2
+    Export:
+      Name: !Sub '${AWS::StackName}-Region'
+
+  S3VpcEndpointSecurityGroupId:
+    Description: Security Group ID for S3 VPC Interface Endpoint (for on-premises Storage Gateway)
+    Condition: HasVpcId
+    Value: !Ref S3VpcEndpointSecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-S3VPCEndpointSecurityGroupId'

@@ -1,0 +1,507 @@
+name: Deploy Genomics S3 Infrastructure
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_mode:
+        description: 'Deployment mode'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - upload-only
+          - deploy-only
+      template_bucket:
+        description: 'S3 bucket name for CloudFormation templates'
+        required: true
+        type: string
+      bucket_name:
+        description: 'Name for genomics data S3 bucket'
+        required: false
+        default: 'genomics-data-bucket'
+        type: string
+      stack_name:
+        description: 'Master stack name'
+        required: false
+        default: 'genomics-s3-master'
+        type: string
+      enable_replication:
+        description: 'Enable cross-region replication'
+        required: false
+        default: true
+        type: boolean
+      enable_file_gateway:
+        description: 'Enable File Gateway infrastructure'
+        required: false
+        default: false
+        type: boolean
+      file_gateway_vpc_id:
+        description: 'Existing VPC ID for File Gateway (required if File Gateway enabled)'
+        required: false
+        type: string
+      file_gateway_subnet_id:
+        description: 'Existing Subnet ID for File Gateway (required if File Gateway enabled)'
+        required: false
+        type: string
+      file_gateway_key_pair:
+        description: 'EC2 Key Pair name for File Gateway instance'
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - '**.yaml'
+      - '**.yml'
+      - 'deploy.sh'
+      - '.github/workflows/**'
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - '**.yaml'
+      - '**.yml'
+
+env:
+  AWS_REGION: ap-southeast-2  # Sydney (Primary)
+  REPLICATION_REGION: ap-southeast-4  # Melbourne (Secondary)
+  PRIMARY_REGION: ap-southeast-2
+  SECONDARY_REGION: ap-southeast-4
+
+jobs:
+  validate:
+    name: Validate CloudFormation Templates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Validate master-stack.yaml
+        run: |
+          aws cloudformation validate-template \
+            --template-body file://master-stack.yaml \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Validate genomics-s3-infrastructure.yaml
+        run: |
+          aws cloudformation validate-template \
+            --template-body file://genomics-s3-infrastructure.yaml \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Validate replication-destination-bucket.yaml
+        run: |
+          aws cloudformation validate-template \
+            --template-body file://replication-destination-bucket.yaml \
+            --region ${{ env.REPLICATION_REGION }}
+
+      - name: Validate file-gateway-stack.yaml
+        run: |
+          aws cloudformation validate-template \
+            --template-body file://file-gateway-stack.yaml \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Check shell script syntax
+        run: |
+          bash -n deploy.sh
+          echo "✓ deploy.sh syntax is valid"
+
+  deploy-replication-bucket:
+    name: Deploy Replication Destination Bucket
+    needs: validate
+    runs-on: ubuntu-latest
+    if: |
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.enable_replication == 'true') ||
+      (github.event_name == 'push')
+    environment:
+      name: production
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials for replication region
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.REPLICATION_REGION }}
+
+      - name: Set replication variables
+        id: replication-vars
+        env:
+          BUCKET_NAME: ${{ secrets.BUCKET_NAME }}
+          STACK_NAME: ${{ secrets.STACK_NAME }}
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            echo "bucket_name=${{ github.event.inputs.bucket_name || 'genomics-data-bucket' }}" >> $GITHUB_OUTPUT
+            echo "stack_name=${{ github.event.inputs.stack_name || 'genomics-s3-master' }}" >> $GITHUB_OUTPUT
+          else
+            BUCKET_NAME_VAR="${BUCKET_NAME:-genomics-data-bucket}"
+            STACK_NAME_VAR="${STACK_NAME:-genomics-s3-master}"
+            echo "bucket_name=${BUCKET_NAME_VAR}" >> $GITHUB_OUTPUT
+            echo "stack_name=${STACK_NAME_VAR}" >> $GITHUB_OUTPUT
+          fi
+          
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          REPLICATION_STACK="genomics-s3-replication-destination"
+          echo "account_id=$ACCOUNT_ID" >> $GITHUB_OUTPUT
+          echo "replication_stack=$REPLICATION_STACK" >> $GITHUB_OUTPUT
+
+      - name: Check if replication bucket exists
+        id: check-replication
+        run: |
+          if aws cloudformation describe-stacks \
+            --stack-name "${{ steps.replication-vars.outputs.replication_stack }}" \
+            --region ${{ env.REPLICATION_REGION }} &>/dev/null; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+            echo "Replication stack already exists, skipping deployment"
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Deploy replication destination bucket
+        if: steps.check-replication.outputs.exists == 'false'
+        run: |
+          aws cloudformation deploy \
+            --template-file replication-destination-bucket.yaml \
+            --stack-name "${{ steps.replication-vars.outputs.replication_stack }}" \
+            --parameter-overrides \
+              SourceBucketName="${{ steps.replication-vars.outputs.bucket_name }}" \
+              SourceAccountId="${{ steps.replication-vars.outputs.account_id }}" \
+            --region ${{ env.REPLICATION_REGION }} \
+            --capabilities CAPABILITY_NAMED_IAM
+
+      - name: Get replication bucket ARN
+        id: get-replication-arn
+        run: |
+          REPLICATION_ARN=$(aws cloudformation describe-stacks \
+            --stack-name "${{ steps.replication-vars.outputs.replication_stack }}" \
+            --region ${{ env.REPLICATION_REGION }} \
+            --query 'Stacks[0].Outputs[?OutputKey==`ReplicationDestinationBucketArn`].OutputValue' \
+            --output text)
+          echo "replication_bucket_arn=$REPLICATION_ARN" >> $GITHUB_OUTPUT
+          echo "Replication Bucket ARN: $REPLICATION_ARN"
+
+      - name: Export replication bucket ARN
+        run: |
+          echo "REPLICATION_BUCKET_ARN=${{ steps.get-replication-arn.outputs.replication_bucket_arn }}" >> $GITHUB_ENV
+
+  deploy:
+    name: Deploy Main Infrastructure
+    needs: [validate, deploy-replication-bucket]
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'workflow_dispatch' || 
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    environment:
+      name: production
+      url: https://console.aws.amazon.com/cloudformation
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set deployment variables
+        id: set-vars
+        env:
+          TEMPLATE_BUCKET_NAME: ${{ secrets.TEMPLATE_BUCKET_NAME }}
+          BUCKET_NAME: ${{ secrets.BUCKET_NAME }}
+          STACK_NAME: ${{ secrets.STACK_NAME }}
+          ENABLE_REPLICATION: ${{ secrets.ENABLE_REPLICATION }}
+          ENABLE_FILE_GATEWAY: ${{ secrets.ENABLE_FILE_GATEWAY }}
+          FILE_GATEWAY_VPC_ID: ${{ secrets.FILE_GATEWAY_VPC_ID }}
+          FILE_GATEWAY_SUBNET_ID: ${{ secrets.FILE_GATEWAY_SUBNET_ID }}
+          FILE_GATEWAY_KEY_PAIR: ${{ secrets.FILE_GATEWAY_KEY_PAIR }}
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            echo "deployment_mode=${{ github.event.inputs.deployment_mode }}" >> $GITHUB_OUTPUT
+            echo "template_bucket=${{ github.event.inputs.template_bucket }}" >> $GITHUB_OUTPUT
+            echo "bucket_name=${{ github.event.inputs.bucket_name || 'genomics-data-bucket' }}" >> $GITHUB_OUTPUT
+            echo "stack_name=${{ github.event.inputs.stack_name || 'genomics-s3-master' }}" >> $GITHUB_OUTPUT
+            echo "enable_replication=${{ github.event.inputs.enable_replication }}" >> $GITHUB_OUTPUT
+            echo "enable_file_gateway=${{ github.event.inputs.enable_file_gateway }}" >> $GITHUB_OUTPUT
+            echo "file_gateway_vpc_id=${{ github.event.inputs.file_gateway_vpc_id }}" >> $GITHUB_OUTPUT
+            echo "file_gateway_subnet_id=${{ github.event.inputs.file_gateway_subnet_id }}" >> $GITHUB_OUTPUT
+            echo "file_gateway_key_pair=${{ github.event.inputs.file_gateway_key_pair }}" >> $GITHUB_OUTPUT
+          else
+            echo "deployment_mode=full" >> $GITHUB_OUTPUT
+            TEMPLATE_BUCKET="${TEMPLATE_BUCKET_NAME:-}"
+            BUCKET_NAME_VAR="${BUCKET_NAME:-genomics-data-bucket}"
+            STACK_NAME_VAR="${STACK_NAME:-genomics-s3-master}"
+            ENABLE_REPLICATION_VAR="${ENABLE_REPLICATION:-true}"
+            ENABLE_FILE_GATEWAY_VAR="${ENABLE_FILE_GATEWAY:-false}"
+            FILE_GATEWAY_VPC_VAR="${FILE_GATEWAY_VPC_ID:-}"
+            FILE_GATEWAY_SUBNET_VAR="${FILE_GATEWAY_SUBNET_ID:-}"
+            FILE_GATEWAY_KEY_VAR="${FILE_GATEWAY_KEY_PAIR:-}"
+            
+            echo "template_bucket=${TEMPLATE_BUCKET}" >> $GITHUB_OUTPUT
+            echo "bucket_name=${BUCKET_NAME_VAR}" >> $GITHUB_OUTPUT
+            echo "stack_name=${STACK_NAME_VAR}" >> $GITHUB_OUTPUT
+            echo "enable_replication=${ENABLE_REPLICATION_VAR}" >> $GITHUB_OUTPUT
+            echo "enable_file_gateway=${ENABLE_FILE_GATEWAY_VAR}" >> $GITHUB_OUTPUT
+            echo "file_gateway_vpc_id=${FILE_GATEWAY_VPC_VAR}" >> $GITHUB_OUTPUT
+            echo "file_gateway_subnet_id=${FILE_GATEWAY_SUBNET_VAR}" >> $GITHUB_OUTPUT
+            echo "file_gateway_key_pair=${FILE_GATEWAY_KEY_VAR}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Get replication bucket ARN
+        id: get-replication-arn
+        if: steps.set-vars.outputs.enable_replication == 'true'
+        run: |
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            BUCKET_NAME="${{ steps.set-vars.outputs.bucket_name }}"
+          else
+            BUCKET_NAME="${{ steps.set-vars.outputs.bucket_name }}"
+          fi
+          
+          ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+          REPLICATION_STACK="genomics-s3-replication-destination"
+          
+          REPLICATION_ARN=$(aws cloudformation describe-stacks \
+            --stack-name "$REPLICATION_STACK" \
+            --region ${{ env.REPLICATION_REGION }} \
+            --query 'Stacks[0].Outputs[?OutputKey==`ReplicationDestinationBucketArn`].OutputValue' \
+            --output text 2>/dev/null || echo "")
+          
+          if [ -z "$REPLICATION_ARN" ]; then
+            # Construct ARN if stack doesn't exist yet
+            REPLICATION_ARN="arn:aws:s3:::${BUCKET_NAME}-replica-${ACCOUNT_ID}"
+          fi
+          
+          echo "replication_bucket_arn=$REPLICATION_ARN" >> $GITHUB_OUTPUT
+          echo "Replication Bucket ARN: $REPLICATION_ARN"
+
+      - name: Prepare deployment script
+        run: |
+          chmod +x deploy.sh
+
+      - name: Display deployment configuration
+        run: |
+          echo "## Deployment Configuration" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Item | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Deployment Mode | ${{ steps.set-vars.outputs.deployment_mode }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Template Bucket | ${{ steps.set-vars.outputs.template_bucket }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Bucket Name | ${{ steps.set-vars.outputs.bucket_name }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Stack Name | ${{ steps.set-vars.outputs.stack_name }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Enable Replication | ${{ steps.set-vars.outputs.enable_replication }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Enable File Gateway | ${{ steps.set-vars.outputs.enable_file_gateway }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Primary Region | ${{ env.PRIMARY_REGION }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Secondary Region | ${{ env.SECONDARY_REGION }} |" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.set-vars.outputs.enable_file_gateway }}" == "true" ]; then
+            echo "| File Gateway VPC | ${{ steps.set-vars.outputs.file_gateway_vpc_id }} |" >> $GITHUB_STEP_SUMMARY
+            echo "| File Gateway Subnet | ${{ steps.set-vars.outputs.file_gateway_subnet_id }} |" >> $GITHUB_STEP_SUMMARY
+            echo "| File Gateway Key Pair | ${{ steps.set-vars.outputs.file_gateway_key_pair }} |" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Deploy infrastructure
+        env:
+          TEMPLATE_BUCKET_NAME: ${{ steps.set-vars.outputs.template_bucket }}
+          BUCKET_NAME: ${{ steps.set-vars.outputs.bucket_name }}
+          ENABLE_REPLICATION: ${{ steps.set-vars.outputs.enable_replication }}
+          REPLICATION_DESTINATION_BUCKET_ARN: ${{ steps.get-replication-arn.outputs.replication_bucket_arn }}
+          REPLICATION_REGION: ${{ env.SECONDARY_REGION }}
+        run: |
+          DEPLOY_CMD="./deploy.sh"
+          
+          # Set deployment mode
+          case "${{ steps.set-vars.outputs.deployment_mode }}" in
+            upload-only)
+              DEPLOY_CMD="$DEPLOY_CMD --upload-only"
+              ;;
+            deploy-only)
+              DEPLOY_CMD="$DEPLOY_CMD --deploy-only"
+              ;;
+            full)
+              DEPLOY_CMD="$DEPLOY_CMD --full"
+              ;;
+          esac
+          
+          # Add template bucket
+          DEPLOY_CMD="$DEPLOY_CMD --template-bucket ${{ steps.set-vars.outputs.template_bucket }}"
+          
+          # Add bucket name if not default
+          if [ "${{ steps.set-vars.outputs.bucket_name }}" != "genomics-data-bucket" ]; then
+            DEPLOY_CMD="$DEPLOY_CMD --bucket-name ${{ steps.set-vars.outputs.bucket_name }}"
+          fi
+          
+          # Add stack name if not default
+          if [ "${{ steps.set-vars.outputs.stack_name }}" != "genomics-s3-master" ]; then
+            DEPLOY_CMD="$DEPLOY_CMD --stack-name ${{ steps.set-vars.outputs.stack_name }}"
+          fi
+          
+          # Add replication flag
+          if [ "${{ steps.set-vars.outputs.enable_replication }}" == "false" ]; then
+            DEPLOY_CMD="$DEPLOY_CMD --disable-replication"
+          fi
+          
+          # Add File Gateway flags if enabled
+          if [ "${{ steps.set-vars.outputs.enable_file_gateway }}" == "true" ]; then
+            DEPLOY_CMD="$DEPLOY_CMD --enable-file-gateway"
+            
+            if [ -n "${{ steps.set-vars.outputs.file_gateway_vpc_id }}" ]; then
+              DEPLOY_CMD="$DEPLOY_CMD --file-gateway-vpc ${{ steps.set-vars.outputs.file_gateway_vpc_id }}"
+            fi
+            
+            if [ -n "${{ steps.set-vars.outputs.file_gateway_subnet_id }}" ]; then
+              DEPLOY_CMD="$DEPLOY_CMD --file-gateway-subnet ${{ steps.set-vars.outputs.file_gateway_subnet_id }}"
+            fi
+            
+            if [ -n "${{ steps.set-vars.outputs.file_gateway_key_pair }}" ]; then
+              DEPLOY_CMD="$DEPLOY_CMD --file-gateway-key-pair ${{ steps.set-vars.outputs.file_gateway_key_pair }}"
+            fi
+          fi
+          
+          echo "Executing: $DEPLOY_CMD"
+          eval $DEPLOY_CMD
+
+      - name: Get stack outputs
+        if: success() && steps.set-vars.outputs.deployment_mode != 'upload-only'
+        run: |
+          STACK_NAME="${{ steps.set-vars.outputs.stack_name }}"
+          echo "## Stack Outputs" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+          aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --region ${{ env.AWS_REGION }} \
+            --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' \
+            --output table >> $GITHUB_STEP_SUMMARY || echo "No outputs available"
+          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+
+      - name: Get nested stack information
+        if: success() && steps.set-vars.outputs.deployment_mode != 'upload-only'
+        run: |
+          STACK_NAME="${{ steps.set-vars.outputs.stack_name }}"
+          echo "## Nested Stack Information" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          NESTED_STACKS=$(aws cloudformation describe-stack-resources \
+            --stack-name "$STACK_NAME" \
+            --region ${{ env.AWS_REGION }} \
+            --query 'StackResources[?ResourceType==`AWS::CloudFormation::Stack`].[LogicalResourceId,PhysicalResourceId]' \
+            --output text 2>/dev/null || echo "")
+          
+          if [ -n "$NESTED_STACKS" ]; then
+            echo "| Logical ID | Physical ID |" >> $GITHUB_STEP_SUMMARY
+            echo "|------------|-------------|" >> $GITHUB_STEP_SUMMARY
+            echo "$NESTED_STACKS" | while read -r LOGICAL PHYSICAL; do
+              echo "| $LOGICAL | $PHYSICAL |" >> $GITHUB_STEP_SUMMARY
+            done
+          else
+            echo "No nested stacks found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Get replication stack outputs
+        if: success() && steps.set-vars.outputs.enable_replication == 'true' && steps.set-vars.outputs.deployment_mode != 'upload-only'
+        run: |
+          REPLICATION_STACK="genomics-s3-replication-destination"
+          echo "## Replication Stack Outputs" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+          aws cloudformation describe-stacks \
+            --stack-name "$REPLICATION_STACK" \
+            --region ${{ env.REPLICATION_REGION }} \
+            --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' \
+            --output table >> $GITHUB_STEP_SUMMARY || echo "Replication stack not found"
+          echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+
+      - name: Get File Gateway stack outputs
+        if: success() && steps.set-vars.outputs.enable_file_gateway == 'true' && steps.set-vars.outputs.deployment_mode != 'upload-only'
+        run: |
+          STACK_NAME="${{ steps.set-vars.outputs.stack_name }}"
+          FILE_GATEWAY_STACK="${STACK_NAME}-FileGatewayStack"
+          echo "## File Gateway Stack Outputs" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if aws cloudformation describe-stacks --stack-name "$FILE_GATEWAY_STACK" --region ${{ env.AWS_REGION }} &>/dev/null; then
+            echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+            aws cloudformation describe-stacks \
+              --stack-name "$FILE_GATEWAY_STACK" \
+              --region ${{ env.AWS_REGION }} \
+              --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' \
+              --output table >> $GITHUB_STEP_SUMMARY
+            echo "\`\`\`" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "File Gateway stack not found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Create deployment summary
+        if: always()
+        run: |
+          echo "## Deployment Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Item | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Status | ${{ job.status }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Deployment Mode | ${{ steps.set-vars.outputs.deployment_mode }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Template Bucket | ${{ steps.set-vars.outputs.template_bucket }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Stack Name | ${{ steps.set-vars.outputs.stack_name }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Primary Region | ${{ env.PRIMARY_REGION }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Secondary Region | ${{ env.SECONDARY_REGION }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Replication Enabled | ${{ steps.set-vars.outputs.enable_replication }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| File Gateway Enabled | ${{ steps.set-vars.outputs.enable_file_gateway }} |" >> $GITHUB_STEP_SUMMARY
+          
+          if [ "${{ steps.set-vars.outputs.enable_replication }}" == "true" ]; then
+            echo "| Replication Bucket ARN | ${{ steps.get-replication-arn.outputs.replication_bucket_arn }} |" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Display next steps
+        if: success() && steps.set-vars.outputs.deployment_mode != 'upload-only'
+        run: |
+          echo "## Next Steps" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          STACK_NAME="${{ steps.set-vars.outputs.stack_name }}"
+          
+          # Get SNS Topic ARN
+          SNS_TOPIC_ARN=$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --region ${{ env.AWS_REGION }} \
+            --query 'Stacks[0].Outputs[?OutputKey==`SNSTopicArn`].OutputValue' \
+            --output text 2>/dev/null || echo "")
+          
+          if [ -n "$SNS_TOPIC_ARN" ]; then
+            echo "1. **Subscribe to SNS topic for alarm notifications:**" >> $GITHUB_STEP_SUMMARY
+            echo "   \`\`\`bash" >> $GITHUB_STEP_SUMMARY
+            echo "   aws sns subscribe --topic-arn $SNS_TOPIC_ARN --protocol email --notification-endpoint your-email@example.com --region ${{ env.AWS_REGION }}" >> $GITHUB_STEP_SUMMARY
+            echo "   \`\`\`" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          # Get bucket name
+          BUCKET_NAME=$(aws cloudformation describe-stacks \
+            --stack-name "$STACK_NAME" \
+            --region ${{ env.AWS_REGION }} \
+            --query 'Stacks[0].Outputs[?OutputKey==`BucketName`].OutputValue' \
+            --output text 2>/dev/null || echo "")
+          
+          if [ -n "$BUCKET_NAME" ]; then
+            echo "2. **Primary S3 bucket:** \`$BUCKET_NAME\`" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          # File Gateway next steps
+          if [ "${{ steps.set-vars.outputs.enable_file_gateway }}" == "true" ]; then
+            echo "3. **File Gateway Setup:**" >> $GITHUB_STEP_SUMMARY
+            echo "   - Launch File Gateway EC2 instance using AWS Storage Gateway AMI" >> $GITHUB_STEP_SUMMARY
+            echo "   - Activate the gateway using activation key from instance" >> $GITHUB_STEP_SUMMARY
+            echo "   - Create file share pointing to S3 bucket" >> $GITHUB_STEP_SUMMARY
+            echo "   - See [FILE_GATEWAY_SETUP.md](FILE_GATEWAY_SETUP.md) for detailed instructions" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+          fi

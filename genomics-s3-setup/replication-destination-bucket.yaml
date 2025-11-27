@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Replication Destination S3 Bucket - Melbourne (Secondary region: ap-southeast-4) - Deploy this in the replication region first'
+
+Parameters:
+  SourceBucketName:
+    Type: String
+    Description: Name of the source bucket (for naming the destination bucket)
+    Default: genomics-data-bucket
+  
+  SourceBucketArn:
+    Type: String
+    Description: ARN of the source bucket for replication configuration
+  
+  SourceAccountId:
+    Type: String
+    Description: AWS Account ID where the source bucket exists
+
+Resources:
+  # Replication destination bucket
+  ReplicationDestinationBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${SourceBucketName}-replica-${SourceAccountId}'
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # Bucket policy to allow replication from source bucket
+  ReplicationDestinationBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ReplicationDestinationBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowReplicationFromSource
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${SourceAccountId}:root'
+            Action:
+              - s3:ReplicateObject
+              - s3:ReplicateDelete
+              - s3:ReplicateTags
+              - s3:GetObjectVersionTagging
+            Resource: !Sub '${ReplicationDestinationBucket.Arn}/*'
+          - Sid: AllowReplicationListBucket
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:aws:iam::${SourceAccountId}:root'
+            Action:
+              - s3:ListBucket
+              - s3:GetBucketVersioning
+            Resource: !GetAtt ReplicationDestinationBucket.Arn
+
+Outputs:
+  ReplicationDestinationBucketName:
+    Description: Name of the replication destination bucket
+    Value: !Ref ReplicationDestinationBucket
+    Export:
+      Name: !Sub '${AWS::StackName}-ReplicationDestinationBucketName'
+
+  ReplicationDestinationBucketArn:
+    Description: ARN of the replication destination bucket
+    Value: !GetAtt ReplicationDestinationBucket.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-ReplicationDestinationBucketArn'
+
+  Region:
+    Description: AWS Region where replication bucket is deployed
+    Value: !Ref AWS::Region
+    Export:
+      Name: !Sub '${AWS::StackName}-Region'

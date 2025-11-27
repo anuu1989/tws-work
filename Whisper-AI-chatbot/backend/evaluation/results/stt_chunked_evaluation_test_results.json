@@ -1,0 +1,5098 @@
+{
+  "metadata": {
+    "timestamp": "2025-11-07T15:48:21.921353",
+    "num_conversations": 1,
+    "chunk_duration_ms": 2000,
+    "voice_samples_dir": "/Users/gkhirbat/Desktop/tw_code/Whisper-AI-chatbot/backend/tests/ThoughtWorks Financial Hardship Voice Samples"
+  },
+  "conversations": [
+    {
+      "conversation_id": "conversation_0caffab3",
+      "chunk_duration_ms": 2000,
+      "files": {
+        "user.mp3": {
+          "openai": {
+            "chunks": [
+              {
+                "chunk_num": 1,
+                "text": "I'm really struggling with my finances.",
+                "duration_ms": 2000,
+                "latency_ms": 1806.5521717071533,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 2,
+                "text": "Lost my job and can't pay bills on time",
+                "duration_ms": 2000,
+                "latency_ms": 706.820011138916,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 3,
+                "text": "Can you help me with payment?",
+                "duration_ms": 2000,
+                "latency_ms": 1679.5928478240967,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 4,
+                "text": "relief options.",
+                "duration_ms": 2000,
+                "latency_ms": 812.2200965881348,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 5,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1549.5858192443848,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 6,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1454.8890590667725,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 7,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1484.961986541748,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 8,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1648.3469009399414,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 9,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 2216.61114692688,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 10,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 2163.670778274536,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 11,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 730.3011417388916,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 12,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1206.5529823303223,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 13,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 818.3140754699707,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 14,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 828.012228012085,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 15,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 781.9349765777588,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 16,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 727.5981903076172,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 17,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1266.6220664978027,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 18,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1349.3540287017822,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 19,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 642.1070098876953,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 20,
+                "text": "I have credit card debt about $10,000.",
+                "duration_ms": 2000,
+                "latency_ms": 657.4139595031738,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 21,
+                "text": "thousand dollars and rent is overdue.",
+                "duration_ms": 2000,
+                "latency_ms": 1366.9390678405762,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 22,
+                "text": "$2,000.",
+                "duration_ms": 2000,
+                "latency_ms": 637.4640464782715,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 23,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 941.6346549987793,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 24,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 830.0421237945557,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 25,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1481.9738864898682,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 26,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1725.5299091339111,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 27,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 993.624210357666,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 28,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 741.6090965270996,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 29,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1184.035062789917,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 30,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1157.052755355835,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 31,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1222.6300239562988,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 32,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 2124.2456436157227,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 33,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 673.0318069458008,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 34,
+                "text": "I've been unemployed for six months.",
+                "duration_ms": 2000,
+                "latency_ms": 827.5539875030518,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 35,
+                "text": "and I get some unemployment benefits.",
+                "duration_ms": 2000,
+                "latency_ms": 1944.9031352996826,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 36,
+                "text": "around $800 per month.",
+                "duration_ms": 2000,
+                "latency_ms": 671.7982292175293,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 37,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 743.8027858734131,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 38,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1057.9369068145752,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 39,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 725.3241539001465,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 40,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 732.7079772949219,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 41,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 913.7721061706543,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 42,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1263.350009918213,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 43,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1251.1661052703857,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 44,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 703.5019397735596,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 45,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1102.165937423706,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 46,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 746.4461326599121,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 47,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 664.421796798706,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 48,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 799.0231513977051,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 49,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 620.4659938812256,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 50,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1313.1802082061768,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 51,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 709.5460891723633,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 52,
+                "text": "I'm paying $200 per month.",
+                "duration_ms": 2000,
+                "latency_ms": 601129.5149326324,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 53,
+                "text": "But it's not touching the principle.",
+                "duration_ms": 2000,
+                "latency_ms": 1779.432773590088,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 54,
+                "text": "just covering interest.",
+                "duration_ms": 2000,
+                "latency_ms": 1376.5530586242676,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 55,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 557.5768947601318,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 56,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1135.6720924377441,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 57,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 677.3900985717773,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 58,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 667.7889823913574,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 59,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 768.8949108123779,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 60,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1359.5728874206543,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 61,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1289.2537117004395,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 62,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 911.567211151123,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 63,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 774.0352153778076,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 64,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 867.3219680786133,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 65,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 908.369779586792,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 66,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1177.9570579528809,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 67,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 928.1010627746582,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 68,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1357.2490215301514,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 69,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 645.9329128265381,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 70,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 674.0498542785645,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 71,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1146.806001663208,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 72,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 721.0597991943359,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 73,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 697.117805480957,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 74,
+                "text": "I'm",
+                "duration_ms": 2000,
+                "latency_ms": 893.2449817657471,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 75,
+                "text": "I'm desperate for some relief, but I'm also worried about my family.",
+                "duration_ms": 2000,
+                "latency_ms": 705.9597969055176,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 76,
+                "text": "about credit score.",
+                "duration_ms": 2000,
+                "latency_ms": 687.9589557647705,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 77,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1339.224100112915,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 78,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 746.161937713623,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 79,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 923.8941669464111,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 80,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 669.0301895141602,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 81,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 648.8039493560791,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 82,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 614.9308681488037,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 83,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 738.7180328369141,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 84,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 590.3170108795166,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 85,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 608.9270114898682,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 86,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 700.0610828399658,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 87,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1200.5369663238525,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 88,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 664.496898651123,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 89,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1808.0048561096191,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 90,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 693.4871673583984,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 91,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1305.2759170532227,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 92,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 653.2254219055176,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 93,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1106.5022945404053,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 94,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 884.6690654754639,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 95,
+                "text": "Yeah.",
+                "duration_ms": 2000,
+                "latency_ms": 778.7420749664307,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 96,
+                "text": "I got one last week. They say I owe money.",
+                "duration_ms": 2000,
+                "latency_ms": 1025.5849361419678,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 97,
+                "text": "threatened to send it to collections.",
+                "duration_ms": 2000,
+                "latency_ms": 769.5131301879883,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 98,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1215.7368659973145,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 99,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 727.0669937133789,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 100,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 561.8610382080078,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 101,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 838.9770984649658,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 102,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 662.9571914672852,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 103,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 704.8559188842773,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 104,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 740.710973739624,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 105,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 838.7739658355713,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 106,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1198.8937854766846,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 107,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 663.5279655456543,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 108,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 851.017951965332,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 109,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 615.2248382568359,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 110,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 600.4390716552734,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 111,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 589.8737907409668,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 112,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 593.818187713623,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 113,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 866.4491176605225,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 114,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 789.8139953613281,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 115,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1108.9951992034912,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 116,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 705.7223320007324,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 117,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 2337.9127979278564,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 118,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 607.8987121582031,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 119,
+                "text": "I'm getting anxious about how long I can keep this up.",
+                "duration_ms": 2000,
+                "latency_ms": 921.9551086425781,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 120,
+                "text": "How long this will take, need something done.",
+                "duration_ms": 2000,
+                "latency_ms": 1427.628993988037,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 121,
+                "text": "ASAP.",
+                "duration_ms": 2000,
+                "latency_ms": 816.1559104919434,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 122,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 671.6132164001465,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 123,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 886.1968517303467,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 124,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 863.8250827789307,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 125,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 904.8619270324707,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 126,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1840.2700424194336,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 127,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1229.665994644165,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 128,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 565.3071403503418,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 129,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 720.1271057128906,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 130,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 669.874906539917,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 131,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 738.762378692627,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 132,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 589.7037982940674,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 133,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 594.6111679077148,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 134,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 895.7850933074951,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 135,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 817.584753036499,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 136,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 700.263261795044,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 137,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 716.4201736450195,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 138,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 654.0069580078125,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 139,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 928.6549091339111,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 140,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 627.3398399353027,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 141,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 840.7337665557861,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 142,
+                "text": "That sounds like a huge weight off my shoulders.",
+                "duration_ms": 2000,
+                "latency_ms": 883.1870555877686,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 143,
+                "text": "my shoulders. Thank you so much for",
+                "duration_ms": 2000,
+                "latency_ms": 699.6860504150391,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 144,
+                "text": "Understanding my situation",
+                "duration_ms": 2000,
+                "latency_ms": 1363.508939743042,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 145,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 887.2241973876953,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 146,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 819.7669982910156,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 147,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1706.7999839782715,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 148,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1201.7569541931152,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 149,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 708.9180946350098,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 150,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 652.9128551483154,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 151,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 547.2371578216553,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 152,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 714.3280506134033,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 153,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 784.7499847412109,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 154,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 688.9758110046387,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 155,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 688.1470680236816,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 156,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 642.7628993988037,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 157,
+                "text": "you",
+                "duration_ms": 139,
+                "latency_ms": 635.0281238555908,
+                "cost": 1.3900000000000002e-05,
+                "error": null
+              }
+            ],
+            "full_text": " I'm really struggling with my finances. Lost my job and can't pay bills on time Can you help me with payment? relief options. you you you you you you you you you you you you you you you I have credit card debt about $10,000. thousand dollars and rent is overdue. $2,000. you you you you you you you you you you you I've been unemployed for six months. and I get some unemployment benefits. around $800 per month. you you you you you you you you you you you you you you you I'm paying $200 per month. But it's not touching the principle. just covering interest. you you you you you you you you you you you you you you you you you you you I'm I'm desperate for some relief, but I'm also worried about my family. about credit score. you you you you you you you you you you you you you you you you you you Yeah. I got one last week. They say I owe money. threatened to send it to collections. you you you you you you you you you you you you you you you you you you you you you I'm getting anxious about how long I can keep this up. How long this will take, need something done. ASAP. you you you you you you you you you you you you you you you you you you you you That sounds like a huge weight off my shoulders. my shoulders. Thank you so much for Understanding my situation you you you you you you you you you you you you you"
+          },
+          "groq": {
+            "chunks": [
+              {
+                "chunk_num": 1,
+                "text": " I'm really struggling with my finances.",
+                "duration_ms": 2000,
+                "latency_ms": 535.423994064331,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 2,
+                "text": " Lost my job and can't pay bills on time.",
+                "duration_ms": 2000,
+                "latency_ms": 424.1161346435547,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 3,
+                "text": " time. Can you help me with payment",
+                "duration_ms": 2000,
+                "latency_ms": 479.6938896179199,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 4,
+                "text": " relief options?",
+                "duration_ms": 2000,
+                "latency_ms": 364.1390800476074,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 5,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 449.68700408935547,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 6,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 456.4681053161621,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 7,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 485.65006256103516,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 8,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 462.13293075561523,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 9,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 344.42687034606934,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 10,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 359.7249984741211,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 11,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 351.7642021179199,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 12,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 551.8360137939453,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 13,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 352.3378372192383,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 14,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 486.58013343811035,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 15,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 469.20204162597656,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 16,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 446.4001655578613,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 17,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 459.8841667175293,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 18,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 454.52284812927246,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 19,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 470.13401985168457,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 20,
+                "text": " I have credit card debt about $10,000.",
+                "duration_ms": 2000,
+                "latency_ms": 505.723237991333,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 21,
+                "text": " $1,000.",
+                "duration_ms": 2000,
+                "latency_ms": 359.29322242736816,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 22,
+                "text": " $2,000.",
+                "duration_ms": 2000,
+                "latency_ms": 451.9782066345215,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 23,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 469.3160057067871,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 24,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 488.98792266845703,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 25,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 497.6201057434082,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 26,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 474.8971462249756,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 27,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 454.5419216156006,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 28,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 479.2599678039551,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 29,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 488.2678985595703,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 30,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 460.64209938049316,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 31,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 357.6180934906006,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 32,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 414.78586196899414,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 33,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 368.2088851928711,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 34,
+                "text": " I've been unemployed for six months",
+                "duration_ms": 2000,
+                "latency_ms": 461.3499641418457,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 35,
+                "text": " and I get some unemployment benefits.",
+                "duration_ms": 2000,
+                "latency_ms": 501.03282928466797,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 36,
+                "text": " around $800 per month.",
+                "duration_ms": 2000,
+                "latency_ms": 487.58769035339355,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 37,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 355.1630973815918,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 38,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 464.4160270690918,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 39,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 474.5059013366699,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 40,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 461.2691402435303,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 41,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 452.98194885253906,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 42,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 452.20303535461426,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 43,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 479.21085357666016,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 44,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 469.29001808166504,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 45,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 466.23992919921875,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 46,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 484.03406143188477,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 47,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 361.0680103302002,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 48,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 356.66394233703613,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 49,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 453.00912857055664,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 50,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 347.4559783935547,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 51,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 449.57590103149414,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 52,
+                "text": " I'm paying $200 per month.",
+                "duration_ms": 2000,
+                "latency_ms": 457.9658508300781,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 53,
+                "text": " But it's not touching the principle.",
+                "duration_ms": 2000,
+                "latency_ms": 417.0658588409424,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 54,
+                "text": " Just covering interest.",
+                "duration_ms": 2000,
+                "latency_ms": 497.97987937927246,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 55,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 491.1179542541504,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 56,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 360.6746196746826,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 57,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 489.74084854125977,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 58,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 453.54700088500977,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 59,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 482.2697639465332,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 60,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 450.8020877838135,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 61,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 489.3507957458496,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 62,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 349.20406341552734,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 63,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 462.8119468688965,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 64,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 356.33206367492676,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 65,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 478.1639575958252,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 66,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 494.354248046875,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 67,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 483.090877532959,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 68,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 446.2451934814453,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 69,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 454.61297035217285,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 70,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 511.5041732788086,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 71,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 349.46703910827637,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 72,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 476.87220573425293,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 73,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 455.08289337158203,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 74,
+                "text": " I'm desperate.",
+                "duration_ms": 2000,
+                "latency_ms": 490.6470775604248,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 75,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 580.7991027832031,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 76,
+                "text": " about credit score.",
+                "duration_ms": 2000,
+                "latency_ms": 497.7707862854004,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 77,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 460.21103858947754,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 78,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 488.13724517822266,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 79,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 358.30020904541016,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 80,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 486.1259460449219,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 81,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 487.11705207824707,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 82,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 368.8991069793701,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 83,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 458.219051361084,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 84,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 359.8649501800537,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 85,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 463.99903297424316,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 86,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 496.08612060546875,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 87,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 362.09917068481445,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 88,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 487.27893829345703,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 89,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 453.538179397583,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 90,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 459.5000743865967,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 91,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 485.4609966278076,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 92,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 352.5853157043457,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 93,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 453.6559581756592,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 94,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 396.7328071594238,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 95,
+                "text": " Yeah.",
+                "duration_ms": 2000,
+                "latency_ms": 486.7069721221924,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 96,
+                "text": " I got one last week. They say I owe money.",
+                "duration_ms": 2000,
+                "latency_ms": 946.4261531829834,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 97,
+                "text": " threatened to send it to collections.",
+                "duration_ms": 2000,
+                "latency_ms": 505.3732395172119,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 98,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 481.1131954193115,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 99,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 360.02492904663086,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 100,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 351.3789176940918,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 101,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 461.25078201293945,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 102,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 484.6658706665039,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 103,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 482.27787017822266,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 104,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 461.8098735809326,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 105,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 365.5359745025635,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 106,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 355.72099685668945,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 107,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 477.28896141052246,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 108,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 519.5200443267822,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 109,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 372.7378845214844,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 110,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 466.75586700439453,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 111,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 442.4271583557129,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 112,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 462.85104751586914,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 113,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 500.03695487976074,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 114,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 359.935998916626,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 115,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 357.96523094177246,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 116,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 483.4432601928711,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 117,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 462.2018337249756,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 118,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 484.12013053894043,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 119,
+                "text": " I'm getting anxious about how long",
+                "duration_ms": 2000,
+                "latency_ms": 470.1061248779297,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 120,
+                "text": " I",
+                "duration_ms": 2000,
+                "latency_ms": 459.047794342041,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 121,
+                "text": " ASAP.",
+                "duration_ms": 2000,
+                "latency_ms": 458.1019878387451,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 122,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 511.2888813018799,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 123,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 478.3811569213867,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 124,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 347.63216972351074,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 125,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 378.5820007324219,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 126,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 489.79997634887695,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 127,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 566.0269260406494,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 128,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 457.78894424438477,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 129,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 454.1349411010742,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 130,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 481.7020893096924,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 131,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 469.23279762268066,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 132,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 478.03807258605957,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 133,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 443.28808784484863,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 134,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 532.4020385742188,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 135,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 409.588098526001,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 136,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 451.3227939605713,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 137,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 449.98931884765625,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 138,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 407.11188316345215,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 139,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 506.03580474853516,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 140,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 468.1720733642578,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 141,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 456.805944442749,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 142,
+                "text": " That sounds like a huge weight off my shoulders.",
+                "duration_ms": 2000,
+                "latency_ms": 513.1680965423584,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 143,
+                "text": " Thank you so much for understanding.",
+                "duration_ms": 2000,
+                "latency_ms": 476.8087863922119,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 144,
+                "text": " my situation.",
+                "duration_ms": 2000,
+                "latency_ms": 462.3720645904541,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 145,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 511.80291175842285,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 146,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 519.9511051177979,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 147,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 537.790060043335,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 148,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 446.087121963501,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 149,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 512.7549171447754,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 150,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 475.6360054016113,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 151,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 474.0931987762451,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 152,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 410.6121063232422,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 153,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 449.5501518249512,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 154,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 460.33215522766113,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 155,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 466.9630527496338,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 156,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 452.00419425964355,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 157,
+                "text": " you",
+                "duration_ms": 139,
+                "latency_ms": 441.4210319519043,
+                "cost": 4.285833333333334e-06,
+                "error": null
+              }
+            ],
+            "full_text": " I'm really struggling with my finances. Lost my job and can't pay bills on time. time. Can you help me with payment relief options? you you you you you you you you you you you you you you you I have credit card debt about $10,000. $1,000. $2,000. you you you you you you you you you you you I've been unemployed for six months and I get some unemployment benefits. around $800 per month. you you you you you you you you you you you you you you you I'm paying $200 per month. But it's not touching the principle. Just covering interest. you you you you you you you you you you you you you you you you you you you I'm desperate. Thank you. about credit score. you you you you you you you you you you you you you you you you you you Yeah. I got one last week. They say I owe money. threatened to send it to collections. you you you you you you you you you you you you you you you you you you you you you I'm getting anxious about how long I ASAP. you you you you you you you you you you you you you you you you you you you you That sounds like a huge weight off my shoulders. Thank you so much for understanding. my situation. you you you you you you you you you you you you you"
+          }
+        },
+        "assistant.mp3": {
+          "openai": {
+            "chunks": [
+              {
+                "chunk_num": 1,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 877.4621486663818,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 2,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 849.3030071258545,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 3,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1258.3560943603516,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 4,
+                "text": "I'm so",
+                "duration_ms": 2000,
+                "latency_ms": 767.603874206543,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 5,
+                "text": "sorry to hear that you're going through a tough time.",
+                "duration_ms": 2000,
+                "latency_ms": 961.4288806915283,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 6,
+                "text": "Losing a job can be very scary.",
+                "duration_ms": 2000,
+                "latency_ms": 731.3399314880371,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 7,
+                "text": "stressful, especially when it affects",
+                "duration_ms": 2000,
+                "latency_ms": 646.3139057159424,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 8,
+                "text": "your ability to pay bills on time.",
+                "duration_ms": 2000,
+                "latency_ms": 1132.467269897461,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 9,
+                "text": "I'm here to help you explore some options.",
+                "duration_ms": 2000,
+                "latency_ms": 674.177885055542,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 10,
+                "text": "that may be available to you.",
+                "duration_ms": 2000,
+                "latency_ms": 654.13498878479,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 11,
+                "text": "Before we discuss specific",
+                "duration_ms": 2000,
+                "latency_ms": 735.3308200836182,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 12,
+                "text": "relief options, can you please",
+                "duration_ms": 2000,
+                "latency_ms": 654.2849540710449,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 13,
+                "text": "Please tell me a bit more about your current financial...",
+                "duration_ms": 2000,
+                "latency_ms": 1318.0899620056152,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 14,
+                "text": "What type of",
+                "duration_ms": 2000,
+                "latency_ms": 627.0411014556885,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 15,
+                "text": "bills do you have outstanding?",
+                "duration_ms": 2000,
+                "latency_ms": 833.0578804016113,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 16,
+                "text": "e.g. credit cards, loan",
+                "duration_ms": 2000,
+                "latency_ms": 810.7790946960449,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 17,
+                "text": "loan payments, rent mortgage.",
+                "duration_ms": 2000,
+                "latency_ms": 1325.7856369018555,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 18,
+                "text": "and approximately how much",
+                "duration_ms": 2000,
+                "latency_ms": 1040.8179759979248,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 19,
+                "text": "you behind on payments.",
+                "duration_ms": 2000,
+                "latency_ms": 673.9766597747803,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 20,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1141.9439315795898,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 21,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 672.0449924468994,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 22,
+                "text": "You",
+                "duration_ms": 2000,
+                "latency_ms": 700.1972198486328,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 23,
+                "text": "It sounds like you're facing a significant financial",
+                "duration_ms": 2000,
+                "latency_ms": 1396.460771560669,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 24,
+                "text": "burden.",
+                "duration_ms": 2000,
+                "latency_ms": 674.2439270019531,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 25,
+                "text": "assure you that we're here to help.",
+                "duration_ms": 2000,
+                "latency_ms": 1389.906883239746,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 26,
+                "text": "Can you tell me about your income situation?",
+                "duration_ms": 2000,
+                "latency_ms": 722.0261096954346,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 27,
+                "text": "Have you recently lost your job?",
+                "duration_ms": 2000,
+                "latency_ms": 682.9378604888916,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 28,
+                "text": "job, or are you currently looking for a",
+                "duration_ms": 2000,
+                "latency_ms": 1550.611972808838,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 29,
+                "text": "Also,",
+                "duration_ms": 2000,
+                "latency_ms": 627.777099609375,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 30,
+                "text": "What is your estimated monthly income?",
+                "duration_ms": 2000,
+                "latency_ms": 2397.1691131591797,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 31,
+                "text": "income, if any, at this time.",
+                "duration_ms": 2000,
+                "latency_ms": 815.9449100494385,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 32,
+                "text": "This will help me understand your eligibility.",
+                "duration_ms": 2000,
+                "latency_ms": 1291.5477752685547,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 33,
+                "text": "for certain hardship options.",
+                "duration_ms": 2000,
+                "latency_ms": 630.1760673522949,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 34,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 833.4701061248779,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 35,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 959.2070579528809,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 36,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 809.4737529754639,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 37,
+                "text": "Thank you for sharing that information.",
+                "duration_ms": 2000,
+                "latency_ms": 864.3460273742676,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 38,
+                "text": "Given your unemployment benefit...",
+                "duration_ms": 2000,
+                "latency_ms": 792.4599647521973,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 39,
+                "text": "we may be able to consider some hard",
+                "duration_ms": 2000,
+                "latency_ms": 867.661714553833,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 40,
+                "text": "options to help you manage your debt.",
+                "duration_ms": 2000,
+                "latency_ms": 1199.091911315918,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 41,
+                "text": "Our bank offers a hardship program.",
+                "duration_ms": 2000,
+                "latency_ms": 812.8042221069336,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 42,
+                "text": "program that can temporarily suspend.",
+                "duration_ms": 2000,
+                "latency_ms": 1312.864065170288,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 43,
+                "text": "or reduce payments on certain accounts.",
+                "duration_ms": 2000,
+                "latency_ms": 1710.8280658721924,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 44,
+                "text": "To proceed I'll need to know",
+                "duration_ms": 2000,
+                "latency_ms": 1136.9469165802002,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 45,
+                "text": "more about your credit card debt.",
+                "duration_ms": 2000,
+                "latency_ms": 1517.5869464874268,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 46,
+                "text": "Are you currently making any payments on the $10,000?",
+                "duration_ms": 2000,
+                "latency_ms": 754.871129989624,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 47,
+                "text": "balance, and if so,",
+                "duration_ms": 2000,
+                "latency_ms": 870.711088180542,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 48,
+                "text": "How much are you paying each month?",
+                "duration_ms": 2000,
+                "latency_ms": 947.7429389953613,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 49,
+                "text": "Additionally, have you received any",
+                "duration_ms": 2000,
+                "latency_ms": 1437.0758533477783,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 50,
+                "text": "notices from the credit card company regarding",
+                "duration_ms": 2000,
+                "latency_ms": 654.8140048980713,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 51,
+                "text": "late fees or collections.",
+                "duration_ms": 2000,
+                "latency_ms": 565.6819343566895,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 52,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 543.5662269592285,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 53,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 860.4748249053955,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 54,
+                "text": "You",
+                "duration_ms": 2000,
+                "latency_ms": 1171.1339950561523,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 55,
+                "text": "It sounds like you're struggling to make progress.",
+                "duration_ms": 2000,
+                "latency_ms": 679.4030666351318,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 56,
+                "text": "on the principal balance.",
+                "duration_ms": 2000,
+                "latency_ms": 1484.0669631958008,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 57,
+                "text": "I'm going to explain some options that may be",
+                "duration_ms": 2000,
+                "latency_ms": 1468.5897827148438,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 58,
+                "text": "available to you. Considering.",
+                "duration_ms": 2000,
+                "latency_ms": 880.4631233215332,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 59,
+                "text": "unemployment benefits and current payment",
+                "duration_ms": 2000,
+                "latency_ms": 610.6951236724854,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 60,
+                "text": "situation, we may be able to",
+                "duration_ms": 2000,
+                "latency_ms": 1685.7020854949951,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 61,
+                "text": "to offer a hardship deferral on your",
+                "duration_ms": 2000,
+                "latency_ms": 1193.4740543365479,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 62,
+                "text": "credit card account.",
+                "duration_ms": 2000,
+                "latency_ms": 19371.482849121094,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 63,
+                "text": "would temporarily suspend payments on the",
+                "duration_ms": 2000,
+                "latency_ms": 1377.425193786621,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 64,
+                "text": "principle and interest for a set period of time.",
+                "duration_ms": 2000,
+                "latency_ms": 903.4161567687988,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 65,
+                "text": "giving you some breathing room.",
+                "duration_ms": 2000,
+                "latency_ms": 681.3600063323975,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 66,
+                "text": "We could also discuss a hardship payment.",
+                "duration_ms": 2000,
+                "latency_ms": 810.8649253845215,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 67,
+                "text": "plan, which would reduce your monthly",
+                "duration_ms": 2000,
+                "latency_ms": 656.2607288360596,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 68,
+                "text": "payment amount to a more manageable level.",
+                "duration_ms": 2000,
+                "latency_ms": 737.7710342407227,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 69,
+                "text": "Before we proceed, I want to remind you that you can find all of the resources in the description below. Thank you for watching and I'll see you in the next video.",
+                "duration_ms": 2000,
+                "latency_ms": 773.622989654541,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 70,
+                "text": "to confirm that you are aware that any hard",
+                "duration_ms": 2000,
+                "latency_ms": 1441.1439895629883,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 71,
+                "text": "program will be reported to the credit.",
+                "duration_ms": 2000,
+                "latency_ms": 657.263994216919,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 72,
+                "text": "Bureaus, and it may affect your credit.",
+                "duration_ms": 2000,
+                "latency_ms": 752.9110908508301,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 73,
+                "text": "score, is that something you'd",
+                "duration_ms": 2000,
+                "latency_ms": 739.2759323120117,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 74,
+                "text": "like to consider.",
+                "duration_ms": 2000,
+                "latency_ms": 717.2689437866211,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 75,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 623.7561702728271,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 76,
+                "text": "It's now",
+                "duration_ms": 2000,
+                "latency_ms": 670.9239482879639,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 77,
+                "text": "It is natural to be concerned about the impact",
+                "duration_ms": 2000,
+                "latency_ms": 1255.0511360168457,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 78,
+                "text": "on your credit score.",
+                "duration_ms": 2000,
+                "latency_ms": 691.601037979126,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 79,
+                "text": "to reassure you that we'll work with you.",
+                "duration_ms": 2000,
+                "latency_ms": 851.2120246887207,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 80,
+                "text": "to find a solution that balances your",
+                "duration_ms": 2000,
+                "latency_ms": 1614.5939826965332,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 81,
+                "text": "immediate needs with long-term credit.",
+                "duration_ms": 2000,
+                "latency_ms": 926.5050888061523,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 82,
+                "text": "Let me explain that a little bit.",
+                "duration_ms": 2000,
+                "latency_ms": 851.463794708252,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 83,
+                "text": "our hardship programs are designed to provide.",
+                "duration_ms": 2000,
+                "latency_ms": 792.1972274780273,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 84,
+                "text": "temporary relief and will",
+                "duration_ms": 2000,
+                "latency_ms": 770.5268859863281,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 85,
+                "text": "We'll work with you to create a plan that minimizes...",
+                "duration_ms": 2000,
+                "latency_ms": 1365.3662204742432,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 86,
+                "text": "the impact on your credit score.",
+                "duration_ms": 2000,
+                "latency_ms": 953.3030986785889,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 87,
+                "text": "We can also discuss other",
+                "duration_ms": 2000,
+                "latency_ms": 918.0281162261963,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 88,
+                "text": "options, such as a hardship payment.",
+                "duration_ms": 2000,
+                "latency_ms": 1435.5671405792236,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 89,
+                "text": "plan, which might be less likely to",
+                "duration_ms": 2000,
+                "latency_ms": 1060.7240200042725,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 90,
+                "text": "to affect your credit score.",
+                "duration_ms": 2000,
+                "latency_ms": 652.9512405395508,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 91,
+                "text": "Before we move forward, I want to ask...",
+                "duration_ms": 2000,
+                "latency_ms": 729.5248508453369,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 92,
+                "text": "Have you received any collections notices?",
+                "duration_ms": 2000,
+                "latency_ms": 743.0019378662109,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 93,
+                "text": "or calls from the credit card company.",
+                "duration_ms": 2000,
+                "latency_ms": 601375.7066726685,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 94,
+                "text": "regarding your overdue rent of $2,000.",
+                "duration_ms": 2000,
+                "latency_ms": 719.074010848999,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 95,
+                "text": "dollars.",
+                "duration_ms": 2000,
+                "latency_ms": 719.2068099975586,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 96,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 734.3621253967285,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 97,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1339.2219543457031,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 98,
+                "text": "I'm going to help you address the rent",
+                "duration_ms": 2000,
+                "latency_ms": 1015.4588222503662,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 99,
+                "text": "issue as well.",
+                "duration_ms": 2000,
+                "latency_ms": 821.4857578277588,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 100,
+                "text": "already struggling with credit card debt and",
+                "duration_ms": 2000,
+                "latency_ms": 918.3437824249268,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 101,
+                "text": "and rent payments, we may be able to",
+                "duration_ms": 2000,
+                "latency_ms": 876.7533302307129,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 102,
+                "text": "consider a hardship deferral on your rent account.",
+                "duration_ms": 2000,
+                "latency_ms": 1263.5338306427002,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 103,
+                "text": "as well.",
+                "duration_ms": 2000,
+                "latency_ms": 709.8140716552734,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 104,
+                "text": "put you in touch with our rent assistance team.",
+                "duration_ms": 2000,
+                "latency_ms": 1546.3731288909912,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 105,
+                "text": "who will work with you to set up a payment plan.",
+                "duration_ms": 2000,
+                "latency_ms": 825.9267807006836,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 106,
+                "text": "that fits your current income situation.",
+                "duration_ms": 2000,
+                "latency_ms": 728.5618782043457,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 107,
+                "text": "They'll also help you communicate.",
+                "duration_ms": 2000,
+                "latency_ms": 824.8298168182373,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 108,
+                "text": "Communicate with your landlord to avoid any",
+                "duration_ms": 2000,
+                "latency_ms": 701.3580799102783,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 109,
+                "text": "for any further collections notices.",
+                "duration_ms": 2000,
+                "latency_ms": 698.3451843261719,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 110,
+                "text": "In terms of your credit card debt, I'll...",
+                "duration_ms": 2000,
+                "latency_ms": 706.6419124603271,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 111,
+                "text": "I'll submit a request to our hardship program.",
+                "duration_ms": 2000,
+                "latency_ms": 744.133710861206,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 112,
+                "text": "program team to review your eligibility.",
+                "duration_ms": 2000,
+                "latency_ms": 664.9470329284668,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 113,
+                "text": "for a hardship deferral or payment plan.",
+                "duration_ms": 2000,
+                "latency_ms": 684.0531826019287,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 114,
+                "text": "We'll work together to find a solution.",
+                "duration_ms": 2000,
+                "latency_ms": 1496.0300922393799,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 115,
+                "text": "that works for you.",
+                "duration_ms": 2000,
+                "latency_ms": 1306.574821472168,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 116,
+                "text": "Please confirm your contact information.",
+                "duration_ms": 2000,
+                "latency_ms": 1181.2150478363037,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 117,
+                "text": "so we can follow up with you and keep you updated.",
+                "duration_ms": 2000,
+                "latency_ms": 1419.8918342590332,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 118,
+                "text": "on the status of your applications.",
+                "duration_ms": 2000,
+                "latency_ms": 1303.4796714782715,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 119,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 778.684139251709,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 120,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 664.9882793426514,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 121,
+                "text": "You",
+                "duration_ms": 2000,
+                "latency_ms": 669.5511341094971,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 122,
+                "text": "completely understand that you're feeling anxious.",
+                "duration_ms": 2000,
+                "latency_ms": 714.9288654327393,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 123,
+                "text": "about your situation.",
+                "duration_ms": 2000,
+                "latency_ms": 946.4738368988037,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 124,
+                "text": "I want to assure you that we're doing everything",
+                "duration_ms": 2000,
+                "latency_ms": 786.4871025085449,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 125,
+                "text": "can to move forward with your application.",
+                "duration_ms": 2000,
+                "latency_ms": 818.5150623321533,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 126,
+                "text": "as quickly as possible.",
+                "duration_ms": 2000,
+                "latency_ms": 670.9339618682861,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 127,
+                "text": "I'm going to escalate your case to our",
+                "duration_ms": 2000,
+                "latency_ms": 691.7691230773926,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 128,
+                "text": "Urgent Assistance Team, who will review",
+                "duration_ms": 2000,
+                "latency_ms": 1235.1417541503906,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 129,
+                "text": "Review your applications and work with our hard",
+                "duration_ms": 2000,
+                "latency_ms": 680.0899505615234,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 130,
+                "text": "program team to expedite the process.",
+                "duration_ms": 2000,
+                "latency_ms": 1127.3069381713867,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 131,
+                "text": "They'll also keep you up to date on all of our new videos.",
+                "duration_ms": 2000,
+                "latency_ms": 841.437816619873,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 132,
+                "text": "on the status of your application.",
+                "duration_ms": 2000,
+                "latency_ms": 868.6599731445312,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 133,
+                "text": "and provide you with a timeline.",
+                "duration_ms": 2000,
+                "latency_ms": 1028.698205947876,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 134,
+                "text": "for when you can expect to hear back from us.",
+                "duration_ms": 2000,
+                "latency_ms": 746.783971786499,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 135,
+                "text": "In the meantime...",
+                "duration_ms": 2000,
+                "latency_ms": 563.6279582977295,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 136,
+                "text": "I want to offer you some temporary relief.",
+                "duration_ms": 2000,
+                "latency_ms": 700.3519535064697,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 137,
+                "text": "I can provide you with a third option.",
+                "duration_ms": 2000,
+                "latency_ms": 1405.5070877075195,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 138,
+                "text": "30-day payment holiday on your credit card account.",
+                "duration_ms": 2000,
+                "latency_ms": 818.5877799987793,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 139,
+                "text": "which will give you some breathing room while working.",
+                "duration_ms": 2000,
+                "latency_ms": 1160.1011753082275,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 140,
+                "text": "while we work on your application.",
+                "duration_ms": 2000,
+                "latency_ms": 778.7408828735352,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 141,
+                "text": "Would you like me to proceed with that?",
+                "duration_ms": 2000,
+                "latency_ms": 1351.438045501709,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 142,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 2020.9531784057617,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 143,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 1229.430913925171,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 144,
+                "text": "you",
+                "duration_ms": 2000,
+                "latency_ms": 798.8460063934326,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 145,
+                "text": "You're welcome and I'm glad I could help.",
+                "duration_ms": 2000,
+                "latency_ms": 863.2791042327881,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 146,
+                "text": "Remember, this is just a temporary fix.",
+                "duration_ms": 2000,
+                "latency_ms": 587.5768661499023,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 147,
+                "text": "solution to help you get back on your feet.",
+                "duration_ms": 2000,
+                "latency_ms": 854.0170192718506,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 148,
+                "text": "feet. Our urgent assistance",
+                "duration_ms": 2000,
+                "latency_ms": 1355.9420108795166,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 149,
+                "text": "Our team will be in touch with you soon to discuss the next step.",
+                "duration_ms": 2000,
+                "latency_ms": 1221.7888832092285,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 150,
+                "text": "next steps and provide you with a more",
+                "duration_ms": 2000,
+                "latency_ms": 1138.934850692749,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 151,
+                "text": "permanent solution.",
+                "duration_ms": 2000,
+                "latency_ms": 1323.9779472351074,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 152,
+                "text": "In the meantime, please don't hesitate to reach out to us.",
+                "duration_ms": 2000,
+                "latency_ms": 847.790002822876,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 153,
+                "text": "to us if you have any further questions or",
+                "duration_ms": 2000,
+                "latency_ms": 784.0650081634521,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 154,
+                "text": "concerns. We're here to support you.",
+                "duration_ms": 2000,
+                "latency_ms": 726.1722087860107,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 155,
+                "text": "through this challenging time.",
+                "duration_ms": 2000,
+                "latency_ms": 755.6641101837158,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 156,
+                "text": "Take care of yourself and stay in touch.",
+                "duration_ms": 2000,
+                "latency_ms": 938.5349750518799,
+                "cost": 0.0002,
+                "error": null
+              },
+              {
+                "chunk_num": 157,
+                "text": "You",
+                "duration_ms": 139,
+                "latency_ms": 808.5930347442627,
+                "cost": 1.3900000000000002e-05,
+                "error": null
+              }
+            ],
+            "full_text": " you you you I'm so sorry to hear that you're going through a tough time. Losing a job can be very scary. stressful, especially when it affects your ability to pay bills on time. I'm here to help you explore some options. that may be available to you. Before we discuss specific relief options, can you please Please tell me a bit more about your current financial... What type of bills do you have outstanding? e.g. credit cards, loan loan payments, rent mortgage. and approximately how much you behind on payments. you you You It sounds like you're facing a significant financial burden. assure you that we're here to help. Can you tell me about your income situation? Have you recently lost your job? job, or are you currently looking for a Also, What is your estimated monthly income? income, if any, at this time. This will help me understand your eligibility. for certain hardship options. you you you Thank you for sharing that information. Given your unemployment benefit... we may be able to consider some hard options to help you manage your debt. Our bank offers a hardship program. program that can temporarily suspend. or reduce payments on certain accounts. To proceed I'll need to know more about your credit card debt. Are you currently making any payments on the $10,000? balance, and if so, How much are you paying each month? Additionally, have you received any notices from the credit card company regarding late fees or collections. you you You It sounds like you're struggling to make progress. on the principal balance. I'm going to explain some options that may be available to you. Considering. unemployment benefits and current payment situation, we may be able to to offer a hardship deferral on your credit card account. would temporarily suspend payments on the principle and interest for a set period of time. giving you some breathing room. We could also discuss a hardship payment. plan, which would reduce your monthly payment amount to a more manageable level. Before we proceed, I want to remind you that you can find all of the resources in the description below. Thank you for watching and I'll see you in the next video. to confirm that you are aware that any hard program will be reported to the credit. Bureaus, and it may affect your credit. score, is that something you'd like to consider. you It's now It is natural to be concerned about the impact on your credit score. to reassure you that we'll work with you. to find a solution that balances your immediate needs with long-term credit. Let me explain that a little bit. our hardship programs are designed to provide. temporary relief and will We'll work with you to create a plan that minimizes... the impact on your credit score. We can also discuss other options, such as a hardship payment. plan, which might be less likely to to affect your credit score. Before we move forward, I want to ask... Have you received any collections notices? or calls from the credit card company. regarding your overdue rent of $2,000. dollars. you you I'm going to help you address the rent issue as well. already struggling with credit card debt and and rent payments, we may be able to consider a hardship deferral on your rent account. as well. put you in touch with our rent assistance team. who will work with you to set up a payment plan. that fits your current income situation. They'll also help you communicate. Communicate with your landlord to avoid any for any further collections notices. In terms of your credit card debt, I'll... I'll submit a request to our hardship program. program team to review your eligibility. for a hardship deferral or payment plan. We'll work together to find a solution. that works for you. Please confirm your contact information. so we can follow up with you and keep you updated. on the status of your applications. you you You completely understand that you're feeling anxious. about your situation. I want to assure you that we're doing everything can to move forward with your application. as quickly as possible. I'm going to escalate your case to our Urgent Assistance Team, who will review Review your applications and work with our hard program team to expedite the process. They'll also keep you up to date on all of our new videos. on the status of your application. and provide you with a timeline. for when you can expect to hear back from us. In the meantime... I want to offer you some temporary relief. I can provide you with a third option. 30-day payment holiday on your credit card account. which will give you some breathing room while working. while we work on your application. Would you like me to proceed with that? you you you You're welcome and I'm glad I could help. Remember, this is just a temporary fix. solution to help you get back on your feet. feet. Our urgent assistance Our team will be in touch with you soon to discuss the next step. next steps and provide you with a more permanent solution. In the meantime, please don't hesitate to reach out to us. to us if you have any further questions or concerns. We're here to support you. through this challenging time. Take care of yourself and stay in touch. You"
+          },
+          "groq": {
+            "chunks": [
+              {
+                "chunk_num": 1,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 503.54981422424316,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 2,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 461.32874488830566,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 3,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 502.2580623626709,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 4,
+                "text": " I'm so",
+                "duration_ms": 2000,
+                "latency_ms": 486.54985427856445,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 5,
+                "text": " Yeah.",
+                "duration_ms": 2000,
+                "latency_ms": 473.82211685180664,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 6,
+                "text": " losing a job can be very stressful.",
+                "duration_ms": 2000,
+                "latency_ms": 370.45788764953613,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 7,
+                "text": " stressful, especially when it affects",
+                "duration_ms": 2000,
+                "latency_ms": 368.2270050048828,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 8,
+                "text": " Thanks.",
+                "duration_ms": 2000,
+                "latency_ms": 350.0559329986572,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 9,
+                "text": " I'm here to help you explore some options",
+                "duration_ms": 2000,
+                "latency_ms": 366.8069839477539,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 10,
+                "text": " that may be available to you.",
+                "duration_ms": 2000,
+                "latency_ms": 478.5490036010742,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 11,
+                "text": " Before we discuss specifics,",
+                "duration_ms": 2000,
+                "latency_ms": 488.16776275634766,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 12,
+                "text": " relief options, can you please",
+                "duration_ms": 2000,
+                "latency_ms": 509.39178466796875,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 13,
+                "text": " Please tell me a bit more about your current financial",
+                "duration_ms": 2000,
+                "latency_ms": 523.5748291015625,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 14,
+                "text": " situation.",
+                "duration_ms": 2000,
+                "latency_ms": 466.25399589538574,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 15,
+                "text": " Yes.",
+                "duration_ms": 2000,
+                "latency_ms": 352.0209789276123,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 16,
+                "text": " e.g., credit cards, loan",
+                "duration_ms": 2000,
+                "latency_ms": 465.9850597381592,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 17,
+                "text": " payments, rent mortgage, and",
+                "duration_ms": 2000,
+                "latency_ms": 470.63326835632324,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 18,
+                "text": " and approximately how much",
+                "duration_ms": 2000,
+                "latency_ms": 352.2679805755615,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 19,
+                "text": " you behind on payments.",
+                "duration_ms": 2000,
+                "latency_ms": 363.89994621276855,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 20,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 450.78206062316895,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 21,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 476.3188362121582,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 22,
+                "text": " .",
+                "duration_ms": 2000,
+                "latency_ms": 469.9971675872803,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 23,
+                "text": " Okay.",
+                "duration_ms": 2000,
+                "latency_ms": 366.3809299468994,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 24,
+                "text": " I want to",
+                "duration_ms": 2000,
+                "latency_ms": 466.0077095031738,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 25,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 466.4430618286133,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 26,
+                "text": " Can you tell me about your income situation?",
+                "duration_ms": 2000,
+                "latency_ms": 469.7756767272949,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 27,
+                "text": " Have you recently lost your",
+                "duration_ms": 2000,
+                "latency_ms": 475.1098155975342,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 28,
+                "text": " job, or are you currently looking for",
+                "duration_ms": 2000,
+                "latency_ms": 478.89018058776855,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 29,
+                "text": " employment.",
+                "duration_ms": 2000,
+                "latency_ms": 459.7172737121582,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 30,
+                "text": " What is your estimated monthly income?",
+                "duration_ms": 2000,
+                "latency_ms": 464.74695205688477,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 31,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 490.3082847595215,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 32,
+                "text": " This will help me understand your eligibility.",
+                "duration_ms": 2000,
+                "latency_ms": 480.05008697509766,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 33,
+                "text": " for certain hardship options.",
+                "duration_ms": 2000,
+                "latency_ms": 472.78809547424316,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 34,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 483.07108879089355,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 35,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 467.24915504455566,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 36,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 456.989049911499,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 37,
+                "text": " Thank you for sharing that information.",
+                "duration_ms": 2000,
+                "latency_ms": 473.4067916870117,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 38,
+                "text": " given your unemployment benefits",
+                "duration_ms": 2000,
+                "latency_ms": 462.72897720336914,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 39,
+                "text": " we may be able to consider some hard",
+                "duration_ms": 2000,
+                "latency_ms": 503.8027763366699,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 40,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 473.48928451538086,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 41,
+                "text": " Our bank offers a hardship program",
+                "duration_ms": 2000,
+                "latency_ms": 464.5700454711914,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 42,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 481.69898986816406,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 43,
+                "text": " or reduce payments on certain accounts.",
+                "duration_ms": 2000,
+                "latency_ms": 374.94492530822754,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 44,
+                "text": " To proceed, I'll need to know",
+                "duration_ms": 2000,
+                "latency_ms": 515.2289867401123,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 45,
+                "text": " more about your credit card debt. Are",
+                "duration_ms": 2000,
+                "latency_ms": 370.87178230285645,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 46,
+                "text": " you currently making any payments on the $10,000",
+                "duration_ms": 2000,
+                "latency_ms": 379.37378883361816,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 47,
+                "text": " $1,000 balance, and if so,",
+                "duration_ms": 2000,
+                "latency_ms": 483.3977222442627,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 48,
+                "text": " How much are you paying each month?",
+                "duration_ms": 2000,
+                "latency_ms": 478.39999198913574,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 49,
+                "text": " Additionally, have you received any",
+                "duration_ms": 2000,
+                "latency_ms": 498.69298934936523,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 50,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 357.0702075958252,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 51,
+                "text": " late fees or collections.",
+                "duration_ms": 2000,
+                "latency_ms": 368.6180114746094,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 52,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 457.73816108703613,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 53,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 346.82512283325195,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 54,
+                "text": " .",
+                "duration_ms": 2000,
+                "latency_ms": 461.6398811340332,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 55,
+                "text": " It sounds like you're struggling to make progress.",
+                "duration_ms": 2000,
+                "latency_ms": 364.2539978027344,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 56,
+                "text": " on the principal balance.",
+                "duration_ms": 2000,
+                "latency_ms": 490.65399169921875,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 57,
+                "text": " I'm going to explain some options that may be",
+                "duration_ms": 2000,
+                "latency_ms": 476.19104385375977,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 58,
+                "text": " available to you. Considering your",
+                "duration_ms": 2000,
+                "latency_ms": 474.11394119262695,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 59,
+                "text": " your unemployment benefits and current payment",
+                "duration_ms": 2000,
+                "latency_ms": 533.3499908447266,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 60,
+                "text": " situation, we may be able",
+                "duration_ms": 2000,
+                "latency_ms": 571.0561275482178,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 61,
+                "text": " to offer a hardship deferral on your",
+                "duration_ms": 2000,
+                "latency_ms": 488.3460998535156,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 62,
+                "text": " credit card account. This",
+                "duration_ms": 2000,
+                "latency_ms": 540.9150123596191,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 63,
+                "text": " would temporarily suspend payments on the",
+                "duration_ms": 2000,
+                "latency_ms": 494.006872177124,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 64,
+                "text": " principle and interest for a set period",
+                "duration_ms": 2000,
+                "latency_ms": 472.89299964904785,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 65,
+                "text": " giving you some breathing room.",
+                "duration_ms": 2000,
+                "latency_ms": 494.24099922180176,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 66,
+                "text": " We could also discuss a hardship payment",
+                "duration_ms": 2000,
+                "latency_ms": 476.14216804504395,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 67,
+                "text": " plan, which would reduce your monthly",
+                "duration_ms": 2000,
+                "latency_ms": 496.03796005249023,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 68,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 589.9899005889893,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 69,
+                "text": " Before we proceed, I want to",
+                "duration_ms": 2000,
+                "latency_ms": 354.91085052490234,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 70,
+                "text": " to confirm that you are aware that any hard",
+                "duration_ms": 2000,
+                "latency_ms": 409.5149040222168,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 71,
+                "text": " will be reported to the Credit Union",
+                "duration_ms": 2000,
+                "latency_ms": 674.7162342071533,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 72,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 351.21893882751465,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 73,
+                "text": " is that something you'd",
+                "duration_ms": 2000,
+                "latency_ms": 510.4808807373047,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 74,
+                "text": " like to consider?",
+                "duration_ms": 2000,
+                "latency_ms": 515.8817768096924,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 75,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 509.9329948425293,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 76,
+                "text": " .",
+                "duration_ms": 2000,
+                "latency_ms": 546.1890697479248,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 77,
+                "text": " to be concerned about the impact",
+                "duration_ms": 2000,
+                "latency_ms": 490.13400077819824,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 78,
+                "text": " on your credit score. I want to",
+                "duration_ms": 2000,
+                "latency_ms": 500.9138584136963,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 79,
+                "text": " to reassure you that we'll work with you",
+                "duration_ms": 2000,
+                "latency_ms": 485.3942394256592,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 80,
+                "text": " to find a solution that balances your impulsivity",
+                "duration_ms": 2000,
+                "latency_ms": 508.8050365447998,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 81,
+                "text": " immediate needs with long-term credit",
+                "duration_ms": 2000,
+                "latency_ms": 361.4010810852051,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 82,
+                "text": " health. Let me explain that",
+                "duration_ms": 2000,
+                "latency_ms": 501.54805183410645,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 83,
+                "text": " our hardship programs are designed to provide",
+                "duration_ms": 2000,
+                "latency_ms": 360.92495918273926,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 84,
+                "text": " provide temporary relief and will",
+                "duration_ms": 2000,
+                "latency_ms": 488.3279800415039,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 85,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 483.0451011657715,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 86,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 497.1480369567871,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 87,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 511.95287704467773,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 88,
+                "text": " options, such as a hardship payment",
+                "duration_ms": 2000,
+                "latency_ms": 472.57018089294434,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 89,
+                "text": " plan, which might be less likely to",
+                "duration_ms": 2000,
+                "latency_ms": 412.0180606842041,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 90,
+                "text": " to affect your credit score.",
+                "duration_ms": 2000,
+                "latency_ms": 371.0291385650635,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 91,
+                "text": " Before we move forward, I want to ask...",
+                "duration_ms": 2000,
+                "latency_ms": 470.71099281311035,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 92,
+                "text": " Have you received any collections notices?",
+                "duration_ms": 2000,
+                "latency_ms": 512.2160911560059,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 93,
+                "text": " or calls from the credit card company",
+                "duration_ms": 2000,
+                "latency_ms": 469.56491470336914,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 94,
+                "text": " regarding your overdue rent of $2,000.",
+                "duration_ms": 2000,
+                "latency_ms": 468.98794174194336,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 95,
+                "text": " dollars.",
+                "duration_ms": 2000,
+                "latency_ms": 397.57633209228516,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 96,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 352.6949882507324,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 97,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 548.4118461608887,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 98,
+                "text": " I'm going to help you address the",
+                "duration_ms": 2000,
+                "latency_ms": 462.4059200286865,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 99,
+                "text": " issue as well. Since your",
+                "duration_ms": 2000,
+                "latency_ms": 469.36988830566406,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 100,
+                "text": " Yeah.",
+                "duration_ms": 2000,
+                "latency_ms": 453.8238048553467,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 101,
+                "text": " and rent payments, we may be able to",
+                "duration_ms": 2000,
+                "latency_ms": 481.7841053009033,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 102,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 349.67803955078125,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 103,
+                "text": " as well. I'm going to",
+                "duration_ms": 2000,
+                "latency_ms": 358.78992080688477,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 104,
+                "text": " put you in touch with our rent assistance team.",
+                "duration_ms": 2000,
+                "latency_ms": 503.73196601867676,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 105,
+                "text": " who will work with you to set up a payment plan",
+                "duration_ms": 2000,
+                "latency_ms": 371.2577819824219,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 106,
+                "text": " that fits your current income situation.",
+                "duration_ms": 2000,
+                "latency_ms": 496.6919422149658,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 107,
+                "text": " They'll also help you communicate",
+                "duration_ms": 2000,
+                "latency_ms": 511.3997459411621,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 108,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 465.5122756958008,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 109,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 485.88013648986816,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 110,
+                "text": " \u00b6\u00b6",
+                "duration_ms": 2000,
+                "latency_ms": 493.01671981811523,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 111,
+                "text": " submit a request to our Hardship Program",
+                "duration_ms": 2000,
+                "latency_ms": 462.4290466308594,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 112,
+                "text": " team to review your eligibilities",
+                "duration_ms": 2000,
+                "latency_ms": 475.5241870880127,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 113,
+                "text": " for a hardship deferral or payment plan.",
+                "duration_ms": 2000,
+                "latency_ms": 506.91699981689453,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 114,
+                "text": " We'll work together to find a solution.",
+                "duration_ms": 2000,
+                "latency_ms": 566.504955291748,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 115,
+                "text": " that works for you.",
+                "duration_ms": 2000,
+                "latency_ms": 462.1613025665283,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 116,
+                "text": " Please confirm your contact information.",
+                "duration_ms": 2000,
+                "latency_ms": 499.8922348022461,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 117,
+                "text": " so we can follow up with you and keep you updated.",
+                "duration_ms": 2000,
+                "latency_ms": 481.6880226135254,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 118,
+                "text": " on the status of your applications.",
+                "duration_ms": 2000,
+                "latency_ms": 366.9140338897705,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 119,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 467.6640033721924,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 120,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 448.95315170288086,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 121,
+                "text": " I",
+                "duration_ms": 2000,
+                "latency_ms": 461.17401123046875,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 122,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 465.1181697845459,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 123,
+                "text": " about your situation.",
+                "duration_ms": 2000,
+                "latency_ms": 573.46510887146,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 124,
+                "text": " I want to assure you that we're doing everything",
+                "duration_ms": 2000,
+                "latency_ms": 488.82317543029785,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 125,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 564.8608207702637,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 126,
+                "text": " \"'as quickly as possible.'",
+                "duration_ms": 2000,
+                "latency_ms": 473.3262062072754,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 127,
+                "text": " I'm going to escalate your case to our",
+                "duration_ms": 2000,
+                "latency_ms": 520.6880569458008,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 128,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 483.323335647583,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 129,
+                "text": " your applications and work with our hard",
+                "duration_ms": 2000,
+                "latency_ms": 466.123104095459,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 130,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 483.4451675415039,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 131,
+                "text": " process. They'll also keep you up to date",
+                "duration_ms": 2000,
+                "latency_ms": 620.6810474395752,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 132,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 354.2211055755615,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 133,
+                "text": " and provide you with a timeline for",
+                "duration_ms": 2000,
+                "latency_ms": 501.51705741882324,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 134,
+                "text": " for when you can expect to hear back from us.",
+                "duration_ms": 2000,
+                "latency_ms": 494.6269989013672,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 135,
+                "text": " In the meantime,",
+                "duration_ms": 2000,
+                "latency_ms": 562.4229907989502,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 136,
+                "text": " I want to offer you some temporary relief.",
+                "duration_ms": 2000,
+                "latency_ms": 367.1560287475586,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 137,
+                "text": " I can provide you with a 30% discount",
+                "duration_ms": 2000,
+                "latency_ms": 496.9959259033203,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 138,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 469.27928924560547,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 139,
+                "text": " which will give you some breathing room while",
+                "duration_ms": 2000,
+                "latency_ms": 495.7289695739746,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 140,
+                "text": " we work on your application.",
+                "duration_ms": 2000,
+                "latency_ms": 504.1232109069824,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 141,
+                "text": " Would you like me to proceed with that?",
+                "duration_ms": 2000,
+                "latency_ms": 364.9420738220215,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 142,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 353.0919551849365,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 143,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 483.0179214477539,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 144,
+                "text": " you",
+                "duration_ms": 2000,
+                "latency_ms": 461.1992835998535,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 145,
+                "text": " You're welcome, and I'm glad I could help.",
+                "duration_ms": 2000,
+                "latency_ms": 378.29089164733887,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 146,
+                "text": " Remember, this is just a temporary",
+                "duration_ms": 2000,
+                "latency_ms": 467.52476692199707,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 147,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 500.34570693969727,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 148,
+                "text": " feet.",
+                "duration_ms": 2000,
+                "latency_ms": 485.7797622680664,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 149,
+                "text": " will be in touch with you soon to discuss the",
+                "duration_ms": 2000,
+                "latency_ms": 470.7329273223877,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 150,
+                "text": " next steps and provide you with a more",
+                "duration_ms": 2000,
+                "latency_ms": 364.94994163513184,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 151,
+                "text": " permanent solution.",
+                "duration_ms": 2000,
+                "latency_ms": 490.19384384155273,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 152,
+                "text": " the meantime, please don't hesitate to reach out",
+                "duration_ms": 2000,
+                "latency_ms": 483.91008377075195,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 153,
+                "text": " to us if you have any further questions or",
+                "duration_ms": 2000,
+                "latency_ms": 563.4400844573975,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 154,
+                "text": " concerns. We're here to support you",
+                "duration_ms": 2000,
+                "latency_ms": 465.61527252197266,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 155,
+                "text": " Thank you.",
+                "duration_ms": 2000,
+                "latency_ms": 493.4060573577881,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 156,
+                "text": " Take care of yourself and stay in touch.",
+                "duration_ms": 2000,
+                "latency_ms": 484.42697525024414,
+                "cost": 6.166666666666667e-05,
+                "error": null
+              },
+              {
+                "chunk_num": 157,
+                "text": " Thank you.",
+                "duration_ms": 139,
+                "latency_ms": 481.89783096313477,
+                "cost": 4.285833333333334e-06,
+                "error": null
+              }
+            ],
+            "full_text": " you you you I'm so Yeah. losing a job can be very stressful. stressful, especially when it affects Thanks. I'm here to help you explore some options that may be available to you. Before we discuss specifics, relief options, can you please Please tell me a bit more about your current financial situation. Yes. e.g., credit cards, loan payments, rent mortgage, and and approximately how much you behind on payments. you you . Okay. I want to Thank you. Can you tell me about your income situation? Have you recently lost your job, or are you currently looking for employment. What is your estimated monthly income? Thank you. This will help me understand your eligibility. for certain hardship options. you you you Thank you for sharing that information. given your unemployment benefits we may be able to consider some hard Thank you. Our bank offers a hardship program Thank you. or reduce payments on certain accounts. To proceed, I'll need to know more about your credit card debt. Are you currently making any payments on the $10,000 $1,000 balance, and if so, How much are you paying each month? Additionally, have you received any Thank you. late fees or collections. you you . It sounds like you're struggling to make progress. on the principal balance. I'm going to explain some options that may be available to you. Considering your your unemployment benefits and current payment situation, we may be able to offer a hardship deferral on your credit card account. This would temporarily suspend payments on the principle and interest for a set period giving you some breathing room. We could also discuss a hardship payment plan, which would reduce your monthly Thank you. Before we proceed, I want to to confirm that you are aware that any hard will be reported to the Credit Union Thank you. is that something you'd like to consider? you . to be concerned about the impact on your credit score. I want to to reassure you that we'll work with you to find a solution that balances your impulsivity immediate needs with long-term credit health. Let me explain that our hardship programs are designed to provide provide temporary relief and will Thank you. Thank you. Thank you. options, such as a hardship payment plan, which might be less likely to to affect your credit score. Before we move forward, I want to ask... Have you received any collections notices? or calls from the credit card company regarding your overdue rent of $2,000. dollars. you you I'm going to help you address the issue as well. Since your Yeah. and rent payments, we may be able to Thank you. as well. I'm going to put you in touch with our rent assistance team. who will work with you to set up a payment plan that fits your current income situation. They'll also help you communicate Thank you. Thank you. \u00b6\u00b6 submit a request to our Hardship Program team to review your eligibilities for a hardship deferral or payment plan. We'll work together to find a solution. that works for you. Please confirm your contact information. so we can follow up with you and keep you updated. on the status of your applications. you you I Thank you. about your situation. I want to assure you that we're doing everything Thank you. \"'as quickly as possible.' I'm going to escalate your case to our Thank you. your applications and work with our hard Thank you. process. They'll also keep you up to date Thank you. and provide you with a timeline for for when you can expect to hear back from us. In the meantime, I want to offer you some temporary relief. I can provide you with a 30% discount Thank you. which will give you some breathing room while we work on your application. Would you like me to proceed with that? you you you You're welcome, and I'm glad I could help. Remember, this is just a temporary Thank you. feet. will be in touch with you soon to discuss the next steps and provide you with a more permanent solution. the meantime, please don't hesitate to reach out to us if you have any further questions or concerns. We're here to support you Thank you. Take care of yourself and stay in touch. Thank you."
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "openai": {
+      "total_chunks_processed": 314,
+      "total_errors": 0,
+      "success_rate": 1.0,
+      "total_cost": 0.062427799999999735,
+      "total_audio_duration_s": 624.278,
+      "total_latency_ms": 1517823.7035274506,
+      "avg_latency_ms": 4833.833450724364,
+      "p50_latency_ms": 821.4857578277588,
+      "p95_latency_ms": 1710.8280658721924,
+      "p99_latency_ms": 2397.1691131591797,
+      "max_latency_ms": 601375.7066726685,
+      "avg_cost_per_chunk": 0.00019881464968152783,
+      "chunks_under_2s": 305,
+      "chunks_under_2s_pct": 97.13375796178345
+    },
+    "groq": {
+      "total_chunks_processed": 314,
+      "total_errors": 0,
+      "success_rate": 1.0,
+      "total_cost": 0.01924857166666671,
+      "total_audio_duration_s": 624.278,
+      "total_latency_ms": 144358.2956790924,
+      "avg_latency_ms": 459.7397951563452,
+      "p50_latency_ms": 469.56491470336914,
+      "p95_latency_ms": 540.9150123596191,
+      "p99_latency_ms": 589.9899005889893,
+      "max_latency_ms": 946.4261531829834,
+      "avg_cost_per_chunk": 6.130118365180481e-05,
+      "chunks_under_2s": 314,
+      "chunks_under_2s_pct": 100.0
+    }
+  }
+}

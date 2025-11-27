@@ -1,0 +1,36 @@
+# AWS
+.aws/
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Local configuration
+.env
+.env.local
+config.local.yaml
+
+# Backup files
+*.bak
+*.backup
+
+
+

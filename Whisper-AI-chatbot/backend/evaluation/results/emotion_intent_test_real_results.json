@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "phase": "emotion_intent_test_real",
+    "num_conversations": 1,
+    "models": [
+      "anthropic",
+      "groq",
+      "openai"
+    ],
+    "timestamp": "2025-10-30T16:20:12.240044"
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_1",
+      "model_results": {
+        "anthropic": {
+          "intent": "mortgage payment assistance",
+          "emotions": [
+            {
+              "detected_emotion": "worried",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "anxious",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "overwhelmed",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "desperate",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "distressed",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "hopeful",
+              "intensity": "medium"
+            },
+            {
+              "detected_emotion": "relieved",
+              "intensity": "low"
+            }
+          ],
+          "latency_ms": 4490.375757217407,
+          "cost": 0.01668,
+          "error": null
+        },
+        "groq": {
+          "intent": "request for payment assistance",
+          "emotions": [
+            {
+              "detected_emotion": "anxious",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "overwhelmed",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "desperate",
+              "intensity": "high"
+            }
+          ],
+          "latency_ms": 888.5321617126465,
+          "cost": 0.0005449399999999999,
+          "error": null
+        },
+        "openai": {
+          "intent": "mortgage payment relief",
+          "emotions": [
+            {
+              "detected_emotion": "anxious",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "overwhelmed",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "worried",
+              "intensity": "high"
+            },
+            {
+              "detected_emotion": "desperate",
+              "intensity": "high"
+            }
+          ],
+          "latency_ms": 3966.8898582458496,
+          "cost": 0.010505,
+          "error": null
+        }
+      }
+    }
+  ],
+  "model_stats": {
+    "anthropic": {
+      "total_cost": 0.01668,
+      "total_latency": 4490.375757217407,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    },
+    "groq": {
+      "total_cost": 0.0005449399999999999,
+      "total_latency": 888.5321617126465,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    },
+    "openai": {
+      "total_cost": 0.010505,
+      "total_latency": 3966.8898582458496,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    }
+  },
+  "summary": {
+    "anthropic": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 7.0,
+      "success_rate": 1.0
+    },
+    "groq": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 3.0,
+      "success_rate": 1.0
+    },
+    "openai": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 4.0,
+      "success_rate": 1.0
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "phase": "emotion_intent_focused_test",
+    "num_conversations": 1,
+    "models": [
+      "anthropic",
+      "groq",
+      "openai"
+    ],
+    "timestamp": "2025-10-30T16:13:22.719611"
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_1",
+      "model_results": {
+        "anthropic": {
+          "intent": "no conversation yet",
+          "emotions": [],
+          "latency_ms": 4060.0099563598633,
+          "cost": 0.005352,
+          "error": null
+        },
+        "groq": {
+          "intent": "no conversation yet",
+          "emotions": [],
+          "latency_ms": 753.7000179290771,
+          "cost": 0.00019265,
+          "error": null
+        },
+        "openai": {
+          "intent": "no conversation yet",
+          "emotions": [],
+          "latency_ms": 2089.4758701324463,
+          "cost": 0.00253,
+          "error": null
+        }
+      }
+    }
+  ],
+  "model_stats": {
+    "anthropic": {
+      "total_cost": 0.005352,
+      "total_latency": 4060.0099563598633,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    },
+    "groq": {
+      "total_cost": 0.00019265,
+      "total_latency": 753.7000179290771,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    },
+    "openai": {
+      "total_cost": 0.00253,
+      "total_latency": 2089.4758701324463,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    }
+  },
+  "summary": {
+    "anthropic": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 0.0,
+      "success_rate": 1.0
+    },
+    "groq": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 0.0,
+      "success_rate": 1.0
+    },
+    "openai": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 0.0,
+      "success_rate": 1.0
+    }
+  }
+}

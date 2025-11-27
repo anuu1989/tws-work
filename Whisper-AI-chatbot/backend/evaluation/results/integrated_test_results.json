@@ -1,0 +1,462 @@
+{
+  "metadata": {
+    "timestamp": "2025-10-28T11:41:04.821766",
+    "phase": "integrated_test",
+    "num_conversations": 1,
+    "evaluation_type": "integrated",
+    "models": [
+      "anthropic",
+      "openai",
+      "groq"
+    ]
+  },
+  "conversations": [
+    {
+      "conversation_id": "03166c40-66aa-4716-bfa7-cbcbd771c9ce",
+      "conversation_length": 50,
+      "conversation_chars": 16604,
+      "model_results": {
+        "anthropic": {
+          "keywords": {
+            "financial_distress": [
+              "fallen behind",
+              "struggling to make ends meet",
+              "barely scraping by",
+              "can't afford",
+              "falling behind on payments"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "foreclosure",
+              "lose everything",
+              "at my breaking point",
+              "verge of a breakdown"
+            ],
+            "requested_actions": [
+              "payment deferral",
+              "loan modification",
+              "hardship program",
+              "payment reduction",
+              "payment relief program",
+              "temporary reduction",
+              "long-term payment plan"
+            ],
+            "life_events": [
+              "financial hardship",
+              "income reduction"
+            ],
+            "emotional_state": [
+              "worried",
+              "overwhelmed",
+              "anxious",
+              "desperate",
+              "losing sleep"
+            ],
+            "account_financial": [
+              "mortgage",
+              "mortgage payments",
+              "student loan",
+              "loan payments"
+            ]
+          },
+          "latency_ms": 5856.6789627075195,
+          "cost_usd": 0.017649,
+          "keyword_count": 28
+        },
+        "openai": {
+          "keywords": {
+            "financial_distress": [
+              "fallen behind on payments",
+              "struggling to make ends meet",
+              "barely scraping by each month",
+              "struggling to keep up with payments",
+              "falling behind on my payments"
+            ],
+            "crisis_risk": [
+              "starting to lose my home",
+              "risk of foreclosure"
+            ],
+            "requested_actions": [
+              "mortgage payment reduction",
+              "temporary hardship program",
+              "payment relief program",
+              "temporary reduction in student loan payments",
+              "speak with someone directly"
+            ],
+            "life_events": [],
+            "emotional_state": [
+              "worried about losing my home",
+              "feeling overwhelmed and anxious",
+              "getting desperate",
+              "on the verge of a breakdown",
+              "losing sleep over this"
+            ],
+            "account_financial": [
+              "mortgage payments",
+              "student loan debt",
+              "hardship assistance team"
+            ]
+          },
+          "latency_ms": 6470.4718589782715,
+          "cost_usd": 0.010455,
+          "keyword_count": 20
+        },
+        "groq": {
+          "keywords": {
+            "account_financial": [
+              "mortgage",
+              "student loan"
+            ],
+            "crisis_risk": [
+              "losing my home",
+              "foreclosure",
+              "struggling to make ends meet"
+            ],
+            "emotional_state": [
+              "overwhelmed",
+              "anxious",
+              "desperate"
+            ],
+            "financial_distress": [
+              "can't afford",
+              "struggling to pay",
+              "falling behind on payments"
+            ],
+            "life_events": [
+              "job loss",
+              "financial hardship",
+              "recent income change"
+            ],
+            "requested_actions": [
+              "payment deferral",
+              "loan modification",
+              "hardship program",
+              "payment reduction",
+              "temporary relief"
+            ]
+          },
+          "latency_ms": 914.4032001495361,
+          "cost_usd": 0.00053538,
+          "keyword_count": 19
+        }
+      },
+      "pairwise_agreement": {
+        "anthropic_vs_openai": {
+          "jaccard": 0.06666666666666667,
+          "f1": 0.125,
+          "precision": 0.10714285714285714,
+          "recall": 0.15,
+          "overlap_count": 3,
+          "model1_count": 28,
+          "model2_count": 20,
+          "union_count": 45
+        },
+        "anthropic_vs_groq": {
+          "jaccard": 0.46875,
+          "f1": 0.6382978723404255,
+          "precision": 0.5357142857142857,
+          "recall": 0.7894736842105263,
+          "overlap_count": 15,
+          "model1_count": 28,
+          "model2_count": 19,
+          "union_count": 32
+        },
+        "openai_vs_groq": {
+          "jaccard": 0.02631578947368421,
+          "f1": 0.05128205128205128,
+          "precision": 0.05,
+          "recall": 0.05263157894736842,
+          "overlap_count": 1,
+          "model1_count": 20,
+          "model2_count": 19,
+          "union_count": 38
+        }
+      },
+      "consensus": {
+        "all": [
+          "mortgage payments",
+          "foreclosure",
+          "can't afford",
+          "student loan",
+          "payment deferral",
+          "financial hardship",
+          "mortgage",
+          "falling behind on payments",
+          "desperate",
+          "payment reduction",
+          "struggling to make ends meet",
+          "overwhelmed",
+          "anxious",
+          "loan modification",
+          "payment relief program",
+          "losing my home",
+          "hardship program"
+        ],
+        "strong_consensus": [
+          "struggling to make ends meet"
+        ],
+        "moderate_consensus": [
+          "mortgage payments",
+          "foreclosure",
+          "can't afford",
+          "student loan",
+          "payment deferral",
+          "financial hardship",
+          "mortgage",
+          "falling behind on payments",
+          "desperate",
+          "payment reduction",
+          "overwhelmed",
+          "anxious",
+          "loan modification",
+          "payment relief program",
+          "losing my home",
+          "hardship program"
+        ],
+        "keyword_counts": {
+          "mortgage payments": 2,
+          "foreclosure": 2,
+          "can't afford": 2,
+          "student loan": 2,
+          "payment deferral": 2,
+          "financial hardship": 2,
+          "mortgage": 2,
+          "falling behind on payments": 2,
+          "desperate": 2,
+          "payment reduction": 2,
+          "struggling to make ends meet": 3,
+          "overwhelmed": 2,
+          "anxious": 2,
+          "loan modification": 2,
+          "payment relief program": 2,
+          "losing my home": 2,
+          "hardship program": 2
+        }
+      },
+      "model_vs_consensus": {
+        "anthropic": {
+          "precision": 0.6071428571428571,
+          "recall": 1.0,
+          "f1": 0.7555555555555554,
+          "total_keywords": 28,
+          "consensus_keywords": 17,
+          "unique_keywords": 11,
+          "unique_keyword_list": [
+            "long-term payment plan",
+            "verge of a breakdown",
+            "temporary reduction",
+            "barely scraping by",
+            "worried",
+            "at my breaking point",
+            "losing sleep",
+            "loan payments",
+            "fallen behind",
+            "lose everything",
+            "income reduction"
+          ]
+        },
+        "openai": {
+          "precision": 0.15,
+          "recall": 0.17647058823529413,
+          "f1": 0.16216216216216214,
+          "total_keywords": 20,
+          "consensus_keywords": 17,
+          "unique_keywords": 17,
+          "unique_keyword_list": [
+            "on the verge of a breakdown",
+            "student loan debt",
+            "speak with someone directly",
+            "feeling overwhelmed and anxious",
+            "falling behind on my payments",
+            "barely scraping by each month",
+            "starting to lose my home",
+            "worried about losing my home",
+            "hardship assistance team",
+            "temporary reduction in student loan payments",
+            "losing sleep over this",
+            "struggling to keep up with payments",
+            "risk of foreclosure",
+            "mortgage payment reduction",
+            "fallen behind on payments",
+            "temporary hardship program",
+            "getting desperate"
+          ]
+        },
+        "groq": {
+          "precision": 0.7894736842105263,
+          "recall": 0.8823529411764706,
+          "f1": 0.8333333333333333,
+          "total_keywords": 19,
+          "consensus_keywords": 17,
+          "unique_keywords": 4,
+          "unique_keyword_list": [
+            "recent income change",
+            "job loss",
+            "temporary relief",
+            "struggling to pay"
+          ]
+        }
+      }
+    }
+  ],
+  "aggregated_metrics": {
+    "anthropic_vs_openai": {
+      "avg_jaccard": 0.06666666666666667,
+      "std_jaccard": 0.0,
+      "min_jaccard": 0.06666666666666667,
+      "max_jaccard": 0.06666666666666667,
+      "avg_f1": 0.125,
+      "std_f1": 0.0,
+      "min_f1": 0.125,
+      "max_f1": 0.125,
+      "avg_precision": 0.10714285714285714,
+      "std_precision": 0.0,
+      "min_precision": 0.10714285714285714,
+      "max_precision": 0.10714285714285714,
+      "avg_recall": 0.15,
+      "std_recall": 0.0,
+      "min_recall": 0.15,
+      "max_recall": 0.15,
+      "avg_overlap_count": 3.0,
+      "std_overlap_count": 0.0,
+      "min_overlap_count": 3,
+      "max_overlap_count": 3
+    },
+    "anthropic_vs_groq": {
+      "avg_jaccard": 0.46875,
+      "std_jaccard": 0.0,
+      "min_jaccard": 0.46875,
+      "max_jaccard": 0.46875,
+      "avg_f1": 0.6382978723404255,
+      "std_f1": 0.0,
+      "min_f1": 0.6382978723404255,
+      "max_f1": 0.6382978723404255,
+      "avg_precision": 0.5357142857142857,
+      "std_precision": 0.0,
+      "min_precision": 0.5357142857142857,
+      "max_precision": 0.5357142857142857,
+      "avg_recall": 0.7894736842105263,
+      "std_recall": 0.0,
+      "min_recall": 0.7894736842105263,
+      "max_recall": 0.7894736842105263,
+      "avg_overlap_count": 15.0,
+      "std_overlap_count": 0.0,
+      "min_overlap_count": 15,
+      "max_overlap_count": 15
+    },
+    "openai_vs_groq": {
+      "avg_jaccard": 0.02631578947368421,
+      "std_jaccard": 0.0,
+      "min_jaccard": 0.02631578947368421,
+      "max_jaccard": 0.02631578947368421,
+      "avg_f1": 0.05128205128205128,
+      "std_f1": 0.0,
+      "min_f1": 0.05128205128205128,
+      "max_f1": 0.05128205128205128,
+      "avg_precision": 0.05,
+      "std_precision": 0.0,
+      "min_precision": 0.05,
+      "max_precision": 0.05,
+      "avg_recall": 0.05263157894736842,
+      "std_recall": 0.0,
+      "min_recall": 0.05263157894736842,
+      "max_recall": 0.05263157894736842,
+      "avg_overlap_count": 1.0,
+      "std_overlap_count": 0.0,
+      "min_overlap_count": 1,
+      "max_overlap_count": 1
+    },
+    "anthropic_vs_consensus": {
+      "avg_f1": 0.7555555555555554,
+      "std_f1": 0.0,
+      "min_f1": 0.7555555555555554,
+      "max_f1": 0.7555555555555554,
+      "avg_precision": 0.6071428571428571,
+      "std_precision": 0.0,
+      "min_precision": 0.6071428571428571,
+      "max_precision": 0.6071428571428571,
+      "avg_recall": 1.0,
+      "std_recall": 0.0,
+      "min_recall": 1.0,
+      "max_recall": 1.0,
+      "avg_total_keywords": 28.0,
+      "std_total_keywords": 0.0,
+      "min_total_keywords": 28,
+      "max_total_keywords": 28,
+      "avg_unique_keywords": 11.0,
+      "std_unique_keywords": 0.0,
+      "min_unique_keywords": 11,
+      "max_unique_keywords": 11
+    },
+    "openai_vs_consensus": {
+      "avg_f1": 0.16216216216216214,
+      "std_f1": 0.0,
+      "min_f1": 0.16216216216216214,
+      "max_f1": 0.16216216216216214,
+      "avg_precision": 0.15,
+      "std_precision": 0.0,
+      "min_precision": 0.15,
+      "max_precision": 0.15,
+      "avg_recall": 0.17647058823529413,
+      "std_recall": 0.0,
+      "min_recall": 0.17647058823529413,
+      "max_recall": 0.17647058823529413,
+      "avg_total_keywords": 20.0,
+      "std_total_keywords": 0.0,
+      "min_total_keywords": 20,
+      "max_total_keywords": 20,
+      "avg_unique_keywords": 17.0,
+      "std_unique_keywords": 0.0,
+      "min_unique_keywords": 17,
+      "max_unique_keywords": 17
+    },
+    "groq_vs_consensus": {
+      "avg_f1": 0.8333333333333333,
+      "std_f1": 0.0,
+      "min_f1": 0.8333333333333333,
+      "max_f1": 0.8333333333333333,
+      "avg_precision": 0.7894736842105263,
+      "std_precision": 0.0,
+      "min_precision": 0.7894736842105263,
+      "max_precision": 0.7894736842105263,
+      "avg_recall": 0.8823529411764706,
+      "std_recall": 0.0,
+      "min_recall": 0.8823529411764706,
+      "max_recall": 0.8823529411764706,
+      "avg_total_keywords": 19.0,
+      "std_total_keywords": 0.0,
+      "min_total_keywords": 19,
+      "max_total_keywords": 19,
+      "avg_unique_keywords": 4.0,
+      "std_unique_keywords": 0.0,
+      "min_unique_keywords": 4,
+      "max_unique_keywords": 4
+    }
+  },
+  "model_stats": {
+    "anthropic": {
+      "model": "anthropic/claude-sonnet-4-5-20250929",
+      "total_calls": 1,
+      "total_cost": 0.017649,
+      "total_latency_ms": 5856.6789627075195,
+      "avg_latency_ms": 5856.6789627075195,
+      "avg_cost": 0.017649
+    },
+    "openai": {
+      "model": "openai/gpt-4o",
+      "total_calls": 1,
+      "total_cost": 0.010455,
+      "total_latency_ms": 6470.4718589782715,
+      "avg_latency_ms": 6470.4718589782715,
+      "avg_cost": 0.010455
+    },
+    "groq": {
+      "model": "groq/meta-llama/llama-4-scout-17b-16e-instruct",
+      "total_calls": 1,
+      "total_cost": 0.00053538,
+      "total_latency_ms": 914.4032001495361,
+      "avg_latency_ms": 914.4032001495361,
+      "avg_cost": 0.00053538
+    }
+  }
+}

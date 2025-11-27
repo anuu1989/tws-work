@@ -1,0 +1,27 @@
+# Example Terraform variables for backend configuration
+# Copy this to terraform.tfvars and customize as needed
+
+# AWS Configuration
+aws_region   = "ap-southeast-2"
+project_name = "whisper-ai"
+
+# S3 Configuration
+enable_versioning           = true
+enable_encryption          = true
+enable_public_access_block = true
+
+# Lifecycle Configuration
+lifecycle_expiration_days            = 90
+lifecycle_noncurrent_expiration_days = 30
+
+# DynamoDB Configuration
+dynamodb_billing_mode              = "PAY_PER_REQUEST"
+dynamodb_read_capacity            = 5
+dynamodb_write_capacity           = 5
+enable_point_in_time_recovery     = true
+
+# Security Configuration
+kms_key_deletion_window = 7
+
+# Optional: Restrict access to specific AWS accounts
+# allowed_account_ids = ["123456789012", "987654321098"]

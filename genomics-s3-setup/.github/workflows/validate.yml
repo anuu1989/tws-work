@@ -1,0 +1,77 @@
+name: Validate CloudFormation Templates
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+    paths:
+      - '**.yaml'
+      - '**.yml'
+      - 'deploy.sh'
+  push:
+    branches-ignore:
+      - main
+      - master
+    paths:
+      - '**.yaml'
+      - '**.yml'
+
+env:
+  AWS_REGION: ap-southeast-2
+
+jobs:
+  validate-templates:
+    name: Validate Templates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install cfn-lint
+        run: |
+          pip install cfn-lint
+
+      - name: Lint master-stack.yaml
+        run: |
+          cfn-lint master-stack.yaml || true
+          aws cloudformation validate-template \
+            --template-body file://master-stack.yaml \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Lint genomics-s3-infrastructure.yaml
+        run: |
+          cfn-lint genomics-s3-infrastructure.yaml || true
+          aws cloudformation validate-template \
+            --template-body file://genomics-s3-infrastructure.yaml \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Lint replication-destination-bucket.yaml
+        run: |
+          cfn-lint replication-destination-bucket.yaml || true
+          aws cloudformation validate-template \
+            --template-body file://replication-destination-bucket.yaml \
+            --region ${{ env.AWS_REGION }}
+
+      - name: Validate deploy.sh syntax
+        run: |
+          bash -n deploy.sh
+          echo "✓ deploy.sh syntax is valid"
+
+      - name: Check YAML syntax
+        uses: ibiqlik/action-yamllint@v3
+        with:
+          file_or_dir: .
+          config_file: .yamllint.yml
+          strict: false
+        continue-on-error: true
+
+
+

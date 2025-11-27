@@ -1,0 +1,484 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Master Stack for Genomics S3 Infrastructure - Primary: Sydney (ap-southeast-2), Secondary: Melbourne (ap-southeast-4) - Orchestrates nested stacks for S3 buckets, IAM roles, and CloudWatch monitoring'
+
+Parameters:
+  BucketCount:
+    Type: Number
+    Description: Number of S3 buckets to create (1-10)
+    Default: 1
+    MinValue: 1
+    MaxValue: 10
+  
+  BucketNamePrefix:
+    Type: String
+    Description: 'Prefix for bucket names. Buckets will be named: {prefix}-1, {prefix}-2, etc.'
+    Default: genomics-data-bucket
+  
+  ReplicationRegion:
+    Type: String
+    Description: AWS region for cross-region replication destination (Melbourne - ap-southeast-4)
+    Default: ap-southeast-4
+    AllowedValues:
+      - ap-southeast-1
+      - ap-southeast-4
+  
+  EnableReplication:
+    Type: String
+    Description: Enable cross-region replication
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+  
+  TemplateBucketName:
+    Type: String
+    Description: S3 bucket name where nested stack templates are stored (required for nested stacks). Templates must be uploaded to this bucket.
+    MinLength: 1
+    NoEcho: false
+    # Note: This parameter is always provided by the deployment script via -b/--template-bucket argument
+  
+  # ReplicationDestinationBucketArns is no longer needed - ARNs are constructed from BucketNamePrefix
+  
+  EnableFileGateway:
+    Type: String
+    Description: Enable File Gateway infrastructure (creates network resources and File Gateway setup)
+    Default: 'false'
+    AllowedValues:
+      - 'true'
+      - 'false'
+  
+  FileGatewayVpcId:
+    Type: String
+    Description: Existing VPC ID for File Gateway (optional - VPC will be created if not provided when EnableFileGateway is true, e.g., vpc-12345678)
+    Default: ''
+  
+  FileGatewaySubnetId:
+    Type: String
+    Description: Existing Subnet ID for File Gateway instance (optional - Subnet will be created if not provided when EnableFileGateway is true, e.g., subnet-12345678)
+    Default: ''
+  
+  FileGatewayKeyPairName:
+    Type: String
+    Description: EC2 Key Pair name for File Gateway instance
+    Default: ''
+  
+  Environment:
+    Type: String
+    Description: Environment identifier (np for non-production, prod for production)
+    Default: np
+    AllowedValues:
+      - np
+      - prod
+  
+  VpcId:
+    Type: String
+    Description: VPC ID for S3 VPC Interface Endpoint security group (optional - for on-premises Storage Gateway, e.g., vpc-12345678)
+    Default: ''
+  
+  OnPremisesCidrBlock:
+    Type: String
+    Description: CIDR block for on-premises Storage Gateway network (optional - default allows all traffic, e.g., 10.0.0.0/16)
+    Default: '0.0.0.0/0'
+
+Conditions:
+  EnableReplicationCondition: !Equals [!Ref EnableReplication, 'true']
+  UseS3BucketForTemplates: !Not [!Equals [!Ref TemplateBucketName, '']]
+  EnableFileGatewayCondition: !Equals [!Ref EnableFileGateway, 'true']
+  HasVpcId: !Not [!Equals [!Ref VpcId, '']]
+  HasReplicationArns: !Condition EnableReplicationCondition
+  # Conditions for creating buckets 2-10 based on BucketCount
+  CreateBucket2: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 2]
+      - !Equals [!Ref BucketCount, 3]
+      - !Equals [!Ref BucketCount, 4]
+      - !Equals [!Ref BucketCount, 5]
+      - !Equals [!Ref BucketCount, 6]
+      - !Equals [!Ref BucketCount, 7]
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket3: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 3]
+      - !Equals [!Ref BucketCount, 4]
+      - !Equals [!Ref BucketCount, 5]
+      - !Equals [!Ref BucketCount, 6]
+      - !Equals [!Ref BucketCount, 7]
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket4: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 4]
+      - !Equals [!Ref BucketCount, 5]
+      - !Equals [!Ref BucketCount, 6]
+      - !Equals [!Ref BucketCount, 7]
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket5: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 5]
+      - !Equals [!Ref BucketCount, 6]
+      - !Equals [!Ref BucketCount, 7]
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket6: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 6]
+      - !Equals [!Ref BucketCount, 7]
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket7: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 7]
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket8: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 8]
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket9: !And
+    - !Condition UseS3BucketForTemplates
+    - !Or
+      - !Equals [!Ref BucketCount, 9]
+      - !Equals [!Ref BucketCount, 10]
+  CreateBucket10: !And
+    - !Condition UseS3BucketForTemplates
+    - !Equals [!Ref BucketCount, 10]
+
+Resources:
+  # Nested Stacks for S3 Infrastructure (one per bucket)
+  # Each stack includes: S3 bucket, Intelligent Tiering, lifecycle policies, versioning,
+  # IAM roles (File Gateway, Replication), CloudWatch monitoring
+  # Note: TemplateBucketName parameter must be provided for nested stacks
+  
+  # Bucket 1
+  InfrastructureStack0:
+    Type: AWS::CloudFormation::Stack
+    Condition: UseS3BucketForTemplates
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-1'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-1-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 2
+  InfrastructureStack1:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket2
+    DependsOn: InfrastructureStack0
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-2'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-2-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 3
+  InfrastructureStack2:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket3
+    DependsOn: InfrastructureStack1
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-3'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-3-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 4
+  InfrastructureStack3:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket4
+    DependsOn: InfrastructureStack2
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-4'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-4-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 5
+  InfrastructureStack4:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket5
+    DependsOn: InfrastructureStack3
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-5'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-5-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 6
+  InfrastructureStack5:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket6
+    DependsOn: InfrastructureStack4
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-6'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-6-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 7
+  InfrastructureStack6:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket7
+    DependsOn: InfrastructureStack5
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-7'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-7-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 8
+  InfrastructureStack7:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket8
+    DependsOn: InfrastructureStack6
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-8'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-8-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 9
+  InfrastructureStack8:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket9
+    DependsOn: InfrastructureStack7
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-9'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-9-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Bucket 10
+  InfrastructureStack9:
+    Type: AWS::CloudFormation::Stack
+    Condition: CreateBucket10
+    DependsOn: InfrastructureStack8
+    Properties:
+      TemplateURL: !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/genomics-s3-infrastructure.yaml'
+      Parameters:
+        BucketName: !Sub '${BucketNamePrefix}-10'
+        EnableReplication: !Ref EnableReplication
+        ReplicationRegion: !Ref ReplicationRegion
+        ReplicationDestinationBucketArn: !If
+          - HasReplicationArns
+          - !Sub 'arn:aws:s3:::${BucketNamePrefix}-10-replica-${AWS::AccountId}'
+          - ''
+        Environment: !Ref Environment
+        VpcId: !Ref VpcId
+        OnPremisesCidrBlock: !Ref OnPremisesCidrBlock
+      TimeoutInMinutes: 30
+
+  # Nested Stack for File Gateway Infrastructure
+  # Note: File Gateway uses the first bucket (bucket at index 0)
+  FileGatewayStack:
+    Type: AWS::CloudFormation::Stack
+    Condition: EnableFileGatewayCondition
+    DependsOn: InfrastructureStack0
+    Properties:
+      TemplateURL: !If
+        - UseS3BucketForTemplates
+        - !Sub 'https://${TemplateBucketName}.s3.${AWS::Region}.amazonaws.com/file-gateway-stack.yaml'
+        - !Sub ''
+      Parameters:
+        BucketName: !GetAtt InfrastructureStack0.Outputs.BucketName
+        BucketArn: !GetAtt InfrastructureStack0.Outputs.BucketArn
+        FileGatewayRoleArn: !GetAtt InfrastructureStack0.Outputs.FileGatewayRoleArn
+        Environment: !Ref Environment
+        VpcId: !If
+          - EnableFileGatewayCondition
+          - !Ref FileGatewayVpcId
+          - !Ref 'AWS::NoValue'
+        SubnetId: !If
+          - EnableFileGatewayCondition
+          - !Ref FileGatewaySubnetId
+          - !Ref 'AWS::NoValue'
+        KeyPairName: !If
+          - EnableFileGatewayCondition
+          - !Ref FileGatewayKeyPairName
+          - !Ref 'AWS::NoValue'
+      TimeoutInMinutes: 30
+
+Outputs:
+  BucketCount:
+    Description: Number of S3 buckets created
+    Value: !Ref BucketCount
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketCount'
+
+  BucketNamePrefix:
+    Description: Prefix used for bucket names
+    Value: !Ref BucketNamePrefix
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketNamePrefix'
+
+  Bucket1Name:
+    Description: Name of the first S3 bucket
+    Value: !GetAtt InfrastructureStack0.Outputs.BucketName
+    Export:
+      Name: !Sub '${AWS::StackName}-Bucket1Name'
+
+  Bucket1Arn:
+    Description: ARN of the first S3 bucket
+    Value: !GetAtt InfrastructureStack0.Outputs.BucketArn
+    Export:
+      Name: !Sub '${AWS::StackName}-Bucket1Arn'
+
+  ReplicationBucketPattern:
+    Description: Pattern for replication bucket names (constructed from prefix)
+    Condition: EnableReplicationCondition
+    Value: !Sub '${BucketNamePrefix}-{N}-replica-{AccountId}'
+    Export:
+      Name: !Sub '${AWS::StackName}-ReplicationBucketPattern'
+
+  FileGatewayRoleArn:
+    Description: IAM Role ARN for S3 File Gateway (from first bucket)
+    Value: !GetAtt InfrastructureStack0.Outputs.FileGatewayRoleArn
+    Export:
+      Name: !Sub '${AWS::StackName}-FileGatewayRoleArn'
+
+  ReplicationRoleArn1:
+    Description: IAM Role ARN for S3 Replication (bucket 1)
+    Condition: EnableReplicationCondition
+    Value: !GetAtt InfrastructureStack0.Outputs.ReplicationRoleArn
+    Export:
+      Name: !Sub '${AWS::StackName}-ReplicationRoleArn1'
+
+  SNSTopicArn1:
+    Description: SNS Topic ARN for CloudWatch Alarms (bucket 1)
+    Value: !GetAtt InfrastructureStack0.Outputs.SNSTopicArn
+    Export:
+      Name: !Sub '${AWS::StackName}-SNSTopicArn1'
+
+  DashboardName1:
+    Description: CloudWatch Dashboard Name (bucket 1)
+    Value: !GetAtt InfrastructureStack0.Outputs.DashboardName
+    Export:
+      Name: !Sub '${AWS::StackName}-DashboardName1'
+
+  Region:
+    Description: AWS Region where resources are deployed
+    Value: !Ref AWS::Region
+    Export:
+      Name: !Sub '${AWS::StackName}-Region'
+
+  S3VpcEndpointSecurityGroupId:
+    Description: Security Group ID for S3 VPC Interface Endpoint (for on-premises Storage Gateway)
+    Condition: HasVpcId
+    Value: !GetAtt InfrastructureStack0.Outputs.S3VpcEndpointSecurityGroupId
+    Export:
+      Name: !Sub '${AWS::StackName}-S3VPCEndpointSecurityGroupId'
+
+  FileGatewayVpcId:
+    Description: VPC ID for File Gateway
+    Condition: EnableFileGatewayCondition
+    Value: !GetAtt FileGatewayStack.Outputs.VpcId
+    Export:
+      Name: !Sub '${AWS::StackName}-FileGatewayVpcId'
+
+  FileGatewaySecurityGroupId:
+    Description: Security Group ID for File Gateway
+    Condition: EnableFileGatewayCondition
+    Value: !GetAtt FileGatewayStack.Outputs.SecurityGroupId
+    Export:
+      Name: !Sub '${AWS::StackName}-FileGatewaySecurityGroupId'
+
+  FileGatewayInstructions:
+    Description: Instructions for completing File Gateway setup
+    Condition: EnableFileGatewayCondition
+    Value: !GetAtt FileGatewayStack.Outputs.Instructions

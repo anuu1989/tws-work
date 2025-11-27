@@ -1,0 +1,353 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'S3 File Gateway Infrastructure - Creates security groups, IAM roles, and optionally VPC/Subnet for File Gateway'
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Name of the S3 bucket to use with File Gateway
+    Default: genomics-data-bucket
+  
+  BucketArn:
+    Type: String
+    Description: ARN of the S3 bucket
+  
+  FileGatewayRoleArn:
+    Type: String
+    Description: IAM Role ARN for File Gateway (created in main infrastructure stack)
+  
+  VpcId:
+    Type: String
+    Description: Existing VPC ID where File Gateway will be deployed (optional - VPC will be created if not provided)
+    Default: ''
+  
+  SubnetId:
+    Type: String
+    Description: Existing Subnet ID for File Gateway instance (optional - Subnet will be created if not provided)
+    Default: ''
+  
+  FileShareName:
+    Type: String
+    Description: Name for the File Gateway file share
+    Default: genomics-file-share
+  
+  Protocol:
+    Type: String
+    Description: File share protocol (NFS or SMB)
+    Default: NFS
+    AllowedValues:
+      - NFS
+      - SMB
+  
+  GatewayName:
+    Type: String
+    Description: Name for the Storage Gateway
+    Default: genomics-s3-file-gateway
+  
+  InstanceType:
+    Type: String
+    Description: EC2 instance type for File Gateway
+    Default: m5.xlarge
+    AllowedValues:
+      - m5.xlarge
+      - m5.2xlarge
+      - m5.4xlarge
+      - m5.12xlarge
+      - m5.24xlarge
+      - c5.xlarge
+      - c5.2xlarge
+      - c5.4xlarge
+  
+  KeyPairName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: EC2 Key Pair name for File Gateway instance (required for EC2 deployment)
+    Default: ''
+  
+  Environment:
+    Type: String
+    Description: Environment identifier (np for non-production, prod for production)
+    Default: np
+    AllowedValues:
+      - np
+      - prod
+
+Conditions:
+  HasKeyPair: !Not [!Equals [!Ref KeyPairName, '']]
+  UseExistingVpc: !Not [!Equals [!Ref VpcId, '']]
+  UseExistingSubnet: !Not [!Equals [!Ref SubnetId, '']]
+  CreateVpc: !Not [!Condition UseExistingVpc]
+  CreateSubnet: !Not [!Condition UseExistingSubnet]
+
+Resources:
+  # VPC (created if not provided)
+  FileGatewayVpc:
+    Type: AWS::EC2::VPC
+    Condition: CreateVpc
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-FileGateway-VPC-${Environment}'
+
+  # Internet Gateway (for VPC)
+  FileGatewayInternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Condition: CreateVpc
+    Properties:
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-FileGateway-IGW-${Environment}'
+
+  # Attach Internet Gateway to VPC
+  FileGatewayInternetGatewayAttachment:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Condition: CreateVpc
+    Properties:
+      InternetGatewayId: !Ref FileGatewayInternetGateway
+      VpcId: !Ref FileGatewayVpc
+
+  # Public Subnet (created if not provided)
+  FileGatewaySubnet:
+    Type: AWS::EC2::Subnet
+    Condition: CreateSubnet
+    Properties:
+      VpcId: !If
+        - UseExistingVpc
+        - !Ref VpcId
+        - !Ref FileGatewayVpc
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: !Select [0, !GetAZs '']
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-FileGateway-Subnet-${Environment}'
+
+  # Route Table for Public Subnet (only if VPC is created)
+  FileGatewayRouteTable:
+    Type: AWS::EC2::RouteTable
+    Condition: CreateVpc
+    Properties:
+      VpcId: !Ref FileGatewayVpc
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-FileGateway-RT-${Environment}'
+
+  # Default Route to Internet Gateway (only if VPC is created)
+  FileGatewayDefaultRoute:
+    Type: AWS::EC2::Route
+    Condition: CreateVpc
+    DependsOn: FileGatewayInternetGatewayAttachment
+    Properties:
+      RouteTableId: !Ref FileGatewayRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref FileGatewayInternetGateway
+
+  # Associate Route Table with Subnet (only if both VPC and subnet are created)
+  # Note: This association is only created when both VPC and subnet are created by this stack
+  # If either VPC or subnet exists, the route table association must be handled separately
+  FileGatewaySubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Condition: CreateSubnet
+    DependsOn:
+      - FileGatewaySubnet
+      - FileGatewayRouteTable
+    Properties:
+      SubnetId: !Ref FileGatewaySubnet
+      RouteTableId: !Ref FileGatewayRouteTable
+
+  # Security Group for File Gateway
+  FileGatewaySecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: !Sub '${AWS::StackName}-FileGateway-SG-${Environment}'
+      GroupDescription: Security group for S3 File Gateway
+      VpcId: !If
+        - UseExistingVpc
+        - !Ref VpcId
+        - !Ref FileGatewayVpc
+      SecurityGroupIngress:
+        # NFS protocol
+        - IpProtocol: tcp
+          FromPort: 2049
+          ToPort: 2049
+          CidrIp: 0.0.0.0/0
+          Description: NFS access
+        # SMB protocol
+        - IpProtocol: tcp
+          FromPort: 445
+          ToPort: 445
+          CidrIp: 0.0.0.0/0
+          Description: SMB access
+        # HTTPS for gateway activation
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS for gateway activation
+        # SSH for management (restrict in production)
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+          Description: SSH access (restrict in production)
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+          Description: Allow all outbound traffic
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-FileGateway-SG-${Environment}'
+
+  # IAM Role for EC2 Instance (File Gateway VM)
+  FileGatewayEC2Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub 'FGEC2-${BucketName}-${Environment}'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: FileGatewayEC2Policy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - storagegateway:*
+                  - ec2:DescribeInstances
+                  - ec2:DescribeImages
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: '*'
+
+  # Instance Profile for EC2
+  FileGatewayInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: !Sub '${AWS::StackName}-FileGateway-InstanceProfile-${Environment}'
+      Roles:
+        - !Ref FileGatewayEC2Role
+
+  # Storage Gateway File Gateway
+  # Note: This creates the gateway resource, but it still needs to be activated
+  # Activation requires connecting to the gateway instance and obtaining an activation key
+  # After activation, the FileShare can be automatically created
+  
+  # CloudWatch Log Group for File Gateway
+  FileGatewayLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/filegateway/${GatewayName}-${Environment}'
+      RetentionInDays: 30
+
+Outputs:
+  VpcId:
+    Description: VPC ID used for File Gateway (created or provided)
+    Value: !If
+      - UseExistingVpc
+      - !Ref VpcId
+      - !Ref FileGatewayVpc
+    Export:
+      Name: !Sub '${AWS::StackName}-VpcId'
+
+  SubnetId:
+    Description: Subnet ID used for File Gateway instance (created or provided)
+    Value: !If
+      - UseExistingSubnet
+      - !Ref SubnetId
+      - !Ref FileGatewaySubnet
+    Export:
+      Name: !Sub '${AWS::StackName}-SubnetId'
+
+  SecurityGroupId:
+    Description: Security Group ID for File Gateway
+    Value: !Ref FileGatewaySecurityGroup
+    Export:
+      Name: !Sub '${AWS::StackName}-SecurityGroupId'
+
+  FileGatewayEC2RoleArn:
+    Description: IAM Role ARN for File Gateway EC2 instance
+    Value: !GetAtt FileGatewayEC2Role.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-FileGatewayEC2RoleArn'
+
+  FileGatewayInstanceProfileArn:
+    Description: IAM Instance Profile ARN
+    Value: !GetAtt FileGatewayInstanceProfile.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-FileGatewayInstanceProfileArn'
+
+  Instructions:
+    Description: Instructions for completing File Gateway setup
+    Value: !Sub |
+      File Gateway Setup Instructions:
+      
+      1. Deploy this stack to create security groups and IAM roles
+      2. Launch File Gateway EC2 instance using AWS Storage Gateway AMI:
+         - AMI: Search for "aws-storage-gateway" in EC2 console
+         - Instance Type: ${InstanceType}
+         - VPC: Use the VPC ID from stack outputs (${AWS::StackName}-VpcId)
+         - Subnet: Use the Subnet ID from stack outputs (${AWS::StackName}-SubnetId)
+         - Security Group: Use the Security Group ID from stack outputs (${AWS::StackName}-SecurityGroupId)
+         - IAM Role: Use the IAM Role ARN from stack outputs (${AWS::StackName}-FileGatewayEC2RoleArn)
+      
+      3. Activate the gateway:
+         - After instance is running, get activation key from instance console
+         - Use AWS Console or CLI to activate: aws storagegateway activate-gateway
+      
+      4. Create file share:
+         - Use AWS Console: Storage Gateway > File shares > Create file share
+         - Protocol: ${Protocol}
+         - Bucket: ${BucketName}
+         - Gateway: Select your activated gateway
+         - IAM Role: ${FileGatewayRoleArn}
+      
+      5. Mount the file share:
+         - NFS: mount -t nfs <gateway-ip>:/<share-name> /mnt/genomics
+         - SMB: \\<gateway-ip>\<share-name>
+
+  SetupScript:
+    Description: AWS CLI commands for File Gateway setup
+    Value: !Sub |
+      # Get activation key from File Gateway instance
+      # SSH to instance and run: sudo cat /etc/aws/activation-key
+      
+      # Activate gateway (replace ACTIVATION_KEY with actual key)
+      aws storagegateway activate-gateway \
+        --gateway-name ${GatewayName} \
+        --gateway-timezone UTC \
+        --gateway-region ${AWS::Region} \
+        --gateway-type FILE_S3 \
+        --activation-key <ACTIVATION_KEY>
+      
+      # List gateways to get GatewayARN
+      aws storagegateway list-gateways
+      
+      # Create NFS file share (replace GATEWAY_ARN)
+      aws storagegateway create-nfs-file-share \
+        --gateway-arn <GATEWAY_ARN> \
+        --client-list 0.0.0.0/0 \
+        --location-arn ${BucketArn} \
+        --role ${FileGatewayRoleArn} \
+        --default-storage-class INTELLIGENT_TIERING \
+        --file-share-name ${FileShareName}
+      
+      # Or create SMB file share
+      # aws storagegateway create-smb-file-share \
+      #   --gateway-arn <GATEWAY_ARN> \
+      #   --location-arn ${BucketArn} \
+      #   --role ${FileGatewayRoleArn} \
+      #   --default-storage-class INTELLIGENT_TIERING \
+      #   --file-share-name ${FileShareName}
+

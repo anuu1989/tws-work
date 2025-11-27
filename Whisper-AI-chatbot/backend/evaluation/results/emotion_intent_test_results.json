@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "phase": "emotion_intent_test",
+    "num_conversations": 1,
+    "models": [
+      "anthropic",
+      "groq",
+      "openai"
+    ],
+    "timestamp": "2025-10-30T16:04:03.950934"
+  },
+  "conversations": [
+    {
+      "conversation_id": "conv_1",
+      "model_results": {
+        "anthropic": {
+          "intent": "no conversation yet",
+          "emotions": [],
+          "latency_ms": 4392.715215682983,
+          "cost": 0.009753000000000001,
+          "error": null
+        },
+        "groq": {
+          "intent": "no conversation yet",
+          "emotions": [],
+          "latency_ms": 730.3850650787354,
+          "cost": 0.0,
+          "error": null
+        },
+        "openai": {
+          "intent": "no conversation yet",
+          "emotions": [],
+          "latency_ms": 1581.0797214508057,
+          "cost": 0.0045025,
+          "error": null
+        }
+      }
+    }
+  ],
+  "model_stats": {
+    "anthropic": {
+      "total_cost": 0.009753000000000001,
+      "total_latency": 4392.715215682983,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    },
+    "groq": {
+      "total_cost": 0.0,
+      "total_latency": 730.3850650787354,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    },
+    "openai": {
+      "total_cost": 0.0045025,
+      "total_latency": 1581.0797214508057,
+      "call_count": 1,
+      "successful_extractions": 1,
+      "failed_extractions": 0
+    }
+  },
+  "summary": {
+    "anthropic": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 0.0,
+      "success_rate": 1.0
+    },
+    "groq": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 0.0,
+      "success_rate": 1.0
+    },
+    "openai": {
+      "total_intents_detected": 1,
+      "unique_intents": 1,
+      "avg_emotions_per_conversation": 0.0,
+      "success_rate": 1.0
+    }
+  }
+}
